@@ -45,4 +45,6 @@ export function initStore(){
  $('#search-toggle').addEventListener('click',()=>{$('#product-search').focus();$('#shop').scrollIntoView({behavior:'smooth'})});
  $('#menu-toggle').addEventListener('click',()=>$('.main-nav').classList.toggle('open'));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+ document.addEventListener('volt:cart-cleared',()=>{cart=[];save('cart',cart);counts()});
+ document.querySelector('.collection-grid').addEventListener('click',e=>{const link=e.target.closest('[data-category]');if(!link)return;category=link.dataset.category;$('#category-tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.category===category));render()});
 }
