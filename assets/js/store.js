@@ -4,6 +4,7 @@ import { normalizeCart } from './cart-utils.js';
 import { initCheckout } from './checkout.js';
 import { normalizeAccount } from './account-utils.js';
 import { normalizeWishlist } from './wishlist-utils.js';
+import { initOrders } from './orders.js';
 const $ = (s,root=document)=>root.querySelector(s);
 const money = n => new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(n);
 const read=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem('volt-'+key))??fallback}catch{return fallback}};
@@ -23,6 +24,7 @@ function details(id){const p=products.find(x=>x.id===id);if(!p)return;$('#produc
 function account(){const user=normalizeAccount(read('user',null));$('#account-content').innerHTML=user?`<div class="account-panel"><p class="eyebrow">YOUR VOLT ACCOUNT</p><h2>Welcome back, ${user.name}</h2><p>Signed in as ${user.email}. This is a local demo account on this browser.</p><button class="button button-primary" id="account-logout">Sign out</button></div>`:`<div class="account-panel"><p class="eyebrow">YOUR VOLT ACCOUNT</p><h2>Welcome to Volt.</h2><p>Create a demo account or sign in. Details stay in this browser only.</p><form id="account-form"><div class="form-field"><label for="account-name">Name</label><input id="account-name" name="name" required></div><div class="form-field"><label for="account-email">Email</label><input id="account-email" name="email" type="email" required></div><button class="button button-primary">Create demo account ↗</button></form></div>`;$('#account-dialog').showModal()}
 export function initStore(){
  initCheckout();
+ initOrders();
  $('#year').textContent=new Date().getFullYear();render();counts();
  $('#category-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;$('#category-tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
  $('#product-search').addEventListener('input',e=>{query=e.target.value.toLowerCase().trim();render()});
