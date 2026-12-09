@@ -1,10 +1,11 @@
 import { products } from './products.js';
 import { renderProductDetails } from './details.js';
+import { normalizeCart } from './cart-utils.js';
 const $ = (s,root=document)=>root.querySelector(s);
 const money = n => new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(n);
 const read=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem('volt-'+key))??fallback}catch{return fallback}};
 const save=(key,value)=>localStorage.setItem('volt-'+key,JSON.stringify(value));
-let cart=read('cart'),wishlist=read('wishlist'),category='All',query='',sort='featured';
+let cart=normalizeCart(read('cart')),wishlist=read('wishlist'),category='All',query='',sort='featured';
 let toastTimer;
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
 function counts(){$('#cart-count').textContent=cart.reduce((n,x)=>n+x.qty,0);$('#wishlist-count').textContent=wishlist.length}
