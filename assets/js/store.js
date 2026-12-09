@@ -2,11 +2,13 @@ import { products } from './products.js';
 import { renderProductDetails } from './details.js';
 import { normalizeCart } from './cart-utils.js';
 import { initCheckout } from './checkout.js';
+import { normalizeAccount } from './account-utils.js';
+import { normalizeWishlist } from './wishlist-utils.js';
 const $ = (s,root=document)=>root.querySelector(s);
 const money = n => new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(n);
 const read=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem('volt-'+key))??fallback}catch{return fallback}};
 const save=(key,value)=>localStorage.setItem('volt-'+key,JSON.stringify(value));
-let cart=normalizeCart(read('cart')),wishlist=read('wishlist'),category='All',query='',sort='featured';
+let cart=normalizeCart(read('cart')),wishlist=normalizeWishlist(read('wishlist')),category='All',query='',sort='featured';
 let toastTimer;
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
 function counts(){$('#cart-count').textContent=cart.reduce((n,x)=>n+x.qty,0);$('#wishlist-count').textContent=wishlist.length}
@@ -18,7 +20,7 @@ function addCart(id){const item=cart.find(x=>x.id===id);item?item.qty++:cart.pus
 function cartView(){if(!cart.length)return openDrawer('Your bag','<p class="empty-state">Your bag is waiting for something good.</p>');const total=cart.reduce((n,x)=>n+products.find(p=>p.id===x.id).price*x.qty,0);const rows=cart.map(x=>{const p=products.find(v=>v.id===x.id);return `<div class="drawer-row"><img src="${p.image}" alt=""><div><h3>${p.name}</h3><p>${money(p.price)}</p><div class="qty-control"><button data-qty="${p.id}" data-delta="-1">−</button>${x.qty}<button data-qty="${p.id}" data-delta="1">+</button></div></div><button class="icon-button" data-remove="${p.id}" aria-label="Remove item">×</button></div>`}).join('');openDrawer('Your bag',rows,`<div class="drawer-total"><span>Subtotal</span><span>${money(total)}</span></div><button class="button button-primary" id="checkout-start">Continue to checkout ↗</button>`)}
 function wishlistView(){const items=products.filter(p=>wishlist.includes(p.id));openDrawer('Saved pieces',items.length?items.map(p=>`<div class="drawer-row"><img src="${p.image}" alt=""><div><h3>${p.name}</h3><p>${money(p.price)}</p><button class="text-link" data-add="${p.id}">Add to bag +</button></div><button class="icon-button" data-wish="${p.id}">♥</button></div>`).join(''):'<p class="empty-state">Save the pieces you want to come back to.</p>')}
 function details(id){const p=products.find(x=>x.id===id);if(!p)return;$('#product-dialog-content').innerHTML=renderProductDetails(p,money);$('#product-dialog').showModal()}
-function account(){const user=read('user',null);$('#account-content').innerHTML=user?`<div class="account-panel"><p class="eyebrow">YOUR VOLT ACCOUNT</p><h2>Welcome back, ${user.name}</h2><p>Signed in as ${user.email}. This is a local demo account on this browser.</p><button class="button button-primary" id="account-logout">Sign out</button></div>`:`<div class="account-panel"><p class="eyebrow">YOUR VOLT ACCOUNT</p><h2>Welcome to Volt.</h2><p>Create a demo account or sign in. Details stay in this browser only.</p><form id="account-form"><div class="form-field"><label for="account-name">Name</label><input id="account-name" name="name" required></div><div class="form-field"><label for="account-email">Email</label><input id="account-email" name="email" type="email" required></div><button class="button button-primary">Create demo account ↗</button></form></div>`;$('#account-dialog').showModal()}
+function account(){const user=normalizeAccount(read('user',null));$('#account-content').innerHTML=user?`<div class="account-panel"><p class="eyebrow">YOUR VOLT ACCOUNT</p><h2>Welcome back, ${user.name}</h2><p>Signed in as ${user.email}. This is a local demo account on this browser.</p><button class="button button-primary" id="account-logout">Sign out</button></div>`:`<div class="account-panel"><p class="eyebrow">YOUR VOLT ACCOUNT</p><h2>Welcome to Volt.</h2><p>Create a demo account or sign in. Details stay in this browser only.</p><form id="account-form"><div class="form-field"><label for="account-name">Name</label><input id="account-name" name="name" required></div><div class="form-field"><label for="account-email">Email</label><input id="account-email" name="email" type="email" required></div><button class="button button-primary">Create demo account ↗</button></form></div>`;$('#account-dialog').showModal()}
 export function initStore(){
  initCheckout();
  $('#year').textContent=new Date().getFullYear();render();counts();
