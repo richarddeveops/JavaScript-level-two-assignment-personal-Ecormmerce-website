@@ -228,7 +228,7 @@ img{display:block;max-width:100%}
 
 
 /* CSS-only theme system: Obsidian is the default premium electronics direction. */
-.theme-state{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.theme-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .theme-switcher{display:flex;align-items:center;gap:7px}
 .theme-switcher-label{font:7px var(--mono);letter-spacing:.13em;color:#64717d;margin-right:3px}
 .theme-choice{display:flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid transparent;color:#71808b;cursor:pointer;font:7px var(--mono);letter-spacing:.02em;transition:all .2s}
