@@ -5,6 +5,7 @@ import { initCheckout } from './checkout.js';
 import { normalizeAccount } from './account-utils.js';
 import { normalizeWishlist } from './wishlist-utils.js';
 import { initOrders } from './orders.js';
+import { initAdmin } from './admin.js';
 const $ = (s,root=document)=>root.querySelector(s);
 const money = n => new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(n);
 const read=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem('volt-'+key))??fallback}catch{return fallback}};
@@ -25,6 +26,7 @@ function account(){const user=normalizeAccount(read('user',null));$('#account-co
 export function initStore(){
  initCheckout();
  initOrders();
+ initAdmin();
  $('#year').textContent=new Date().getFullYear();render();counts();
  $('#category-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;$('#category-tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
  $('#product-search').addEventListener('input',e=>{query=e.target.value.toLowerCase().trim();render()});
