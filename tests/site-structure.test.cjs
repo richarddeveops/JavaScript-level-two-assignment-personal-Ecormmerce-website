@@ -33,7 +33,7 @@ test("sign-in page distinguishes local demo profiles from real authentication",(
   assert.match(html,/Create account/);
   assert.match(html,/No server authentication/);
   assert.match(js,/password is discarded/);
-  assert.match(js,/password is not stored or verified/);
+  assert.match(js,/password field is not stored or verified/);
 });
 test("all authored local images on static pages have alt text and exist",()=>{
   for(const page of pages){
