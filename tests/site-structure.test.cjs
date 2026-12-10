@@ -72,6 +72,6 @@ test("dynamic product and order dialogs clearly identify demo context", () => {
   assert.match(app, /Demo order confirmation/);
   assert.match(app, /Demo order history/);
   assert.match(app, /Local demo administration/);
-  assert.match(app, /Decrease \\$\\{product\\.name\\} quantity/);
-  assert.match(app, /Increase \\$\\{product\\.name\\} quantity/);
+  assert.ok(app.includes('aria-label="Decrease ${product.name} quantity"'));
+  assert.ok(app.includes('aria-label="Increase ${product.name} quantity"'));
 });
