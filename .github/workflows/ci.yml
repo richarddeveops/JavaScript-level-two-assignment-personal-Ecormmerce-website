@@ -12,6 +12,7 @@ on:
       - main
       - integration/ecommerce-store
       - perf/frontend-asset-optimization
+      - redesign/volt-market-complete-storefront
 
 permissions:
   contents: read
