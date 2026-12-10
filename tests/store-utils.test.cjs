@@ -76,15 +76,18 @@ test("rejects invalid account profile data", async () => {
 
 test("catalogue includes every product department and local product image", async () => {
   const { products } = await import("../assets/js/products.js");
-  const counts = Object.groupBy(products, (product) => product.category);
+  const counts = products.reduce((groups, product) => {
+    groups[product.category] = (groups[product.category] || 0) + 1;
+    return groups;
+  }, {});
 
   assert.equal(products.length, 53);
-  assert.equal(counts.Audio.length, 10);
-  assert.equal(counts.Phones.length, 11);
-  assert.equal(counts.Computers.length, 11);
-  assert.equal(counts.Wearables.length, 9);
-  assert.equal(counts.Accessories.length, 5);
-  assert.equal(counts.Gaming.length, 7);
+  assert.equal(counts.Audio, 10);
+  assert.equal(counts.Phones, 11);
+  assert.equal(counts.Computers, 11);
+  assert.equal(counts.Wearables, 9);
+  assert.equal(counts.Accessories, 5);
+  assert.equal(counts.Gaming, 7);
 
   for (const product of products) {
     assert.ok(product.image.startsWith("assets/images/"));
