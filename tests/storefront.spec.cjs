@@ -9,10 +9,10 @@ test("landing page, themes and hero controls render", async ({ page }) => {
   await expect(page).toHaveTitle(/VOLT MARKET/i);
   await expect(page.locator("#main-content h1")).toContainText("Objects for");
   await expect(page.locator(".demo-disclaimer")).toContainText("NO LIVE INVENTORY OR PAYMENTS");
-  await page.locator("#theme-arctic").check({ force: true });
+  await page.locator('label[for="theme-arctic"]').click();
   await expect.poll(() => page.locator("body").evaluate((node) => getComputedStyle(node).getPropertyValue("--acid").trim())).toBe("#2864d8");
-  await page.locator("#theme-obsidian").check({ force: true });
-  await page.locator("#hero-feature-2").check({ force: true });
+  await page.locator('label[for="theme-obsidian"]').click();
+  await page.locator('.hero-slide-controls label[for="hero-feature-2"]').click();
   await expect(page.locator(".hero-slide:nth-child(2)")).toHaveCSS("opacity", "1");
 });
 
