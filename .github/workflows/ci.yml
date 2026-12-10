@@ -1,12 +1,21 @@
 name: Verify storefront
+
 on:
   push:
     branches:
-      - feat/quality-and-documentation
+      - main
+      - 'perf/**'
+      - 'redesign/**'
+      - 'feat/**'
   pull_request:
     branches:
       - main
       - integration/ecommerce-store
+      - perf/frontend-asset-optimization
+
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -17,5 +26,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Verify JavaScript and utility tests
+      - name: Verify JavaScript, catalogue and document structure
         run: npm run verify
