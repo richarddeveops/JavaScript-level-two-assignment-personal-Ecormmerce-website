@@ -1,0 +1,21 @@
+name: Verify storefront
+on:
+  push:
+    branches:
+      - feat/quality-and-documentation
+  pull_request:
+    branches:
+      - main
+      - integration/ecommerce-store
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify JavaScript and utility tests
+        run: npm run verify
