@@ -72,3 +72,24 @@ test("rejects invalid account profile data", async () => {
     null
   );
 });
+
+
+test("catalogue includes every product department and local product image", async () => {
+  const { products } = await import("../assets/js/products.js");
+  const counts = Object.groupBy(products, (product) => product.category);
+
+  assert.equal(products.length, 53);
+  assert.equal(counts.Audio.length, 10);
+  assert.equal(counts.Phones.length, 11);
+  assert.equal(counts.Computers.length, 11);
+  assert.equal(counts.Wearables.length, 9);
+  assert.equal(counts.Accessories.length, 5);
+  assert.equal(counts.Gaming.length, 7);
+
+  for (const product of products) {
+    assert.ok(product.image.startsWith("assets/images/"));
+    assert.ok(product.name);
+    assert.ok(product.category);
+    assert.ok(product.price > 0);
+  }
+});
