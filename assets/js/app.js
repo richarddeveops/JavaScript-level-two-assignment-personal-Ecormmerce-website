@@ -417,7 +417,7 @@ function showCart() {
               type="button"
               data-qty="${product.id}"
               data-delta="-1"
-              aria-label="Decrease quantity"
+              aria-label="Decrease ${product.name} quantity"
             >−</button>
 
             <span>${item.qty}</span>
@@ -426,7 +426,7 @@ function showCart() {
               type="button"
               data-qty="${product.id}"
               data-delta="1"
-              aria-label="Increase quantity"
+              aria-label="Increase ${product.name} quantity"
             >+</button>
           </div>
         </div>
@@ -523,7 +523,8 @@ function showProductDetails(productId) {
     return;
   }
 
-  const isDemoListing = product.description.toLowerCase().includes("illustrative");
+  // Every catalogue record is sample data, so every detail view carries the disclosure.
+  const isDemoListing = true;
   const details = `
     <div class="detail-layout">
       <img src="${product.image}" alt="${product.name}">
@@ -638,6 +639,7 @@ function createCheckoutDialog() {
   const dialog = document.createElement("dialog");
   dialog.id = "checkout-dialog";
   dialog.className = "account-dialog";
+  dialog.setAttribute("aria-label", "Demo checkout");
 
   dialog.innerHTML = `
     <button
@@ -795,6 +797,7 @@ function finishCheckout(event) {
 function showOrderConfirmation(order) {
   const dialog = document.createElement("dialog");
   dialog.className = "account-dialog";
+  dialog.setAttribute("aria-label", "Demo order confirmation");
 
   dialog.innerHTML = `
     <div class="account-panel">
@@ -832,6 +835,7 @@ function showOrderHistory() {
   const dialog = document.createElement("dialog");
 
   dialog.className = "account-dialog";
+  dialog.setAttribute("aria-label", "Demo order history");
 
   const orderCards = orders.map((order) => {
     const itemCount = order.items.reduce((total, item) => {
@@ -899,6 +903,7 @@ function showAdminDashboard() {
 
   const dialog = document.createElement("dialog");
   dialog.className = "account-dialog admin-dialog";
+  dialog.setAttribute("aria-label", "Local demo administration");
 
   const orderRows = orders.map((order) => `
     <div class="admin-order">
@@ -1320,11 +1325,11 @@ function setupGeneralEvents() {
     const message = select("#newsletter-message");
 
     if (message) {
-      message.textContent = "You’re on the list — thanks for joining.";
+      message.textContent = "Demo only — no email was stored or sent.";
     }
 
     event.target.reset();
-    showMessage("Subscribed to Volt dispatch");
+    showMessage("Demo newsletter interaction only — nothing was sent");
   });
 
   select("#drawer")?.addEventListener("click", (event) => {

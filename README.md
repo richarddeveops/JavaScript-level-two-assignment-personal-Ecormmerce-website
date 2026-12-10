@@ -1,31 +1,40 @@
-# Volt Market — Electronics Store Demo
+# VOLT MARKET — Electronics Storefront Concept
 
-**Volt Market** is a responsive electronics storefront concept built with HTML, CSS and Vanilla JavaScript. It is designed as a complete frontend demonstration, with no framework or build step.
+VOLT MARKET is a responsive, single-page electronics storefront concept built with semantic HTML, CSS and vanilla JavaScript. It is a portfolio/demo project, not a live retailer or production commerce service.
 
-## Features
+## What the demo includes
 
-- Editorial storefront with featured collections and product cards.
-- Electronics catalogue with category filtering, live search and sorting.
-- Product detail dialog with specifications and ratings.
-- Shopping cart with quantity controls, subtotal calculation and LocalStorage persistence.
-- Wishlist saved locally in the browser.
-- Demo checkout with delivery details and simulated payment options.
-- Order history and a local demo admin order-status dashboard.
-- Four switchable themes: Obsidian, Arctic, Luxe and Neo.
-- Responsive layouts for desktop, tablet and mobile.
-- Accessible labels, keyboard focus styles and reduced-motion support.
+- Editorial landing page with a CSS-driven four-product hero slider.
+- Three collection entry points and a 53-item illustrative catalogue across six departments.
+- Category filtering, live search and product sorting.
+- Product detail modal with sample descriptions and specifications.
+- Shopping bag with quantity controls, subtotal calculation and browser LocalStorage persistence.
+- Wishlist, demo account interface, simulated checkout, order history and demo admin order-status controls.
+- Four visual themes: Obsidian, Arctic, Luxe and Neo.
+- Three layout directions: Obsidian Future, Arctic Minimal and Editorial Tech.
+- Bootstrap 5 modal/offcanvas components, Animate.css entrances and responsive layouts.
+- Keyboard focus styles, skip navigation, reduced-motion support and local image assets.
+
+## Important demo limitations
+
+- Product names, images, ratings, specifications and prices are illustrative sample data. They are not verified listings, quotes or inventory.
+- Cart, wishlist, account and order data are stored locally in the current browser only.
+- Account and admin interfaces are demonstrations, not secure authentication or access-controlled administration.
+- Checkout is simulated. No payment is processed, order is submitted to a server, or delivery is arranged.
+- The newsletter form only demonstrates a front-end interaction. It does not store or send an email address.
+- Do not enter real payment credentials or sensitive personal information.
+
+A real commerce launch would require verified product and seller data, backend APIs, secure authentication, database persistence, server-side validation, inventory management, payment-provider integration, privacy controls and fulfilment operations.
 
 ## Run locally
 
-Requires a modern browser. For ES modules, use a local static server from the project root:
+Requires a modern browser and Node.js 20+ for verification. Start a static server from the repository root:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8100
 ```
 
-Then open http://localhost:8000.
-
-No package installation is needed to run the storefront. Node.js 20+ is required only for the optional verification scripts.
+Open http://localhost:8100.
 
 ## Verify
 
@@ -33,42 +42,24 @@ No package installation is needed to run the storefront. Node.js 20+ is required
 npm run verify
 ```
 
-## Local demo data
+The verification suite checks JavaScript syntax, cart/catalogue utilities, document structure, in-page links, image references and product data integrity. Playwright runs Chromium smoke tests for themes, hero controls, category/search, product details, wishlist, bag, checkout and mobile navigation. For local browser tests, run `npm install`, then `npx playwright install chromium`, then `npm run test:browser`.
 
-The app stores cart, wishlist, account profile, theme choice and orders in LocalStorage using the `volt-` key prefix. Data belongs to the current browser and device. Clearing browser storage clears the demo data.
+## Project structure
 
-## Important limitations
-
-- This is not a production e-commerce backend.
-- Demo accounts are not secure authentication. No password is collected or stored.
-- Admin controls are visible demo tools, not access-controlled administration.
-- Checkout creates a simulated order only. It does not charge a card, initiate a bank transfer, or contact a courier.
-- Inventory, pricing and product data are static demo content.
-- Do not enter real payment credentials or sensitive personal information.
-
-A production release would require a backend API, secure authentication, database, server-side validation, inventory controls, payment-provider integration and a delivery/fulfilment workflow.
-
-## Architecture
-
-```
+```text
 index.html
 assets/
   css/styles.css
   js/
     app.js
-    store.js
     products.js
-    details.js
-    cart-utils.js
-    checkout.js
-    account-utils.js
-    wishlist-utils.js
-    orders.js
-    admin.js
-    themes.js
 tests/
+  store-utils.test.cjs
+  site-structure.test.cjs
+.github/workflows/ci.yml
+package.json
 ```
 
 ## Branch workflow
 
-Feature branches are staged in dependency order. Each branch has its own pull request; the integration branch is the combined review target. The default `main` branch is intentionally left unchanged until review and approval.
+Work is developed on feature branches and reviewed before merging. The default `main` branch is not changed directly. Pull requests and pushes to active redesign branches run the verification workflow.
