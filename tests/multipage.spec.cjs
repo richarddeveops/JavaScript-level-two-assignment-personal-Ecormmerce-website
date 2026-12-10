@@ -15,6 +15,15 @@ test("landing page introduces VOLT and links into the shop", async ({page}) => {
   await page.getByRole("link",{name:/Explore the edit/i}).first().click();
   await expect(page).toHaveURL(/shop.html/);
 });
+test("landing hero cycles through all four featured products and exposes manual controls", async ({page}) => {
+  await page.goto("/");
+  await expect(page.locator("[data-hero-slide]")).toHaveCount(4);
+  await expect(page.locator("#hero-feature-caption")).toContainText("STUDIO WIRELESS");
+  await page.locator('[data-hero-slide="2"]').click();
+  await expect(page.locator("#hero-feature-caption")).toContainText("AIRLITE ULTRABOOK 14");
+  await expect(page.locator('[data-hero-slide="2"]')).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator(".ticker-track")).toBeVisible();
+});
 test("shop filters, searches and sorts the catalogue", async ({page}) => {
   await page.goto("/shop.html");
   await expect(page.locator("#product-grid .product-card")).toHaveCount(53);
