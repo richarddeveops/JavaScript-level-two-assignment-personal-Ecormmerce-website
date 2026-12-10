@@ -1504,3 +1504,14 @@ html[data-direction="editorial"] .manifesto-strip {
 .volt-product-modal .detail-layout:has(.vm-variant-input[value="graphite"]:checked) > img { filter:grayscale(.72) brightness(.85); }
 .volt-product-modal .detail-layout:has(.vm-variant-input[value="silver"]:checked) > img { filter:grayscale(.45) brightness(1.12); }
 .volt-product-modal .detail-layout:has(.vm-variant-input[value="midnight"]:checked) > img { filter:hue-rotate(175deg) saturate(.85) brightness(.82); }
+
+/* Performance: keep off-screen sections out of the initial rendering work. */
+@supports (content-visibility: auto) {
+  .collections-section, .shop-section, .feature-section, .closing-banner {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
+}
+
+/* Avoid unnecessary image repaints while preserving the existing product effects. */
+img { height: auto; }
