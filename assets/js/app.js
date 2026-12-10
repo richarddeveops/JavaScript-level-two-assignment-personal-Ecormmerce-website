@@ -1052,6 +1052,30 @@ function setupThemes() {
       }
     });
   });
+
+  // Design directions change layout and visual treatment, independently
+  // from the four colour themes above.
+  const directionSelect = select("#direction-select");
+  const validDirections = ["obsidian", "arctic", "editorial"];
+
+  function applyDirection(directionName) {
+    const validDirection = validDirections.includes(directionName)
+      ? directionName
+      : "obsidian";
+
+    document.documentElement.dataset.direction = validDirection;
+    saveStorage("direction", validDirection);
+
+    if (directionSelect) {
+      directionSelect.value = validDirection;
+    }
+  }
+
+  applyDirection(readStorage("direction", "obsidian"));
+
+  directionSelect?.addEventListener("change", () => {
+    applyDirection(directionSelect.value);
+  });
 }
 
 // --------------------------------------------------
