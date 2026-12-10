@@ -1305,7 +1305,7 @@ function setupGeneralEvents() {
     showMessage("Subscribed to Volt dispatch");
   });
 
-  select("#drawer-content")?.addEventListener("click", (event) => {
+  select("#drawer")?.addEventListener("click", (event) => {
     if (event.target.closest("#checkout-start")) {
       openCheckout();
     }
