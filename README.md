@@ -42,7 +42,7 @@ Open http://localhost:8100.
 npm run verify
 ```
 
-The verification suite checks JavaScript syntax, cart/catalogue utilities, document structure, in-page links, image references and product data integrity. Browser-level visual and interaction checks should still be performed in a real browser at desktop, tablet and mobile widths.
+The verification suite checks JavaScript syntax, cart/catalogue utilities, document structure, in-page links, image references and product data integrity. Playwright runs Chromium smoke tests for themes, hero controls, category/search, product details, wishlist, bag, checkout and mobile navigation. For local browser tests, run `npm install`, then `npx playwright install chromium`, then `npm run test:browser`.
 
 ## Project structure
 
