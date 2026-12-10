@@ -49,6 +49,14 @@ test("shopping bag and checkout complete a simulated order", async ({ page }) =>
   const confirmation = page.locator("dialog[open]").filter({ hasText: "Thank you." });
   await expect(confirmation).toContainText("No payment was taken");
   await confirmation.locator("#order-done").click();
+  await page.locator(".site-footer button.text-link").filter({ hasText: "Order history" }).click();
+  const history = page.locator("dialog[open]").filter({ hasText: "Order history." });
+  await expect(history).toContainText("Demo Customer");
+  await history.locator("[data-close]").click();
+  await page.locator(".site-footer button.text-link").filter({ hasText: "Demo admin" }).click();
+  const admin = page.locator("dialog[open]").filter({ hasText: "LOCAL DEMONSTRATION ONLY" });
+  await expect(admin).toContainText("Store overview.");
+  await admin.locator("[data-close]").click();
 });
 
 test("wishlist and mobile navigation remain usable", async ({ page }) => {
@@ -61,4 +69,17 @@ test("wishlist and mobile navigation remain usable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("#menu-toggle").click();
   await expect(page.locator("#menu-toggle")).toHaveAttribute("aria-expanded", "true");
+});
+
+test("account profile remains local to the current browser", async ({ page }) => {
+  await page.locator("#account-open").click();
+  const account = page.locator("#account-dialog");
+  await expect(account).toBeVisible();
+  await account.locator("#account-name").fill("Demo Account");
+  await account.locator("#account-email").fill("account@example.com");
+  await account.locator("#account-form button[type=submit]").click();
+  await expect(account).not.toBeVisible();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("volt-user")).name)).toBe("Demo Account");
+  await page.locator("#account-open").click();
+  await expect(account).toContainText("Welcome back, Demo Account");
 });
