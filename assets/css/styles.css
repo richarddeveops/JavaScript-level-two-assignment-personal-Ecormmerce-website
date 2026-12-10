@@ -356,3 +356,127 @@ body:has(#theme-neo:checked) .theme-choice span{border-color:#b1a5c8}
 @media(max-width:1100px){.theme-choice b{display:none}.theme-switcher{gap:3px}.theme-choice{padding:5px}}
 @media(max-width:760px){.theme-switcher{margin-left:auto;margin-right:16px}.theme-switcher-label{display:none}.header-right{gap:0}}
 @media(max-width:520px){.theme-switcher{gap:1px;margin-right:10px}.theme-choice{padding:4px}.theme-choice span{width:10px;height:10px}.theme-choice b{display:none}}
+
+
+/* ==========================================================
+   VOLT MARKET — 3D PRODUCT TILT + CURATED COLLECTION ACCORDION
+   CSS-only enhancement. Existing markup and scripts untouched.
+========================================================== */
+
+/* Product imagery: dimensional cover-like tilt on pointer and keyboard focus. */
+.product-visual{
+  perspective:1100px;
+  transform-style:preserve-3d;
+  transition:transform .48s cubic-bezier(.2,.75,.2,1),border-color .3s,box-shadow .48s;
+  will-change:transform;
+}
+.product-card:hover .product-visual,
+.product-card:focus-within .product-visual{
+  transform:translateY(-7px) rotateX(3deg) rotateY(-5deg);
+  border-color:color-mix(in srgb,var(--acid) 55%,var(--line));
+  box-shadow:0 24px 48px #0005;
+}
+.product-card:focus-within .product-visual img{
+  transform:translate3d(0,-8px,55px) rotateY(-8deg) scale(1.06);
+}
+.product-visual:focus-visible{
+  outline:2px solid var(--acid);
+  outline-offset:5px;
+}
+.product-visual:after{
+  transition:opacity .45s ease,transform .45s ease;
+}
+.product-card:hover .product-visual:after,
+.product-card:focus-within .product-visual:after{
+  opacity:.58;
+  transform:translateZ(12px);
+}
+
+/* Curated collections become a CSS image accordion on wider screens. */
+@media(min-width:761px){
+  .collection-grid{
+    display:flex;
+    align-items:stretch;
+    gap:14px;
+  }
+  .collection-card{
+    flex:1 1 0;
+    min-width:0;
+    transition:flex .55s cubic-bezier(.2,.75,.2,1),transform .55s cubic-bezier(.2,.75,.2,1),border-color .3s,box-shadow .45s;
+  }
+  .collection-card:hover,
+  .collection-card:focus,
+  .collection-card:focus-within{
+    flex:1.55 1 0;
+    transform:translateY(-7px) rotateX(2deg);
+    border-color:color-mix(in srgb,var(--acid) 55%,var(--line));
+    box-shadow:0 24px 55px #0005;
+  }
+  .collection-visual{
+    transform-style:preserve-3d;
+  }
+  .collection-visual img{
+    transform:translateZ(0) scale(.94);
+    transition:transform .65s cubic-bezier(.2,.75,.2,1),filter .45s ease;
+  }
+  .collection-card:hover .collection-visual img,
+  .collection-card:focus .collection-visual img,
+  .collection-card:focus-within .collection-visual img{
+    transform:translate3d(0,-5px,42px) rotateY(-7deg) scale(1.04);
+    filter:drop-shadow(0 32px 25px #000a);
+  }
+  .collection-card:focus-visible{
+    outline:2px solid var(--acid);
+    outline-offset:5px;
+  }
+}
+
+/* Keep the accordion readable and predictable on touch-sized screens. */
+@media(max-width:760px){
+  .collection-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+  .collection-card{
+    min-width:0;
+  }
+  .collection-card:hover,
+  .collection-card:focus,
+  .collection-card:focus-within{
+    transform:translateY(-4px);
+  }
+}
+@media(max-width:520px){
+  .collection-grid{grid-template-columns:1fr}
+}
+
+/* Keyboard users get the same product and collection feedback as pointer users. */
+.product-card:focus-within .product-visual img{
+  transform:translate3d(0,-8px,55px) rotateY(-8deg) scale(1.06);
+}
+
+/* Respect motion preferences: preserve the visual hierarchy without movement. */
+@media(prefers-reduced-motion:reduce){
+  .product-visual,
+  .product-visual img,
+  .product-visual:after,
+  .collection-card,
+  .collection-visual img{
+    transition:none!important;
+    will-change:auto;
+  }
+  .product-card:hover .product-visual,
+  .product-card:focus-within .product-visual,
+  .collection-card:hover,
+  .collection-card:focus,
+  .collection-card:focus-within{
+    transform:none!important;
+  }
+  .product-card:hover .product-visual img,
+  .product-card:focus-within .product-visual img,
+  .collection-card:hover .collection-visual img,
+  .collection-card:focus .collection-visual img,
+  .collection-card:focus-within .collection-visual img{
+    transform:none!important;
+  }
+}
