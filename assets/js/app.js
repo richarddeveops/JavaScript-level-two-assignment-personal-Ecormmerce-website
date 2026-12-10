@@ -173,7 +173,7 @@ function updateHeaderCounts() {
 // 4. PRODUCT DISPLAY, SEARCH AND FILTERING
 // --------------------------------------------------
 
-function createFinishOptions(product) {
+function createFinishOptions(product, context = 'card') {
   if (product.id !== 1) {
     return "";
   }
@@ -186,15 +186,16 @@ function createFinishOptions(product) {
         class="vm-variant-input"
         type="radio"
         name="vm-headphone-finish"
-        id="vm-finish-${finish.id}"
+        id="vm-finish-${context}-${finish.id}"
         value="${finish.id}"
+        name="vm-headphone-finish-${context}"
         ${checked}
         aria-label="${finish.label} finish"
       >
 
       <label
         class="vm-variant-panel vm-finish-${finish.id}"
-        for="vm-finish-${finish.id}"
+        for="vm-finish-${context}-${finish.id}"
       >
         <img src="${product.image}" alt="${finish.alt}">
         <span>${finish.label}</span>
@@ -262,7 +263,7 @@ function createProductCard(product, index) {
         </button>
       </div>
 
-      ${createFinishOptions(product)}
+      ${createFinishOptions(product, "modal")}
 
       <div class="product-details">
         <div>
@@ -1139,7 +1140,7 @@ function setupProductEvents() {
 
   productGrid?.addEventListener("change", (event) => {
     const finishInput = event.target.closest(
-      'input[name="vm-headphone-finish"]'
+      'input[name^="vm-headphone-finish"]'
     );
 
     if (!finishInput) {
