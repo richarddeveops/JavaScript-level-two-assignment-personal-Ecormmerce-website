@@ -524,7 +524,7 @@ function showProductDetails(productId) {
 
       <div>
         <span class="product-category">
-          ${product.category} · ★ ${product.rating}
+          ${product.category}${product.rating ? " · ★ " + product.rating : " · Catalogue listing"}
         </span>
 
         <h2>${product.name}</h2>
