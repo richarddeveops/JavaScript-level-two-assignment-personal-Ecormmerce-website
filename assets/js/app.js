@@ -1352,6 +1352,7 @@ function observeScrollEntrances() {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add("animate__animated", "animate__fadeInUp");
+      entry.target.addEventListener("animationend", () => entry.target.classList.remove("animate__animated", "animate__fadeInUp"), { once: true });
       currentObserver.unobserve(entry.target);
     });
   }, { threshold: 0.12 });
