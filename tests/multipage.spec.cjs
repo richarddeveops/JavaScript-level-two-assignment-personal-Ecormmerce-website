@@ -10,7 +10,7 @@ test("all eight storefront pages load and share navigation", async ({page}) => {
 test("landing page introduces VOLT and links into the shop", async ({page}) => {
   await page.goto("/");
   await expect(page.locator("h1")).toContainText("Objects for");
-  await expect(page.locator(".demo-disclaimer")).toContainText("NO LIVE PAYMENTS");
+  await expect(page.locator(".demo-disclaimer")).toContainText("NO LIVE INVENTORY OR PAYMENTS");
   await expect(page.locator("#featured-grid .product-card")).toHaveCount(4);
   await page.getByRole("link",{name:/Explore the edit/i}).first().click();
   await expect(page).toHaveURL(/shop.html/);
