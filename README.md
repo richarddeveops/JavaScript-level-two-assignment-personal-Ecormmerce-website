@@ -1,34 +1,41 @@
-# VOLT MARKET — Electronics Storefront Concept
+# VOLT MARKET — Multi-page Electronics Storefront Concept
 
-VOLT MARKET is a responsive, single-page electronics storefront concept built with semantic HTML, CSS and vanilla JavaScript. It is a portfolio/demo project, not a live retailer or production commerce service.
+VOLT MARKET is a responsive, multi-page electronics storefront concept built with semantic HTML, CSS and vanilla JavaScript. It is a portfolio/demo project, not a live retailer or production commerce service.
 
-## What the demo includes
+## Storefront pages
 
-- Editorial landing page with a CSS-driven four-product hero slider.
-- Three collection entry points and a 53-item illustrative catalogue across six departments.
-- Category filtering, live search and product sorting.
-- Product detail modal with sample descriptions and specifications.
-- Shopping bag with quantity controls, subtotal calculation and browser LocalStorage persistence.
-- Wishlist, demo account interface, simulated checkout, order history and demo admin order-status controls.
+1. **Landing** — brand introduction, hero feature, collections and featured products.
+2. **Shop** — 53 illustrative catalogue listings, category filters, live search and sorting.
+3. **Product** — dedicated product detail route using `product.html?id=PRODUCT_ID`.
+4. **Cart** — editable quantities, item removal and order summary.
+5. **Checkout** — customer and delivery form with a simulated order confirmation.
+6. **About** — the VOLT MARKET story and design principles.
+7. **Contact** — a demo contact form that previews but does not send messages.
+8. **Sign in / Register** — local demo profile interface; no server authentication.
+
+## Shared storefront features
+
+- Cart, wishlist and theme preferences persist across page navigation using browser LocalStorage.
 - Four visual themes: Obsidian, Arctic, Luxe and Neo.
-- Three layout directions: Obsidian Future, Arctic Minimal and Editorial Tech.
-- Bootstrap 5 modal/offcanvas components, Animate.css entrances and responsive layouts.
-- Keyboard focus styles, skip navigation, reduced-motion support and local image assets.
+- Shared 53-product catalogue and local product imagery.
+- Responsive navigation and layouts.
+- Accessible landmarks, skip navigation, labelled controls and reduced-motion support.
+- Bootstrap 5 and Animate.css are included alongside the custom design system.
 
 ## Important demo limitations
 
-- Product names, images, ratings, specifications and prices are illustrative sample data. They are not verified listings, quotes or inventory.
-- Cart, wishlist, account and order data are stored locally in the current browser only.
-- Account and admin interfaces are demonstrations, not secure authentication or access-controlled administration.
-- Checkout is simulated. No payment is processed, order is submitted to a server, or delivery is arranged.
-- The newsletter form only demonstrates a front-end interaction. It does not store or send an email address.
+- Product names, images, ratings, specifications and NGN prices are illustrative sample data. They are not verified listings, quotes or inventory.
+- Cart, wishlist, theme and demo profile data stay in the current browser only.
+- Sign-in is not secure authentication. The demo stores a profile name and email only; passwords are discarded and never verified.
+- Checkout creates a local sample order. No payment is processed, order is submitted to a server, or delivery is arranged.
+- The contact form only previews a demo interaction. It does not send or store messages.
 - Do not enter real payment credentials or sensitive personal information.
 
-A real commerce launch would require verified product and seller data, backend APIs, secure authentication, database persistence, server-side validation, inventory management, payment-provider integration, privacy controls and fulfilment operations.
+A real commerce launch would require verified seller and product data, backend APIs, secure authentication, database persistence, server-side validation, inventory management, payment-provider integration, privacy controls and fulfilment operations.
 
 ## Run locally
 
-Requires a modern browser and Node.js 20+ for verification. Start a static server from the repository root:
+Requires Node.js 20+ for verification. From the repository root:
 
 ```bash
 python3 -m http.server 8100
@@ -39,27 +46,41 @@ Open http://localhost:8100.
 ## Verify
 
 ```bash
+npm install
 npm run verify
+npx playwright install chromium
+npm run test:browser
 ```
 
-The verification suite checks JavaScript syntax, cart/catalogue utilities, document structure, in-page links, image references and product data integrity. Playwright runs Chromium smoke tests for themes, hero controls, category/search, product details, wishlist, bag, checkout and mobile navigation. For local browser tests, run `npm install`, then `npx playwright install chromium`, then `npm run test:browser`.
+The Node suite checks the page architecture, catalogue integrity, local image references and demo disclosures. Playwright checks cross-page navigation, search/filtering, product details, shared cart and wishlist state, checkout, account registration and contact-form behaviour.
 
 ## Project structure
 
 ```text
 index.html
+shop.html
+product.html
+cart.html
+checkout.html
+about.html
+contact.html
+signin.html
 assets/
-  css/styles.css
+  css/
+    styles.css
+    multipage.css
   js/
     app.js
+    multipage.js
     products.js
 tests/
   store-utils.test.cjs
   site-structure.test.cjs
+  multipage.spec.cjs
 .github/workflows/ci.yml
 package.json
 ```
 
 ## Branch workflow
 
-Work is developed on feature branches and reviewed before merging. The default `main` branch is not changed directly. Pull requests and pushes to active redesign branches run the verification workflow.
+Work is developed on feature branches and reviewed before merging. The default `main` branch is not changed directly. Pull requests and pushes to active feature branches run the verification workflow.
