@@ -1320,11 +1320,11 @@ function setupGeneralEvents() {
     const message = select("#newsletter-message");
 
     if (message) {
-      message.textContent = "You’re on the list — thanks for joining.";
+      message.textContent = "Demo only — no email was stored or sent.";
     }
 
     event.target.reset();
-    showMessage("Subscribed to Volt dispatch");
+    showMessage("Demo newsletter interaction only — nothing was sent");
   });
 
   select("#drawer")?.addEventListener("click", (event) => {
