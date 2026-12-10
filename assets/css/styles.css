@@ -356,3 +356,164 @@ body:has(#theme-neo:checked) .theme-choice span{border-color:#b1a5c8}
 @media(max-width:1100px){.theme-choice b{display:none}.theme-switcher{gap:3px}.theme-choice{padding:5px}}
 @media(max-width:760px){.theme-switcher{margin-left:auto;margin-right:16px}.theme-switcher-label{display:none}.header-right{gap:0}}
 @media(max-width:520px){.theme-switcher{gap:1px;margin-right:10px}.theme-choice{padding:4px}.theme-choice span{width:10px;height:10px}.theme-choice b{display:none}}
+
+
+/* =========================================
+   VOLT MARKET — PRODUCT INTERACTION POLISH
+   CSS only; namespaced additions preserve existing storefront hooks.
+   ========================================= */
+
+/* Variant image accordion: fixed height keeps prices and CTAs shift-free. */
+.vm-variant-accordion{
+  min-width:0;
+  padding:11px 0 0;
+}
+.vm-variant-heading{
+  display:block;
+  margin:0 0 7px;
+  color:var(--muted);
+  font:7px var(--mono);
+  letter-spacing:.14em;
+}
+.vm-variant-panels{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:5px;
+  height:70px;
+  min-width:0;
+  transition:grid-template-columns .35s ease;
+}
+.vm-variant-input{
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+.vm-variant-panel{
+  position:relative;
+  display:block;
+  min-width:0;
+  height:70px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--panel);
+  cursor:pointer;
+  transition:border-color .25s ease,transform .25s ease,opacity .25s ease;
+}
+.vm-variant-panel img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.78;
+  transition:transform .4s ease,filter .4s ease,opacity .25s ease;
+}
+.vm-variant-panel span{
+  position:absolute;
+  inset:auto 0 0;
+  display:block;
+  padding:5px 3px;
+  overflow:hidden;
+  background:linear-gradient(transparent,#080d13e8);
+  color:#fff;
+  font:6px var(--mono);
+  letter-spacing:.06em;
+  text-align:center;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.vm-finish-graphite img{filter:grayscale(.72) brightness(.76)}
+.vm-finish-silver img{filter:grayscale(.45) brightness(1.2)}
+.vm-finish-midnight img{filter:hue-rotate(175deg) saturate(.8) brightness(.72)}
+.vm-variant-panels:has(#vm-finish-graphite:checked){grid-template-columns:1.8fr 1fr 1fr}
+.vm-variant-panels:has(#vm-finish-silver:checked){grid-template-columns:1fr 1.8fr 1fr}
+.vm-variant-panels:has(#vm-finish-midnight:checked){grid-template-columns:1fr 1fr 1.8fr}
+.vm-variant-input:checked + .vm-variant-panel{
+  border-color:var(--acid);
+  transform:translateY(-2px);
+}
+.vm-variant-input:checked + .vm-variant-panel img,
+.vm-variant-panel:hover img{
+  opacity:1;
+  transform:scale(1.06);
+}
+.vm-variant-input:focus-visible + .vm-variant-panel,
+.vm-variant-panel:focus-within{
+  outline:2px solid var(--acid);
+  outline-offset:3px;
+}
+
+/* Featured product cards: stronger depth and a GPU-friendly moving sheen. */
+.product-card{
+  position:relative;
+  transition:transform .45s cubic-bezier(.2,.75,.2,1),filter .35s ease;
+}
+.product-card:hover,
+.product-card:focus-within{
+  transform:perspective(1100px) translateY(-8px) rotateX(2.5deg) rotateY(-2deg);
+  filter:drop-shadow(0 18px 24px #0004);
+}
+.product-visual{
+  isolation:isolate;
+}
+.product-visual::after{
+  z-index:2;
+  background:linear-gradient(115deg,transparent 28%,#ffffff25 47%,transparent 65%);
+  transform:translateX(-115%);
+  transition:transform .7s cubic-bezier(.2,.75,.2,1);
+}
+.product-card:hover .product-visual::after,
+.product-card:focus-within .product-visual::after{
+  transform:translateX(115%);
+}
+.product-number,.product-badge,.product-visual-plus{
+  z-index:3;
+}
+.product-card:focus-within .product-visual{
+  outline:2px solid var(--acid);
+  outline-offset:3px;
+}
+
+/* Clear, consistent CTA interaction states without changing cart selectors. */
+.button,.product-visual-plus{
+  transition:
+    transform .22s ease,
+    opacity .22s ease,
+    background-color .22s ease,
+    color .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease;
+}
+.button:active,.product-visual-plus:active{
+  transform:translateY(0) scale(.97);
+}
+.button:focus-visible,.product-visual-plus:focus-visible{
+  outline:2px solid var(--acid);
+  outline-offset:4px;
+}
+.button-primary:hover{
+  box-shadow:0 9px 24px #c6ff4d24;
+}
+.button-outline:hover{
+  box-shadow:0 8px 22px #c6ff4d16;
+}
+
+@media(max-width:760px){
+  .vm-variant-panels,.vm-variant-panel{height:64px}
+}
+@media(prefers-reduced-motion:reduce){
+  .vm-variant-panels,.vm-variant-panel,.vm-variant-panel img,
+  .product-card,.product-visual::after,.button,.product-visual-plus{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+  .product-card:hover,.product-card:focus-within,
+  .vm-variant-input:checked + .vm-variant-panel,
+  .vm-variant-panel:hover{
+    transform:none!important;
+    filter:none!important;
+  }
+}
