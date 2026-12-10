@@ -1243,6 +1243,9 @@ function setupDialogEvents() {
     if (finishInput) {
       selectedFinish = finishInput.value;
       saveStorage("headphone-finish", selectedFinish);
+      const detailLayout = finishInput.closest(".detail-layout");
+      detailLayout?.classList.remove("vm-card-finish-graphite", "vm-card-finish-silver", "vm-card-finish-midnight");
+      detailLayout?.classList.add("vm-card-finish-" + selectedFinish);
       showMessage("Selected " + selectedFinish.toUpperCase() + " finish");
     }
   });
