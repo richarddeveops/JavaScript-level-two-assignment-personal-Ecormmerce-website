@@ -1491,3 +1491,8 @@ html[data-direction="editorial"] .manifesto-strip {
 @media (max-width:600px) { .hero-slide-caption { right:4px; bottom:42px; } .hero-slide-controls { bottom:0; } .volt-offcanvas .offcanvas-header { padding:20px 18px 14px; } .volt-offcanvas .offcanvas-body { padding:0 18px 14px; } .volt-offcanvas .drawer-foot { padding:14px 18px max(16px,env(safe-area-inset-bottom)); } }
 .button span,.collection-bottom i,.shop-bottom a span,.bag-link i { display:inline-block; transition:transform .25s ease; }
 .button:hover span,.collection-card:hover .collection-bottom i,.shop-bottom a:hover span,.bag-link:hover i { transform:translate(.5px,-.5px); }
+
+.hero-slide img { width:100%; height:100%; object-fit:contain; border-radius:18px; mask-image:none; -webkit-mask-image:none; mix-blend-mode:normal; transform:none; }
+.volt-product-modal .vm-card-finish-graphite > img { filter:grayscale(.72) brightness(.85); }
+.volt-product-modal .vm-card-finish-silver > img { filter:grayscale(.45) brightness(1.12); }
+.volt-product-modal .vm-card-finish-midnight > img { filter:hue-rotate(175deg) saturate(.85) brightness(.82); }
