@@ -1,0 +1,79 @@
+const { test, expect } = require("@playwright/test");
+test("all eight storefront pages load and share navigation", async ({page}) => {
+  for (const route of ["/","/shop.html","/product.html?id=1","/cart.html","/checkout.html","/about.html","/contact.html","/signin.html"]) {
+    await page.goto(route);
+    await expect(page.locator("header.site-header")).toBeVisible();
+    await expect(page.locator("footer.site-footer")).toBeVisible();
+    await expect(page.locator("#main-content")).toBeVisible();
+  }
+});
+test("landing page introduces VOLT and links into the shop", async ({page}) => {
+  await page.goto("/");
+  await expect(page.locator("h1")).toContainText("Objects for");
+  await expect(page.locator(".demo-disclaimer")).toContainText("NO LIVE INVENTORY OR PAYMENTS");
+  await expect(page.locator("#featured-grid .product-card")).toHaveCount(4);
+  await page.getByRole("link",{name:/Explore the edit/i}).first().click();
+  await expect(page).toHaveURL(/shop.html/);
+});
+test("shop filters, searches and sorts the catalogue", async ({page}) => {
+  await page.goto("/shop.html");
+  await expect(page.locator("#product-grid .product-card")).toHaveCount(53);
+  await page.locator('[data-category="Phones"]').click();
+  await expect(page.locator("#product-grid .product-card")).toHaveCount(11);
+  await page.locator("#product-search").fill("Nova Pro");
+  await expect(page.locator("#product-grid .product-card")).toHaveCount(1);
+});
+test("product detail route resolves product IDs and adds to shared cart", async ({page}) => {
+  await page.goto("/product.html?id=1");
+  await expect(page.locator(".product-detail-copy h1")).toContainText("Studio Wireless Headphones");
+  await page.locator("#product-quantity").fill("2");
+  await page.locator("#product-add").click();
+  await expect(page.locator("#cart-count")).toHaveText("02");
+  await page.goto("/cart.html");
+  await expect(page.locator(".cart-row")).toHaveCount(1);
+  await expect(page.locator(".cart-row")).toContainText("Studio Wireless Headphones");
+});
+test("cart quantities persist and checkout creates a local demo order", async ({page}) => {
+  await page.goto("/product.html?id=2");
+  await page.locator("#product-add").click();
+  await page.goto("/cart.html");
+  await page.locator('[data-qty="2"][data-delta="1"]').click();
+  await expect(page.locator(".cart-row")).toContainText("2");
+  await page.goto("/checkout.html");
+  await page.locator("#co-name").fill("Demo Customer");
+  await page.locator("#co-email").fill("demo@example.com");
+  await page.locator("#co-phone").fill("08000000000");
+  await page.locator("#co-address").fill("1 Demo Street");
+  await page.locator("#co-city").fill("Lagos");
+  await page.locator("#checkout-form button[type=submit]").click();
+  await expect(page.locator("#checkout-page")).toContainText("DEMO ORDER CREATED");
+  await expect(page.locator("#checkout-page")).toContainText("No payment was taken");
+});
+test("wishlist and theme preferences are shared across pages", async ({page}) => {
+  await page.goto("/shop.html");
+  await page.locator('[data-wish="1"]').click();
+  await page.locator('[data-theme-choice="arctic"]').click();
+  await page.goto("/about.html");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","arctic");
+  await page.goto("/shop.html");
+  await expect(page.locator('[data-wish="1"]')).toHaveAttribute("aria-pressed","true");
+});
+test("sign-in and registration clearly remain demo-only", async ({page}) => {
+  await page.goto("/signin.html");
+  await page.locator('[data-auth-mode="register"]').click();
+  await page.locator("#register-name").fill("Demo User");
+  await page.locator("#register-email").fill("demo@example.com");
+  await page.locator("#register-password").fill("example123");
+  await page.locator("#register-form button[type=submit]").click();
+  await expect(page.locator("#auth-feedback")).toContainText("password is discarded");
+  await expect(page.locator("#account-status")).toContainText("Demo User");
+});
+test("contact form previews but does not send messages", async ({page}) => {
+  await page.goto("/contact.html");
+  await page.locator("#contact-name").fill("Demo");
+  await page.locator("#contact-email").fill("demo@example.com");
+  await page.locator("#contact-subject").fill("Question");
+  await page.locator("#contact-message").fill("Hello");
+  await page.locator("#contact-form button[type=submit]").click();
+  await expect(page.locator("#contact-feedback")).toContainText("does not send");
+});
