@@ -10,20 +10,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="assets/js/app.js"></script>
 </head>
 <body>
-  <input class="theme-input" type="radio" name="site-theme" id="theme-obsidian" checked aria-label="Obsidian theme">
-  <input class="theme-input" type="radio" name="site-theme" id="theme-arctic" aria-label="Arctic theme">
-  <input class="theme-input" type="radio" name="site-theme" id="theme-luxe" aria-label="Luxe theme">
-  <input class="theme-input" type="radio" name="site-theme" id="theme-neo" aria-label="Neo theme">
-  <div class="announcement"><span class="status-dot"></span> LAGOS, NIGERIA <span class="announcement-divider">/</span> DELIVERY, DONE DIFFERENTLY <a href="#shipping">Explore delivery <span aria-hidden="true">↗</span></a></div>
+  <input class="theme-input" type="radio" name="site-theme" id="theme-obsidian" value="obsidian" checked aria-label="Obsidian theme">
+  <input class="theme-input" type="radio" name="site-theme" id="theme-arctic" value="arctic" aria-label="Arctic theme">
+  <input class="theme-input" type="radio" name="site-theme" id="theme-luxe" value="luxe" aria-label="Luxe theme">
+  <input class="theme-input" type="radio" name="site-theme" id="theme-neo" value="neo" aria-label="Neo theme">
+
+  <div class="announcement">
+    <span class="status-dot"></span>
+    LAGOS, NIGERIA <span class="announcement-divider">/</span> DELIVERY, DONE DIFFERENTLY
+    <a href="#shipping">Explore delivery <span aria-hidden="true">↗</span></a>
+  </div>
+
   <header class="site-header">
-    <a class="brand" href="#" aria-label="Volt Market home"><span class="brand-symbol">V<span></span></span><span class="brand-word">VOLT<span>MARKET</span></span></a>
+    <a class="brand" href="#" aria-label="Volt Market home">
+      <span class="brand-symbol">V<span></span></span>
+      <span class="brand-word">VOLT<span>MARKET</span></span>
+    </a>
+
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#shop">Shop <span>01</span></a>
       <a href="#collections">Collections <span>02</span></a>
       <a href="#standard">Our standard <span>03</span></a>
     </nav>
+
     <div class="header-right">
       <div class="theme-switcher" role="group" aria-label="Choose a visual theme">
         <span class="theme-switcher-label">THEME</span>
@@ -31,7 +43,27 @@
         <label for="theme-arctic" class="theme-choice theme-choice-arctic" title="Arctic — crisp light"><span></span><b>Arctic</b></label>
         <label for="theme-luxe" class="theme-choice theme-choice-luxe" title="Luxe — warm editorial"><span></span><b>Luxe</b></label>
         <label for="theme-neo" class="theme-choice theme-choice-neo" title="Neo — electric violet"><span></span><b>Neo</b></label>
-      </div><span class="header-note">TECH, WITH INTENTION.</span><a class="bag-link" href="#shop" aria-label="Shopping bag">BAG <span>00</span><i aria-hidden="true">↗</i></a></div>
+      </div>
+
+      <div class="header-actions">
+        <button class="header-action-btn" id="search-toggle" type="button" aria-label="Focus product search" title="Search products">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        </button>
+        <button class="header-action-btn" id="account-open" type="button" aria-label="Account" title="Account">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21c.6-4.2 3.1-6.3 7.5-6.3s6.9 2.1 7.5 6.3"/></svg>
+        </button>
+        <button class="header-action-btn count-button" id="wishlist-open" type="button" aria-label="Saved pieces" title="Wishlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 5.2-8.5 10.3-8.5 10.3S3.5 14 3.5 8.8A4.5 4.5 0 0 1 12 6.2a4.5 4.5 0 0 1 8.5 2.6Z"/></svg>
+          <span class="action-count" id="wishlist-count">0</span>
+        </button>
+        <button class="bag-link" id="cart-open" type="button" aria-label="Open shopping bag">
+          BAG <span id="cart-count">00</span><i aria-hidden="true">↗</i>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main>
@@ -41,8 +73,15 @@
         <p class="eyebrow"><span class="eyebrow-index">01</span> THE MODERN TECH DEPARTMENT</p>
         <h1 id="hero-title">Objects for<br>what's <em>next.</em></h1>
         <p class="hero-description">Good technology should do more than work. It should move you, sharpen your ideas and make the everyday feel extraordinary.</p>
-        <div class="hero-cta-row"><a class="button button-primary" href="#shop">Explore the edit <span aria-hidden="true">↗</span></a><a class="quiet-link" href="#collections">Discover our world <span aria-hidden="true">↓</span></a></div>
-        <div class="hero-footnote"><span class="footnote-line"></span><span>CURATED ELECTRONICS</span><span class="footnote-muted">LAGOS · EST. 2026</span></div>
+        <div class="hero-cta-row">
+          <a class="button button-primary" href="#shop">Explore the edit <span aria-hidden="true">↗</span></a>
+          <a class="quiet-link" href="#collections">Discover our world <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-footnote">
+          <span class="footnote-line"></span>
+          <span>CURATED ELECTRONICS</span>
+          <span class="footnote-muted">LAGOS · EST. 2026</span>
+        </div>
       </div>
 
       <div class="hero-stage" aria-label="Featured wireless headphones displayed in a dimensional composition">
@@ -55,12 +94,25 @@
           <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=90" alt="Sculptural premium wireless headphones">
         </figure>
         <div class="stage-orbit-label orbit-label-top"><span>01 / 04</span><span>THE SOUND SERIES</span></div>
-        <div class="stage-float-card float-card-top"><span class="micro-label">ENGINEERED FOR IMMERSION</span><strong>Hear the<br>difference.</strong><span class="float-card-line"></span></div>
-        <div class="stage-float-card float-card-bottom"><span class="float-card-dot"></span><span>STUDIO WIRELESS</span><strong>₦189,000</strong></div>
+        <div class="stage-float-card float-card-top">
+          <span class="micro-label">ENGINEERED FOR IMMERSION</span>
+          <strong>Hear the<br>difference.</strong>
+          <span class="float-card-line"></span>
+        </div>
+        <div class="stage-float-card float-card-bottom">
+          <span class="float-card-dot"></span>
+          <span>STUDIO WIRELESS</span>
+          <strong>₦189,000</strong>
+        </div>
         <div class="stage-coordinate">06° 27' N<br>03° 23' E</div>
         <span class="stage-vertical-label">DESIGNED TO BE EXPERIENCED</span>
       </div>
-      <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-indicator"><i></i></span><span>01 — 04</span></div>
+
+      <div class="hero-bottom">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="scroll-indicator"><i></i></span>
+        <span>01 — 04</span>
+      </div>
     </section>
 
     <section class="manifesto-strip" id="standard">
@@ -70,19 +122,28 @@
     </section>
 
     <section class="section collections-section" id="collections">
-      <div class="section-topline"><p class="eyebrow"><span class="eyebrow-index">02</span> FIND YOUR FREQUENCY</p><span class="section-count">THREE WAYS IN / 2026</span></div>
-      <div class="section-heading"><h2>Made for the<br><em>way you move.</em></h2><p>From the first call of the day to the last idea at night. Start with what matters to you.</p></div>
+      <div class="section-topline">
+        <p class="eyebrow"><span class="eyebrow-index">02</span> FIND YOUR FREQUENCY</p>
+        <span class="section-count">THREE WAYS IN / 2026</span>
+      </div>
+      <div class="section-heading">
+        <h2>Made for the<br><em>way you move.</em></h2>
+        <p>From the first call of the day to the last idea at night. Start with what matters to you.</p>
+      </div>
       <div class="collection-grid">
-        <a class="collection-card collection-a" href="#shop">
-          <span class="collection-meta">01 / LISTEN</span><div class="collection-visual visual-a"><img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=85" alt="Over-ear headphones"></div>
+        <a class="collection-card collection-a" href="#shop" data-category="Audio">
+          <span class="collection-meta">01 / LISTEN</span>
+          <div class="collection-visual visual-a"><img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=85" alt="Over-ear headphones"></div>
           <div class="collection-bottom"><div><h3>Sound<br>without limits.</h3><span>HEADPHONES · SPEAKERS · AUDIO</span></div><i aria-hidden="true">↗</i></div>
         </a>
-        <a class="collection-card collection-b" href="#shop">
-          <span class="collection-meta">02 / CONNECT</span><div class="collection-visual visual-b"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=85" alt="Modern smartphone"></div>
+        <a class="collection-card collection-b" href="#shop" data-category="Phones">
+          <span class="collection-meta">02 / CONNECT</span>
+          <div class="collection-visual visual-b"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=85" alt="Modern smartphone"></div>
           <div class="collection-bottom"><div><h3>Always in<br>your element.</h3><span>PHONES · WEARABLES · MOBILE</span></div><i aria-hidden="true">↗</i></div>
         </a>
-        <a class="collection-card collection-c" href="#shop">
-          <span class="collection-meta">03 / CREATE</span><div class="collection-visual visual-c"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85" alt="Minimal laptop computer"></div>
+        <a class="collection-card collection-c" href="#shop" data-category="Computers">
+          <span class="collection-meta">03 / CREATE</span>
+          <div class="collection-visual visual-c"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85" alt="Minimal laptop computer"></div>
           <div class="collection-bottom"><div><h3>Make room<br>for more.</h3><span>COMPUTERS · WORKSTATIONS</span></div><i aria-hidden="true">↗</i></div>
         </a>
       </div>
@@ -90,66 +151,120 @@
 
     <section class="shop-section" id="shop">
       <div class="shop-inner">
-        <div class="section-topline"><p class="eyebrow"><span class="eyebrow-index">03</span> THE CURRENT EDIT</p><span class="section-count">A SMALLER, SMARTER SELECTION</span></div>
-        <div class="shop-heading"><div><h2>Consider this<br><em>your shortlist.</em></h2></div><p>Every piece has a reason to be here. No endless aisles, no unnecessary noise — just technology worth knowing.</p></div>
-        <div class="shop-toolbar"><span class="toolbar-label">SELECTED OBJECTS <b>04</b></span><div class="toolbar-categories"><span class="category-active">ALL OBJECTS</span><span>AUDIO</span><span>MOBILE</span><span>COMPUTING</span><span>ACCESSORIES</span></div><span class="toolbar-sort">SORT: FEATURED <i>↘</i></span></div>
-        <div class="product-grid">
-          <article class="product-card">
-            <a class="product-visual product-visual-one" href="#product-one" aria-label="View Studio Wireless Headphones"><span class="product-number">01 / AUDIO</span><span class="product-badge">BESTSELLER</span><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85" alt="Studio Wireless Headphones"><span class="product-visual-plus">↗</span></a>
-
-            <div class="vm-variant-accordion" role="group" aria-label="Headphone finish options">
-              <span class="vm-variant-heading">AVAILABLE FINISHES</span>
-              <div class="vm-variant-panels">
-                <input class="vm-variant-input" type="radio" name="vm-headphone-finish" id="vm-finish-graphite" checked aria-label="Graphite finish">
-                <label class="vm-variant-panel vm-finish-graphite" for="vm-finish-graphite">
-                  <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=360&q=80" alt="Studio headphones, graphite finish">
-                  <span>GRAPHITE</span>
-                </label>
-
-                <input class="vm-variant-input" type="radio" name="vm-headphone-finish" id="vm-finish-silver" aria-label="Silver finish">
-                <label class="vm-variant-panel vm-finish-silver" for="vm-finish-silver">
-                  <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=360&q=80" alt="Studio headphones, silver finish">
-                  <span>SILVER</span>
-                </label>
-
-                <input class="vm-variant-input" type="radio" name="vm-headphone-finish" id="vm-finish-midnight" aria-label="Midnight blue finish">
-                <label class="vm-variant-panel vm-finish-midnight" for="vm-finish-midnight">
-                  <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=360&q=80" alt="Studio headphones, midnight blue finish">
-                  <span>MIDNIGHT</span>
-                </label>
-              </div>
-            </div>
-            <div class="product-details"><div><h3>Studio Wireless Headphones</h3><p>Immersive sound. All-day comfort.</p></div><strong>₦189,000</strong></div>
-          </article>
-          <article class="product-card">
-            <a class="product-visual product-visual-two" href="#product-two" aria-label="View Nova Pro Smartphone"><span class="product-number">02 / MOBILE</span><span class="product-badge badge-outline">NEW ARRIVAL</span><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=85" alt="Nova Pro Smartphone"><span class="product-visual-plus">↗</span></a>
-            <div class="product-details"><div><h3>Nova Pro Smartphone</h3><p>A vivid display. A faster rhythm.</p></div><strong>₦625,000</strong></div>
-          </article>
-          <article class="product-card">
-            <a class="product-visual product-visual-three" href="#product-three" aria-label="View AirLite Ultrabook 14"><span class="product-number">03 / COMPUTING</span><span class="product-badge badge-outline">EDITOR'S PICK</span><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85" alt="AirLite Ultrabook 14"><span class="product-visual-plus">↗</span></a>
-            <div class="product-details"><div><h3>AirLite Ultrabook 14</h3><p>Lightweight power. Focused work.</p></div><strong>₦1,249,000</strong></div>
-          </article>
-          <article class="product-card">
-            <a class="product-visual product-visual-four" href="#product-four" aria-label="View Pulse Smart Watch"><span class="product-number">04 / WEARABLES</span><span class="product-badge badge-outline">JUST IN</span><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" alt="Pulse Smart Watch"><span class="product-visual-plus">↗</span></a>
-            <div class="product-details"><div><h3>Pulse Smart Watch</h3><p>A clearer view of your day.</p></div><strong>₦215,000</strong></div>
-          </article>
+        <div class="section-topline">
+          <p class="eyebrow"><span class="eyebrow-index">03</span> THE CURRENT EDIT</p>
+          <span class="section-count">A SMALLER, SMARTER SELECTION</span>
         </div>
-        <div class="shop-bottom"><span>THE EDIT IS ALWAYS EVOLVING.</span><a href="#collections">EXPLORE ALL DEPARTMENTS <span aria-hidden="true">↗</span></a></div>
+        <div class="shop-heading">
+          <div><h2>Consider this<br><em>your shortlist.</em></h2></div>
+          <p>Every piece has a reason to be here. No endless aisles, no unnecessary noise — just technology worth knowing.</p>
+        </div>
+
+        <div class="shop-toolbar">
+          <span class="toolbar-label">SELECTED OBJECTS <b id="selected-count">08</b></span>
+          <div class="toolbar-categories" id="category-tabs" role="tablist" aria-label="Filter products by category">
+            <button type="button" class="category-active" data-category="All">ALL OBJECTS</button>
+            <button type="button" data-category="Audio">AUDIO</button>
+            <button type="button" data-category="Phones">PHONES</button>
+            <button type="button" data-category="Computers">COMPUTING</button>
+            <button type="button" data-category="Accessories">ACCESSORIES</button>
+          </div>
+          <div class="toolbar-controls">
+            <label class="search-box" for="product-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+              <input id="product-search" type="search" placeholder="Search objects…" aria-label="Search products">
+            </label>
+            <label class="toolbar-sort-wrap" for="sort-products">
+              <span class="sr-only">Sort products</span>
+              <select id="sort-products" class="toolbar-sort" aria-label="Sort products">
+                <option value="featured">SORT: FEATURED</option>
+                <option value="price-low">PRICE: LOW TO HIGH</option>
+                <option value="price-high">PRICE: HIGH TO LOW</option>
+                <option value="name">NAME: A–Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="empty-state hidden" id="empty-state">No objects match your current filter. Try another category or search term.</p>
+
+        <div class="shop-bottom">
+          <span>THE EDIT IS ALWAYS EVOLVING.</span>
+          <a href="#collections">EXPLORE ALL DEPARTMENTS <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
     <section class="feature-section" id="shipping">
       <div class="feature-visual">
-        <div class="feature-grid"></div><div class="feature-halo"></div>
+        <div class="feature-grid"></div>
+        <div class="feature-halo"></div>
         <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1100&q=85" alt="Creative team working with technology">
         <span class="feature-image-caption">TOOLS FOR THE NEXT CHAPTER / 2026</span>
       </div>
-      <div class="feature-copy"><p class="eyebrow"><span class="eyebrow-index">04</span> THE VOLT STANDARD</p><h2>Good tech.<br><em>No guesswork.</em></h2><p>Buying technology should feel considered, not complicated. We're building a shopping experience around clarity: useful details, honest presentation and a smoother path from discovery to delivery.</p><div class="standard-list"><div><span>01</span><strong>Curated with purpose</strong><i>↗</i></div><div><span>02</span><strong>Clear before checkout</strong><i>↗</i></div><div><span>03</span><strong>Delivery that keeps moving</strong><i>↗</i></div></div><a class="button button-outline" href="#shop">Shop the selection <span aria-hidden="true">↗</span></a></div>
+      <div class="feature-copy">
+        <p class="eyebrow"><span class="eyebrow-index">04</span> THE VOLT STANDARD</p>
+        <h2>Good tech.<br><em>No guesswork.</em></h2>
+        <p>Buying technology should feel considered, not complicated. We're building a shopping experience around clarity: useful details, honest presentation and a smoother path from discovery to delivery.</p>
+        <div class="standard-list">
+          <div><span>01</span><strong>Curated with purpose</strong><i>↗</i></div>
+          <div><span>02</span><strong>Clear before checkout</strong><i>↗</i></div>
+          <div><span>03</span><strong>Delivery that keeps moving</strong><i>↗</i></div>
+        </div>
+        <a class="button button-outline" href="#shop">Shop the selection <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
 
-    <section class="closing-banner"><div class="closing-mark">V<span></span></div><p>THE FUTURE IS PERSONAL.</p><h2>Choose what<br><em>moves you.</em></h2><a href="#shop">FIND YOUR NEXT <span aria-hidden="true">↗</span></a><div class="closing-orbit closing-orbit-one"></div><div class="closing-orbit closing-orbit-two"></div></section>
+    <section class="closing-banner">
+      <div class="closing-mark">V<span></span></div>
+      <p>THE FUTURE IS PERSONAL.</p>
+      <h2>Choose what<br><em>moves you.</em></h2>
+      <form id="newsletter-form" class="newsletter-form">
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" placeholder="Join the Volt dispatch — your email" required>
+        <button class="button button-primary" type="submit">JOIN LIST <span aria-hidden="true">↗</span></button>
+        <small id="newsletter-message">Occasional drops &amp; notes. No spam.</small>
+      </form>
+      <a href="#shop">FIND YOUR NEXT <span aria-hidden="true">↗</span></a>
+      <div class="closing-orbit closing-orbit-one"></div>
+      <div class="closing-orbit closing-orbit-two"></div>
+    </section>
   </main>
 
-  <footer class="site-footer"><a class="brand" href="#"><span class="brand-symbol">V<span></span></span><span class="brand-word">VOLT<span>MARKET</span></span></a><p>Technology, thoughtfully chosen.</p><div class="footer-links"><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#standard">Our standard</a></div><span class="footer-copy">© 2026 VOLT MARKET / VISUAL CONCEPT</span></footer>
+  <footer class="site-footer">
+    <a class="brand" href="#"><span class="brand-symbol">V<span></span></span><span class="brand-word">VOLT<span>MARKET</span></span></a>
+    <p>Technology, thoughtfully chosen.</p>
+    <div class="footer-links">
+      <a href="#shop">Shop</a>
+      <a href="#collections">Collections</a>
+      <a href="#standard">Our standard</a>
+    </div>
+    <span class="footer-copy">© <span id="year">2026</span> VOLT MARKET / INTERACTIVE DEMO</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping panel" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow">YOUR SELECTION</p>
+        <h2 id="drawer-title">Your bag</h2>
+      </div>
+      <button class="icon-button" id="drawer-close" type="button" aria-label="Close panel">×</button>
+    </div>
+    <div class="drawer-content" id="drawer-content"></div>
+    <div class="drawer-foot" id="drawer-foot"></div>
+  </aside>
+
+  <dialog class="product-dialog" id="product-dialog" aria-label="Product details">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Close details">×</button>
+    <div id="product-dialog-content"></div>
+  </dialog>
+
+  <dialog class="account-dialog" id="account-dialog" aria-label="Volt account">
+    <button class="dialog-close" id="account-close" type="button" aria-label="Close account">×</button>
+    <div id="account-content"></div>
+  </dialog>
 </body>
 </html>

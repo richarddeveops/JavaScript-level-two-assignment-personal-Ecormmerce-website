@@ -1,2 +1,41 @@
-const themes=['Obsidian','Arctic','Luxe','Neo'];
-export function initThemes(){const actions=document.querySelector('.header-actions');const button=document.createElement('button');button.className='icon-button theme-trigger';button.type='button';button.id='theme-open';button.setAttribute('aria-label','Choose colour theme');button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>';actions.insertBefore(button,actions.firstElementChild);const panel=document.createElement('div');panel.className='theme-panel';panel.id='theme-panel';panel.innerHTML='<p>CHOOSE YOUR THEME</p>'+themes.map(t=>`<button type="button" data-theme-choice="${t.toLowerCase()}"><span class="theme-swatch swatch-${t.toLowerCase()}"></span>${t}<span class="theme-check">✓</span></button>`).join('');actions.append(panel);const apply=theme=>{document.documentElement.dataset.theme=themes.map(t=>t.toLowerCase()).includes(theme)?theme:'obsidian';localStorage.setItem('volt-theme',document.documentElement.dataset.theme);panel.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===document.documentElement.dataset.theme))};apply(localStorage.getItem('volt-theme')||'obsidian');button.addEventListener('click',()=>panel.classList.toggle('open'));panel.addEventListener('click',e=>{const choice=e.target.closest('[data-theme-choice]');if(choice){apply(choice.dataset.themeChoice);panel.classList.remove('open')}});document.addEventListener('click',e=>{if(!panel.contains(e.target)&&e.target!==button)panel.classList.remove('open')})}
+const THEME_COLORS = {
+  obsidian: '#090d12',
+  arctic: '#f3f6fa',
+  luxe: '#f0e9df',
+  neo: '#0d0a17'
+};
+
+export function initThemes() {
+  const inputs = [...document.querySelectorAll('input[name="site-theme"]')];
+  if (!inputs.length) return;
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const valid = new Set(Object.keys(THEME_COLORS));
+
+  const apply = (theme) => {
+    const next = valid.has(theme) ? theme : 'obsidian';
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem('volt-theme', next);
+    } catch {
+      // Ignore storage errors in restricted contexts.
+    }
+    const radio = document.querySelector(`#theme-${next}`);
+    if (radio) radio.checked = true;
+    if (metaTheme) metaTheme.setAttribute('content', THEME_COLORS[next]);
+  };
+
+  let saved = 'obsidian';
+  try {
+    saved = localStorage.getItem('volt-theme') || 'obsidian';
+  } catch {
+    saved = 'obsidian';
+  }
+  apply(saved);
+
+  inputs.forEach((input) => {
+    input.addEventListener('change', () => {
+      if (input.checked) apply(input.value);
+    });
+  });
+}
