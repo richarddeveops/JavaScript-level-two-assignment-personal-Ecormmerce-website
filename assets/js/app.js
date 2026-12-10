@@ -532,7 +532,7 @@ function showProductDetails(productId) {
         <h2 id="product-modal-title">${product.name}</h2>
         <p>${product.description}</p>
         <div class="detail-price">${formatMoney(product.price)}</div>
-        ${createFinishOptions(product)}
+        ${createFinishOptions(product, "modal")}
         ${isDemoListing ? '<p class="demo-product-notice" role="note">ILLUSTRATIVE DEMO ENTRY — confirm the exact model, specifications, availability and final price before purchase.</p>' : ""}
         <h4>At a glance</h4>
         <ul>${product.specs.map((specification) => `<li>${specification}</li>`).join("")}</ul>
