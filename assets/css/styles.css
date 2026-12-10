@@ -1489,3 +1489,5 @@ html[data-direction="editorial"] .manifesto-strip {
 .vm-card-finish-midnight .product-visual img { filter:hue-rotate(175deg) saturate(.85) brightness(.82); }
 @media (max-width:900px) { .volt-product-modal .detail-layout { grid-template-columns:1fr; } .volt-product-modal .detail-layout > img { max-height:360px; } }
 @media (max-width:600px) { .hero-slide-caption { right:4px; bottom:42px; } .hero-slide-controls { bottom:0; } .volt-offcanvas .offcanvas-header { padding:20px 18px 14px; } .volt-offcanvas .offcanvas-body { padding:0 18px 14px; } .volt-offcanvas .drawer-foot { padding:14px 18px max(16px,env(safe-area-inset-bottom)); } }
+.button span,.collection-bottom i,.shop-bottom a span,.bag-link i { display:inline-block; transition:transform .25s ease; }
+.button:hover span,.collection-card:hover .collection-bottom i,.shop-bottom a:hover span,.bag-link:hover i { transform:translate(.5px,-.5px); }
