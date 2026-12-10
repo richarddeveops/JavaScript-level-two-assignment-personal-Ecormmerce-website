@@ -66,5 +66,5 @@ test("checkout and contact flows explicitly avoid real transactions or message d
   const js=read("assets/js/multipage.js");
   assert.match(js,/No payment is processed/);
   assert.match(js,/does not send or store messages/);
-  assert.match(js,/Demo order created/);
+  assert.match(js,/DEMO ORDER CREATED/i);
 });
