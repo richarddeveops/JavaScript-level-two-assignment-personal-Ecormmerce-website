@@ -24,6 +24,16 @@ test("landing hero cycles through all four featured products and exposes manual 
   await expect(page.locator('[data-hero-slide="2"]')).toHaveAttribute("aria-pressed","true");
   await expect(page.locator(".ticker-track")).toBeVisible();
 });
+test("shop renders product images and reveals cards as they enter view", async ({page}) => {
+  await page.goto("/shop.html");
+  const cards=page.locator("#product-grid .product-card");
+  await expect(cards).toHaveCount(53);
+  const firstCard=cards.first();
+  await firstCard.scrollIntoViewIfNeeded();
+  await expect(firstCard).toHaveClass(/is-revealed/);
+  const image=firstCard.locator("img");
+  await expect.poll(()=>image.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+});
 test("shop filters, searches and sorts the catalogue", async ({page}) => {
   await page.goto("/shop.html");
   await expect(page.locator("#product-grid .product-card")).toHaveCount(53);
