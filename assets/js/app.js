@@ -1239,7 +1239,7 @@ function setupDialogEvents() {
     }
   });
   select("#product-dialog-content")?.addEventListener("change", (event) => {
-    const finishInput = event.target.closest('input[name="vm-headphone-finish"]');
+    const finishInput = event.target.closest('input[name^="vm-headphone-finish"]');
     if (finishInput) {
       selectedFinish = finishInput.value;
       saveStorage("headphone-finish", selectedFinish);
