@@ -64,3 +64,14 @@ test("catalogue IDs and local image references are valid", async () => {
     assert.ok(fs.existsSync(path.join(root, product.image)), `Product ${product.id} image is missing: ${product.image}`);
   }
 });
+
+test("dynamic product and order dialogs clearly identify demo context", () => {
+  const app = fs.readFileSync(path.join(root, "assets/js/app.js"), "utf8");
+  assert.match(app, /const isDemoListing = true/);
+  assert.match(app, /Demo checkout/);
+  assert.match(app, /Demo order confirmation/);
+  assert.match(app, /Demo order history/);
+  assert.match(app, /Local demo administration/);
+  assert.match(app, /Decrease \\$\\{product\\.name\\} quantity/);
+  assert.match(app, /Increase \\$\\{product\\.name\\} quantity/);
+});
