@@ -1496,3 +1496,11 @@ html[data-direction="editorial"] .manifesto-strip {
 .volt-product-modal .vm-card-finish-graphite > img { filter:grayscale(.72) brightness(.85); }
 .volt-product-modal .vm-card-finish-silver > img { filter:grayscale(.45) brightness(1.12); }
 .volt-product-modal .vm-card-finish-midnight > img { filter:hue-rotate(175deg) saturate(.85) brightness(.82); }
+
+/* Finish radios directly drive the main product image tint through CSS state selectors. */
+.product-card:has(.vm-variant-input[value="graphite"]:checked) .product-visual img { filter:grayscale(.72) brightness(.85); }
+.product-card:has(.vm-variant-input[value="silver"]:checked) .product-visual img { filter:grayscale(.45) brightness(1.12); }
+.product-card:has(.vm-variant-input[value="midnight"]:checked) .product-visual img { filter:hue-rotate(175deg) saturate(.85) brightness(.82); }
+.volt-product-modal .detail-layout:has(.vm-variant-input[value="graphite"]:checked) > img { filter:grayscale(.72) brightness(.85); }
+.volt-product-modal .detail-layout:has(.vm-variant-input[value="silver"]:checked) > img { filter:grayscale(.45) brightness(1.12); }
+.volt-product-modal .detail-layout:has(.vm-variant-input[value="midnight"]:checked) > img { filter:hue-rotate(175deg) saturate(.85) brightness(.82); }
