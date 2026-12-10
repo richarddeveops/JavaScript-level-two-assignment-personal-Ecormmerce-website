@@ -185,10 +185,9 @@ function createFinishOptions(product, context = 'card') {
       <input
         class="vm-variant-input"
         type="radio"
-        name="vm-headphone-finish"
+        name="vm-headphone-finish-${context}"
         id="vm-finish-${context}-${finish.id}"
         value="${finish.id}"
-        name="vm-headphone-finish-${context}"
         ${checked}
         aria-label="${finish.label} finish"
       >
