@@ -72,7 +72,7 @@ The storefront uses small, classic JavaScript files. Every page loads the shared
 - `contact.js` — contact-form preview.
 - `about.js` — scroll-reveal setup for the static About page.
 
-All scripts use classic deferred loading, so shared functions remain available to page scripts without introducing JavaScript modules at this learning stage. The About page has no page-specific JavaScript because its content is static.
+All scripts use classic deferred loading, so shared functions remain available to page scripts without introducing JavaScript modules at this learning stage. The About page uses a small page-specific script only to initialize its scroll-reveal effects; its content is otherwise static.
 
 ## Project structure
 
