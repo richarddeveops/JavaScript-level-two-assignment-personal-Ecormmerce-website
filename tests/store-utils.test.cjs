@@ -47,15 +47,16 @@ test("every catalogue entry has a valid local image path and product details", (
 
 test("storefront functions are split into shared and page-specific files", () => {
   const files = [
-    "core.js", "commerce.js", "shared.js", "landing.js", "shop.js",
+    "core.js", "auth.js", "commerce.js", "shared.js", "landing.js", "shop.js",
     "product.js", "cart.js", "checkout.js", "account.js", "contact.js"
   ];
   const sources = files.map(file => read("assets/js/" + file)).join("\n");
   for (const functionName of [
-    "getCart", "addToCart", "changeCartQuantity", "removeFromCart",
+    "getCart", "getCartStorageKey", "addToCart", "changeCartQuantity", "removeFromCart",
     "getWishlist", "toggleWishlist", "renderProducts", "updateShop",
     "setupHomePage", "setupHero", "setupProductPage", "renderCart",
-    "setupCheckoutPage", "setupSigninPage", "setupContactPage", "setupHeader"
+    "setupCheckoutPage", "setupSigninPage", "setupContactPage", "setupHeader",
+    "signUp", "logIn", "signOut", "protectPage", "renderOrderHistory"
   ]) {
     assert.match(sources, new RegExp("function " + functionName + "\\("));
   }
@@ -70,16 +71,18 @@ test("each page loads shared scripts before its own page script", () => {
     "checkout.html": "checkout.js",
     "about.html": "about.js",
     "contact.html": "contact.js",
-    "signin.html": "account.js"
+    "signin.html": "account.js",
+    "login.html": "",
+    "signup.html": ""
   };
   for (const [page, pageScript] of Object.entries(expected)) {
     const html = read(page);
     const scripts = [...html.matchAll(new RegExp('<script src="([^"]+)" defer>', "g"))].map(match => match[1]);
-    assert.deepEqual(scripts.slice(0, 4), [
-      "assets/js/products.js", "assets/js/core.js",
+    assert.deepEqual(scripts.slice(0, 5), [
+      "assets/js/products.js", "assets/js/core.js", "assets/js/auth.js",
       "assets/js/commerce.js", "assets/js/shared.js"
     ], page + " must load shared scripts in order");
-    if (pageScript) assert.equal(scripts[4], "assets/js/" + pageScript);
+    if (pageScript) assert.equal(scripts[5], "assets/js/" + pageScript);
     else assert.equal(scripts.length, 5);
     assert.doesNotMatch(html, new RegExp('type="module"'));
     assert.doesNotMatch(html, new RegExp('assets/js/multipage.js'));
