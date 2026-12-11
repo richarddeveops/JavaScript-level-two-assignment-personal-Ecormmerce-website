@@ -30,7 +30,7 @@ test("landing page introduces VOLT and links into the shop", async ({page}) => {
   await expect(page.locator(".demo-disclaimer")).toContainText("NO LIVE INVENTORY OR PAYMENTS");
   await expect(page.locator("#featured-grid .product-card")).toHaveCount(4);
   await page.getByRole("link",{name:/Explore the edit/i}).first().click();
-  await expect(page).toHaveURL(/shop.html/);
+  await expect(page).toHaveURL(/index.html#catalogue/);
 });
 test("index page is the primary product listing and filters the catalogue", async ({page}) => {
   await page.goto("/");
