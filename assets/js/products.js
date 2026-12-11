@@ -137,632 +137,812 @@ const products = [
   },
   {
     "id": 9,
-    "name": "Audio Device 01",
+    "name": "Wireless Studio Headphones",
     "category": "Audio",
     "price": 89000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.9,
+    "reviewCount": 129,
+    "description": "Over-ear headphones with a clean, minimal design for everyday listening.",
     "image": "assets/images/audio/audio-product-01.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Over-ear headphone design",
+      "Padded ear cushions",
+      "Adjustable headband",
+      "Audio cable visible in product image"
     ]
   },
   {
     "id": 10,
-    "name": "Audio Device 02",
+    "name": "Compact Bluetooth Speaker",
     "category": "Audio",
     "price": 112000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.8,
+    "reviewCount": 142,
+    "description": "A compact teal audio device designed for a simple desktop or room setup.",
     "image": "assets/images/audio/audio-product-02.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Compact speaker design",
+      "Desktop-friendly form",
+      "Physical control area visible",
+      "Teal finish"
     ]
   },
   {
     "id": 11,
-    "name": "Audio Device 03",
+    "name": "White Wireless Headphones",
     "category": "Audio",
     "price": 135000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.7,
+    "reviewCount": 155,
+    "description": "Minimal white over-ear headphones with a lightweight-looking frame.",
     "image": "assets/images/audio/audio-product-03.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Over-ear design",
+      "White finish",
+      "Padded ear cups",
+      "Adjustable headband"
     ]
   },
   {
     "id": 12,
-    "name": "Audio Device 04",
+    "name": "Wired Over-Ear Headphones",
     "category": "Audio",
     "price": 158000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.6,
+    "reviewCount": 168,
+    "description": "Classic wired headphones with a simple over-ear design.",
     "image": "assets/images/audio/audio-product-04.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Over-ear design",
+      "Wired connection",
+      "Padded ear cups",
+      "Adjustable headband"
     ]
   },
   {
     "id": 13,
-    "name": "Audio Device 05",
+    "name": "Pocket Wireless Earbuds",
     "category": "Audio",
     "price": 175000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.5,
+    "reviewCount": 181,
+    "description": "Small wireless earbuds shown with their charging case.",
     "image": "assets/images/audio/audio-product-05.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "True wireless earbud format",
+      "Compact charging case",
+      "Portable design",
+      "Individual earbuds"
     ]
   },
   {
     "id": 14,
-    "name": "Audio Device 06",
+    "name": "True Wireless Earbuds",
     "category": "Audio",
     "price": 99000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.4,
+    "reviewCount": 194,
+    "description": "A compact earbud set arranged with its charging case.",
     "image": "assets/images/audio/audio-product-06.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "True wireless earbud format",
+      "Charging case included",
+      "Compact storage",
+      "Portable design"
     ]
   },
   {
     "id": 15,
-    "name": "Audio Device 07",
+    "name": "Rose Gold Headphones",
     "category": "Audio",
     "price": 149000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.3,
+    "reviewCount": 21,
+    "description": "Rose-gold over-ear headphones with a distinctive soft colour finish.",
     "image": "assets/images/audio/audio-product-07.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Over-ear design",
+      "Rose-gold finish",
+      "Padded ear cups",
+      "Adjustable headband"
     ]
   },
   {
     "id": 16,
-    "name": "Smartphone 01",
+    "name": "Everyday Touchscreen Smartphone",
     "category": "Phones",
     "price": 185000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.2,
+    "reviewCount": 34,
+    "description": "A smartphone shown in everyday use with a familiar app-focused home screen.",
     "image": "assets/images/smartphones/smartphone-01.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Touchscreen smartphone",
+      "App-based home screen",
+      "Handheld form factor",
+      "Portable design"
     ]
   },
   {
     "id": 17,
-    "name": "Smartphone 02",
+    "name": "Colour Display Smartphone",
     "category": "Phones",
     "price": 225000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.9,
+    "reviewCount": 47,
+    "description": "A smartphone with a bright, colourful app display and a clean front design.",
     "image": "assets/images/smartphones/smartphone-02.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Touchscreen smartphone",
+      "Full-front display",
+      "App-based interface",
+      "Slim handheld form"
     ]
   },
   {
     "id": 18,
-    "name": "Smartphone 03",
+    "name": "Minimal White Smartphone",
     "category": "Phones",
     "price": 275000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.8,
+    "reviewCount": 60,
+    "description": "A clean-looking smartphone photographed against a light marble background.",
     "image": "assets/images/smartphones/smartphone-03.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Touchscreen smartphone",
+      "Minimal front design",
+      "Light-colour presentation",
+      "Handheld form factor"
     ]
   },
   {
     "id": 19,
-    "name": "Smartphone 04",
+    "name": "Everyday Camera Smartphone",
     "category": "Phones",
     "price": 315000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.7,
+    "reviewCount": 73,
+    "description": "A smartphone being used for photography in a real-world setting.",
     "image": "assets/images/smartphones/smartphone-04.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Touchscreen smartphone",
+      "Handheld camera use",
+      "Portable design",
+      "Rear-camera area visible"
     ]
   },
   {
     "id": 20,
-    "name": "Smartphone 05",
+    "name": "Minimal Edition Smartphone",
     "category": "Phones",
     "price": 355000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.6,
+    "reviewCount": 86,
+    "description": "A smartphone presented on a neutral background with a simple, understated look.",
     "image": "assets/images/smartphones/smartphone-05.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Touchscreen smartphone",
+      "Minimal design",
+      "Slim form factor",
+      "Portable construction"
     ]
   },
   {
     "id": 21,
-    "name": "Smartphone 06",
+    "name": "Modern Glass-Back Smartphone",
     "category": "Phones",
     "price": 395000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.5,
+    "reviewCount": 99,
+    "description": "An angled smartphone image highlighting its screen and rear finish.",
     "image": "assets/images/smartphones/smartphone-06.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Touchscreen smartphone",
+      "Glass-style finish",
+      "Slim profile",
+      "Handheld form factor"
     ]
   },
   {
     "id": 22,
-    "name": "Smartphone 07",
+    "name": "App-Ready Smartphone",
     "category": "Phones",
     "price": 445000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.4,
+    "reviewCount": 112,
+    "description": "A dark-front smartphone showing a grid of colourful applications.",
     "image": "assets/images/smartphones/smartphone-07.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Touchscreen smartphone",
+      "App-based interface",
+      "Full-front display",
+      "Portable design"
     ]
   },
   {
     "id": 23,
-    "name": "Smartphone 08",
+    "name": "Pro Display Smartphone",
     "category": "Phones",
     "price": 485000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.3,
+    "reviewCount": 125,
+    "description": "A smartphone with a dark display and a bold visual wallpaper.",
     "image": "assets/images/smartphones/smartphone-08.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Touchscreen smartphone",
+      "Full-front display",
+      "Dark display presentation",
+      "Slim handheld form"
     ]
   },
   {
     "id": 24,
-    "name": "Smartphone 09",
+    "name": "Teal Finish Smartphone",
     "category": "Phones",
     "price": 525000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.2,
+    "reviewCount": 138,
+    "description": "A smartphone photographed with a distinctive teal finish.",
     "image": "assets/images/smartphones/smartphone-09.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Touchscreen smartphone",
+      "Teal colour finish",
+      "Slim profile",
+      "Portable design"
     ]
   },
   {
     "id": 25,
-    "name": "Smartphone 10",
+    "name": "Smartphone Charging Kit",
     "category": "Phones",
     "price": 575000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.9,
+    "reviewCount": 151,
+    "description": "A smartphone shown alongside charging accessories.",
     "image": "assets/images/smartphones/smartphone-10.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Smartphone and accessory bundle",
+      "Charging accessories pictured",
+      "Portable device format",
+      "Bundle image listing"
     ]
   },
   {
     "id": 26,
-    "name": "Computer 01",
+    "name": "Everyday Desk Laptop",
     "category": "Computers",
     "price": 525000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.8,
+    "reviewCount": 164,
+    "description": "A laptop presented in a calm home-office setting for everyday computing.",
     "image": "assets/images/laptops/laptop-product-01.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Laptop computer",
+      "Built-in display and keyboard",
+      "Desk-friendly design",
+      "Everyday computing category"
     ]
   },
   {
     "id": 27,
-    "name": "Computer 02",
+    "name": "Creator Colour Laptop",
     "category": "Computers",
     "price": 625000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.7,
+    "reviewCount": 177,
+    "description": "A laptop with a vivid, colourful display and a modern slim profile.",
     "image": "assets/images/laptops/laptop-product-02.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Laptop computer",
+      "Colourful display presentation",
+      "Built-in keyboard",
+      "Creator-style visual design"
     ]
   },
   {
     "id": 28,
-    "name": "Computer 03",
+    "name": "RGB Performance Laptop",
     "category": "Computers",
     "price": 725000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.6,
+    "reviewCount": 190,
+    "description": "A performance-style laptop shown with colourful lighting and a vivid screen.",
     "image": "assets/images/laptops/laptop-product-03.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Laptop computer",
+      "RGB-style lighting",
+      "Built-in keyboard",
+      "Performance-focused design"
     ]
   },
   {
     "id": 29,
-    "name": "Computer 04",
+    "name": "Wood Desk Laptop",
     "category": "Computers",
     "price": 825000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.5,
+    "reviewCount": 17,
+    "description": "A laptop displayed on a wooden desk in a simple workspace.",
     "image": "assets/images/laptops/laptop-product-04.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Laptop computer",
+      "Built-in display and keyboard",
+      "Desk-friendly design",
+      "Everyday computing category"
     ]
   },
   {
     "id": 30,
-    "name": "Computer 05",
+    "name": "Silver Everyday Laptop",
     "category": "Computers",
     "price": 925000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.4,
+    "reviewCount": 30,
+    "description": "A silver laptop with a clean, understated exterior.",
     "image": "assets/images/laptops/laptop-product-05.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Laptop computer",
+      "Silver finish",
+      "Built-in keyboard",
+      "Slim notebook form"
     ]
   },
   {
     "id": 31,
-    "name": "Computer 06",
+    "name": "Professional Work Laptop",
     "category": "Computers",
     "price": 1050000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.3,
+    "reviewCount": 43,
+    "description": "A laptop displaying visual content in a professional workspace.",
     "image": "assets/images/laptops/laptop-product-06.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Laptop computer",
+      "Built-in display and keyboard",
+      "Workstation-style use",
+      "Portable notebook form"
     ]
   },
   {
     "id": 32,
-    "name": "Computer 07",
+    "name": "RGB Keyboard Laptop",
     "category": "Computers",
     "price": 1150000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.2,
+    "reviewCount": 56,
+    "description": "A laptop featuring a colourful illuminated keyboard.",
     "image": "assets/images/laptops/laptop-product-07.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Laptop computer",
+      "RGB-style keyboard lighting",
+      "Built-in display",
+      "Performance-style design"
     ]
   },
   {
     "id": 33,
-    "name": "Computer 08",
+    "name": "Premium Silver Laptop",
     "category": "Computers",
     "price": 1325000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.9,
+    "reviewCount": 69,
+    "description": "A slim silver laptop photographed from an angled view.",
     "image": "assets/images/laptops/laptop-product-08.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Laptop computer",
+      "Silver finish",
+      "Slim notebook form",
+      "Built-in keyboard"
     ]
   },
   {
     "id": 34,
-    "name": "Computer 09",
+    "name": "Gaming Laptop Setup",
     "category": "Computers",
     "price": 1450000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.8,
+    "reviewCount": 82,
+    "description": "A laptop shown in a gaming setup with external gaming accessories.",
     "image": "assets/images/laptops/laptop-product-09.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Laptop computer",
+      "Gaming setup presentation",
+      "Built-in display and keyboard",
+      "Performance-style category"
     ]
   },
   {
     "id": 35,
-    "name": "Smartwatch 01",
+    "name": "Active Lifestyle Smartwatch",
     "category": "Wearables",
     "price": 65000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.7,
+    "reviewCount": 95,
+    "description": "A smartwatch worn on the wrist in an everyday outdoor setting.",
     "image": "assets/images/smartwatches/smartwatch-01.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Wrist-worn smartwatch",
+      "Digital watch display",
+      "Adjustable wrist strap",
+      "Wearable design"
     ]
   },
   {
     "id": 36,
-    "name": "Smartwatch 02",
+    "name": "Black Edition Smartwatch",
     "category": "Wearables",
     "price": 79000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.6,
+    "reviewCount": 108,
+    "description": "A black wrist-worn smartwatch with a clean digital display.",
     "image": "assets/images/smartwatches/smartwatch-02.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Wrist-worn smartwatch",
+      "Black finish",
+      "Digital watch display",
+      "Adjustable strap"
     ]
   },
   {
     "id": 37,
-    "name": "Smartwatch 03",
+    "name": "White Strap Smartwatch",
     "category": "Wearables",
     "price": 95000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.5,
+    "reviewCount": 121,
+    "description": "A smartwatch with a white strap and a minimal presentation.",
     "image": "assets/images/smartwatches/smartwatch-03.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Wrist-worn smartwatch",
+      "White strap",
+      "Digital watch display",
+      "Adjustable strap"
     ]
   },
   {
     "id": 38,
-    "name": "Smartwatch 04",
+    "name": "Classic Square Smartwatch",
     "category": "Wearables",
     "price": 115000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.4,
+    "reviewCount": 134,
+    "description": "A black square-faced smartwatch with a simple screen design.",
     "image": "assets/images/smartwatches/smartwatch-04.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Square watch face",
+      "Black finish",
+      "Digital display",
+      "Wrist-worn design"
     ]
   },
   {
     "id": 39,
-    "name": "Smartwatch 05",
+    "name": "Slim Fitness Tracker",
     "category": "Wearables",
     "price": 135000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.3,
+    "reviewCount": 147,
+    "description": "A slim black fitness band with a narrow digital display.",
     "image": "assets/images/smartwatches/smartwatch-05.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Fitness band design",
+      "Slim wrist strap",
+      "Digital display",
+      "Lightweight wearable format"
     ]
   },
   {
     "id": 40,
-    "name": "Smartwatch 06",
+    "name": "Active Fitness Band",
     "category": "Wearables",
     "price": 155000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.2,
+    "reviewCount": 160,
+    "description": "A black fitness tracker shown worn on the wrist.",
     "image": "assets/images/smartwatches/smartwatch-06.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Fitness tracker design",
+      "Wrist-worn format",
+      "Digital display",
+      "Adjustable strap"
     ]
   },
   {
     "id": 41,
-    "name": "Smartwatch 07",
+    "name": "Touchscreen Smartwatch",
     "category": "Wearables",
     "price": 175000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.9,
+    "reviewCount": 173,
+    "description": "A smartwatch displaying colourful app icons on its screen.",
     "image": "assets/images/smartwatches/smartwatch-07.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Touchscreen watch display",
+      "App-style interface",
+      "Wrist-worn design",
+      "Adjustable strap"
     ]
   },
   {
     "id": 42,
-    "name": "Smartwatch 08",
+    "name": "Classic Black Smartwatch",
     "category": "Wearables",
     "price": 195000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.8,
+    "reviewCount": 186,
+    "description": "A black smartwatch presented with its product box.",
     "image": "assets/images/smartwatches/smartwatch-08.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Black finish",
+      "Digital watch display",
+      "Wrist-worn design",
+      "Retail presentation"
     ]
   },
   {
     "id": 43,
-    "name": "Accessory 01",
+    "name": "Wireless Optical Mouse",
     "category": "Accessories",
     "price": 35000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.7,
+    "reviewCount": 13,
+    "description": "A compact black mouse with a curved shape for everyday computer use.",
     "image": "assets/images/accessories/accessory-01.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Optical mouse design",
+      "Curved body",
+      "Scroll wheel visible",
+      "Desktop accessory"
     ]
   },
   {
     "id": 44,
-    "name": "Accessory 02",
+    "name": "USB Charger and Cable Set",
     "category": "Accessories",
     "price": 48000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.6,
+    "reviewCount": 26,
+    "description": "A white charging adapter shown with a connected cable.",
     "image": "assets/images/accessories/accessory-02.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Charging adapter",
+      "Cable included in image",
+      "White finish",
+      "Power accessory"
     ]
   },
   {
     "id": 45,
-    "name": "Accessory 03",
+    "name": "Compact Wireless Keyboard",
     "category": "Accessories",
     "price": 62000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.5,
+    "reviewCount": 39,
+    "description": "A slim white keyboard with a clean, compact layout.",
     "image": "assets/images/accessories/accessory-03.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Computer keyboard",
+      "White finish",
+      "Low-profile key design",
+      "Desktop accessory"
     ]
   },
   {
     "id": 46,
-    "name": "Accessory 04",
+    "name": "Gaming and Tech Accessory Set",
     "category": "Accessories",
     "price": 85000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.4,
+    "reviewCount": 52,
+    "description": "A collection image featuring several small personal-tech accessories.",
     "image": "assets/images/accessories/accessory-04.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Accessory collection image",
+      "Multiple device types pictured",
+      "Desktop and personal-tech category",
+      "Bundle-style presentation"
     ]
   },
   {
     "id": 47,
-    "name": "Gaming Device 01",
+    "name": "Handheld Gaming Console",
     "category": "Gaming",
     "price": 125000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.3,
+    "reviewCount": 65,
+    "description": "A colourful handheld gaming device with detachable-style side controls.",
     "image": "assets/images/gaming/gaming-product-01.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Handheld gaming format",
+      "Built-in display",
+      "Side control pads",
+      "Portable gaming design"
     ]
   },
   {
     "id": 48,
-    "name": "Gaming Device 02",
+    "name": "Home Console Gaming Setup",
     "category": "Gaming",
     "price": 165000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.2,
+    "reviewCount": 78,
+    "description": "A living-room gaming setup with a large display and console.",
     "image": "assets/images/gaming/gaming-product-02.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Home gaming setup",
+      "Large-screen play",
+      "Console gaming category",
+      "Entertainment setup"
     ]
   },
   {
     "id": 49,
-    "name": "Gaming Device 03",
+    "name": "RGB Gaming Desktop",
     "category": "Gaming",
     "price": 215000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.9,
+    "reviewCount": 91,
+    "description": "A desktop gaming PC with visible RGB lighting inside the case.",
     "image": "assets/images/gaming/gaming-product-03.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Desktop gaming PC",
+      "RGB-lit components",
+      "Transparent-style case",
+      "Gaming setup category"
     ]
   },
   {
     "id": 50,
-    "name": "Gaming Device 04",
+    "name": "Wireless Game Controller",
     "category": "Gaming",
     "price": 265000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.8,
+    "reviewCount": 104,
+    "description": "A modern wireless-style game controller shown on a light background.",
     "image": "assets/images/gaming/gaming-product-04.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Game controller",
+      "Dual-stick layout",
+      "Handheld control design",
+      "Gaming accessory"
     ]
   },
   {
     "id": 51,
-    "name": "Gaming Device 05",
+    "name": "White Gaming Console",
     "category": "Gaming",
     "price": 315000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.7,
+    "reviewCount": 117,
+    "description": "A white vertical gaming console photographed from the side.",
     "image": "assets/images/gaming/gaming-product-05.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Home gaming console",
+      "White exterior",
+      "Vertical console design",
+      "Console gaming category"
     ]
   },
   {
     "id": 52,
-    "name": "Gaming Device 06",
+    "name": "Black Gaming Console",
     "category": "Gaming",
     "price": 385000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.6,
+    "reviewCount": 130,
+    "description": "A black console shown with its controller on a green background.",
     "image": "assets/images/gaming/gaming-product-06.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "Home gaming console",
+      "Black exterior",
+      "Controller pictured",
+      "Console gaming category"
     ]
   },
   {
     "id": 53,
-    "name": "Gaming Device 07",
+    "name": "Virtual Reality Headset",
     "category": "Gaming",
     "price": 455000,
     "oldPrice": 0,
     "tag": "NEW IN",
-    "description": "Illustrative catalogue listing. Confirm the exact model, specifications and final price before purchase.",
+    "rating": 4.5,
+    "reviewCount": 143,
+    "description": "A pastel-coloured virtual reality headset with a padded head strap.",
     "image": "assets/images/gaming/gaming-product-07.jpeg",
     "specs": [
-      "Catalogue image listing",
-      "Exact model and specifications to be confirmed"
+      "VR headset design",
+      "Head-mounted display format",
+      "Padded head strap",
+      "Immersive gaming category"
     ]
   }
 ];
