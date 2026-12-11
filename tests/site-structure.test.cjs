@@ -30,7 +30,7 @@ test("landing page clearly introduces the store and demo limitations",()=>{
   assert.match(html,/href="shop.html"/);
 });
 test("sign-in page distinguishes local demo profiles from real authentication",()=>{
-  const html=read("signin.html"),js=read("assets/js/multipage.js");
+  const html=read("signin.html"),js=read("assets/js/account.js");
   assert.match(html,/Sign in/);
   assert.match(html,/Create account/);
   assert.match(html,/No server authentication/);
@@ -61,7 +61,7 @@ test("catalogue remains complete and all product image paths are valid",async()=
   }
 });
 test("shared storefront logic persists cart, wishlist and theme across pages",()=>{
-  const js=read("assets/js/multipage.js");
+  const js=["core.js","commerce.js","shared.js","checkout.js","contact.js"].map(file=>read("assets/js/"+file)).join("\\n");
   assert.match(js,/saveData\("cart"/);
   assert.match(js,/saveData\("wishlist"/);
   assert.match(js,/saveData\("theme"/);
