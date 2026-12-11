@@ -48,6 +48,7 @@
   <div class="shop-toolbar"><div class="category-tabs" id="category-tabs" aria-label="Filter by category"><button class="is-active" data-category="All">All objects</button><button data-category="Audio">Audio</button><button data-category="Phones">Phones</button><button data-category="Computers">Computing</button><button data-category="Accessories">Accessories</button><button data-category="Wearables">Wearables</button><button data-category="Gaming">Gaming</button></div>
   <div class="shop-controls"><label class="search-field"><span>⌕</span><input id="product-search" type="search" placeholder="Search the catalogue…" aria-label="Search products"></label><label class="sr-only" for="sort-products">Sort products</label><select id="sort-products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A–Z</option></select></div></div>
   <p class="catalogue-note">53 illustrative catalogue listings · NGN prices and product details are sample data, not live retail offers.</p>
+  <div class="shop-results-bar"><p id="results-count" role="status" aria-live="polite">Loading products…</p><button type="button" onclick="clearShopFilters()">Clear filters ↺</button></div>
   <div class="product-grid" id="product-grid" aria-live="polite"></div><p class="empty-state" id="empty-state" hidden>No products match that search. Try another term or category.</p>
 </section></main>
   <footer class="site-footer">
