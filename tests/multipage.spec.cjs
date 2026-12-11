@@ -1,7 +1,8 @@
 const { test, expect } = require("@playwright/test");
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => {
+  await page.goto("/shop.html");
+  await page.evaluate(() => {
     localStorage.setItem("currentUser", JSON.stringify({
       id: 1,
       name: "Demo User",
