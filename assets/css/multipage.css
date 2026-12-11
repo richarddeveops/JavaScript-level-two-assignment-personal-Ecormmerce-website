@@ -92,3 +92,75 @@ main{animation:voltPageEnter .55s ease both}
 @keyframes voltPageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes voltRingTurn{to{transform:rotateX(66deg) rotateZ(340deg)}}
 @media(prefers-reduced-motion:reduce){main{animation:none}.hero-stage-ring{animation:none}}
+
+
+.remove-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(3, 7, 11, .78);
+  backdrop-filter: blur(8px);
+}
+.remove-modal-backdrop[hidden] {
+  display: none !important;
+}
+.remove-modal {
+  width: min(100%, 460px);
+  padding: 34px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 28px 90px #0009;
+  text-align: center;
+  animation: remove-modal-in .22s ease both;
+}
+.remove-modal-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 18px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font: 20px var(--mono);
+}
+.remove-modal .eyebrow {
+  margin-bottom: 10px;
+  color: var(--accent);
+  font: 9px var(--mono);
+  letter-spacing: .14em;
+}
+.remove-modal h2 {
+  margin: 0 0 12px;
+  font-size: 25px;
+}
+.remove-modal > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.remove-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+.remove-modal-actions .button {
+  flex: 1;
+  min-height: 46px;
+  font-size: 10px;
+}
+@keyframes remove-modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 480px) {
+  .remove-modal { padding: 26px 20px; }
+  .remove-modal-actions { flex-direction: column-reverse; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .remove-modal { animation: none; }
+}
