@@ -10,7 +10,7 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 function loadProducts() {
   const source = read("assets/js/products.js");
   const sandbox = {};
-  vm.runInNewContext(source + "\\nthis.products = products;", sandbox);
+  vm.runInNewContext(source + "\nthis.products = products;", sandbox);
   return sandbox.products;
 }
 
@@ -50,7 +50,7 @@ test("storefront functions are split into shared and page-specific files", () =>
     "core.js", "commerce.js", "shared.js", "landing.js", "shop.js",
     "product.js", "cart.js", "checkout.js", "account.js", "contact.js"
   ];
-  const sources = files.map(file => read("assets/js/" + file)).join("\\n");
+  const sources = files.map(file => read("assets/js/" + file)).join("\n");
   for (const functionName of [
     "getCart", "addToCart", "changeCartQuantity", "removeFromCart",
     "getWishlist", "toggleWishlist", "renderProducts", "updateShop",
