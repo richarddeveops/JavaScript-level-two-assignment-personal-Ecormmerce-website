@@ -7,12 +7,14 @@ on:
       - 'perf/**'
       - 'redesign/**'
       - 'feat/**'
+      - 'rebuild/**'
   pull_request:
     branches:
       - main
       - integration/ecommerce-store
       - perf/frontend-asset-optimization
       - redesign/volt-market-complete-storefront
+      - feat/volt-market-effects-parity
 
 permissions:
   contents: read
