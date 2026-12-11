@@ -57,3 +57,5 @@ function setupProductPage() {
 if (document.body.dataset.page === "product") {
   setupProductPage();
 }
+
+setupRevealEffects();
