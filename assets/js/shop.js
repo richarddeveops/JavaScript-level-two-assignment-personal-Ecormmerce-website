@@ -101,3 +101,5 @@ function setupShopPage() {
 if (document.body.dataset.page === "shop") {
   setupShopPage();
 }
+
+setupRevealEffects();
