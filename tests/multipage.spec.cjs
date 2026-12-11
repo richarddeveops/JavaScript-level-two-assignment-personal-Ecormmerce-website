@@ -44,7 +44,7 @@ test("landing hero cycles through all four featured products and exposes manual 
 test("shop renders product images and reveals cards as they enter view", async ({page}) => {
   await page.goto("/shop.html");
   const cards=page.locator("#product-grid .product-card");
-  await expect(cards).toHaveCount(53);
+  await expect(cards).toHaveCount(61);
   const firstCard=cards.first();
   await firstCard.scrollIntoViewIfNeeded();
   await expect(firstCard).toHaveClass(/is-revealed/);
@@ -53,9 +53,13 @@ test("shop renders product images and reveals cards as they enter view", async (
 });
 test("shop filters, searches and sorts the catalogue", async ({page}) => {
   await page.goto("/shop.html");
-  await expect(page.locator("#product-grid .product-card")).toHaveCount(53);
+  await expect(page.locator("#product-grid .product-card")).toHaveCount(61);
   await page.locator('[data-category="Electronics"]').click();
   await expect(page.locator("#product-grid .product-card")).toHaveCount(48);
+  await page.locator('[data-category="Fashion"]').click();
+  await expect(page.locator("#product-grid .product-card")).toHaveCount(8);
+  await page.locator('[data-category="Accessories"]').click();
+  await expect(page.locator("#product-grid .product-card")).toHaveCount(5);
   await page.locator("#product-search").fill("Nova Pro");
   await expect(page.locator("#product-grid .product-card")).toHaveCount(1);
 });
