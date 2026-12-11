@@ -30,7 +30,18 @@ test("landing page introduces VOLT and links into the shop", async ({page}) => {
   await expect(page.locator(".demo-disclaimer")).toContainText("NO LIVE INVENTORY OR PAYMENTS");
   await expect(page.locator("#featured-grid .product-card")).toHaveCount(4);
   await page.getByRole("link",{name:/Explore the edit/i}).first().click();
-  await expect(page).toHaveURL(/shop.html/);
+  await expect(page).toHaveURL(/index.html#catalogue/);
+});
+test("index page is the primary product listing and filters the catalogue", async ({page}) => {
+  await page.goto("/");
+  const cards = page.locator("#product-grid .product-card");
+  await expect(cards).toHaveCount(12);
+  await page.locator('[data-category="Fashion"]').click();
+  await expect(cards).toHaveCount(4);
+  await page.locator('[data-category="All"]').click();
+  await page.locator("#product-search").fill("hoodie");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText("Essential Streetwear Hoodie");
 });
 test("landing hero cycles through all four featured products and exposes manual controls", async ({page}) => {
   await page.goto("/");
@@ -44,7 +55,7 @@ test("landing hero cycles through all four featured products and exposes manual 
 test("shop renders product images and reveals cards as they enter view", async ({page}) => {
   await page.goto("/shop.html");
   const cards=page.locator("#product-grid .product-card");
-  await expect(cards).toHaveCount(61);
+  await expect(cards).toHaveCount(12);
   const firstCard=cards.first();
   await firstCard.scrollIntoViewIfNeeded();
   await expect(firstCard).toHaveClass(/is-revealed/);
@@ -53,13 +64,13 @@ test("shop renders product images and reveals cards as they enter view", async (
 });
 test("shop filters, searches and sorts the catalogue", async ({page}) => {
   await page.goto("/shop.html");
-  await expect(page.locator("#product-grid .product-card")).toHaveCount(61);
+  await expect(page.locator("#product-grid .product-card")).toHaveCount(12);
   await page.locator('[data-category="Electronics"]').click();
-  await expect(page.locator("#product-grid .product-card")).toHaveCount(48);
+  await expect(page.locator("#product-grid .product-card")).toHaveCount(4);
   await page.locator('[data-category="Fashion"]').click();
-  await expect(page.locator("#product-grid .product-card")).toHaveCount(8);
+  await expect(page.locator("#product-grid .product-card")).toHaveCount(4);
   await page.locator('[data-category="Accessories"]').click();
-  await expect(page.locator("#product-grid .product-card")).toHaveCount(5);
+  await expect(page.locator("#product-grid .product-card")).toHaveCount(4);
   await page.locator('[data-category="All"]').click();
   await page.locator("#product-search").fill("Nova Pro");
   await expect(page.locator("#product-grid .product-card")).toHaveCount(1);

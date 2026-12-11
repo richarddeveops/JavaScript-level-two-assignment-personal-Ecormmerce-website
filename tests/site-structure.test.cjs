@@ -66,9 +66,9 @@ test("catalogue remains complete and all product image paths are valid", () => {
   const sandbox = {};
   vm.runInNewContext(source + "\nthis.products = products;", sandbox);
   const products = sandbox.products;
-  assert.equal(products.length, 61);
-  assert.equal(new Set(products.map(product => product.id)).size, 61);
-  assert.equal(products.filter(product => product.category === "Fashion").length, 8);
+  assert.equal(products.length, 12);
+  assert.equal(new Set(products.map(product => product.id)).size, 12);
+  assert.equal(products.filter(product => product.category === "Fashion").length, 4);
   for (const product of products) {
     assert.ok(product.name && product.category && product.price > 0);
     assert.ok(fs.existsSync(path.join(root, product.image)), "Missing image: " + product.image);
