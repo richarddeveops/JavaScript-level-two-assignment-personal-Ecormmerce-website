@@ -50,15 +50,18 @@ test("every catalogue entry has a valid local image path and product details", (
 });
 
 test("storefront logic contains the required page and shopping functions", () => {
-  const source = read("assets/js/multipage.js");
+  const sources = [
+    "core.js", "commerce.js", "shared.js", "landing.js", "shop.js",
+    "product.js", "cart.js", "checkout.js", "account.js", "contact.js"
+  ].map(file => read("assets/js/" + file)).join("\\n");
 
   for (const functionName of [
     "getCart", "addToCart", "changeCartQuantity", "removeFromCart",
     "getWishlist", "toggleWishlist", "renderProducts", "updateShop",
-    "setupProductPage", "renderCart", "setupCheckoutPage",
-    "setupSigninPage", "setupContactPage", "setupHeader"
+    "setupHomePage", "setupHero", "setupProductPage", "renderCart",
+    "setupCheckoutPage", "setupSigninPage", "setupContactPage", "setupHeader"
   ]) {
-    assert.match(source, new RegExp("function " + functionName + "\\("));
+    assert.match(sources, new RegExp("function " + functionName + "\\\\("));
   }
 });
 
