@@ -13,11 +13,11 @@ test("all eight storefront routes are separate HTML documents", () => {
     assert.ok(fs.existsSync(path.join(root, page)), "Missing page: " + page);
     const html = read(page);
     assert.match(html, /<html lang="en"/i);
-    assert.match(html, /<main\\b[^>]*id="main-content"/i);
-    assert.equal((html.match(/<h1\\b/g) || []).length, 1, page + " must have one primary heading");
-    assert.match(html, /<header\\b/);
-    assert.match(html, /<nav\\b/);
-    assert.match(html, /<footer\\b/);
+    assert.match(html, /<main\b[^>]*id="main-content"/i);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, page + " must have one primary heading");
+    assert.match(html, /<header\b/);
+    assert.match(html, /<nav\b/);
+    assert.match(html, /<footer\b/);
     assert.ok(html.includes("assets/js/products.js"));
     assert.ok(html.includes("assets/js/core.js"));
     assert.ok(html.includes("assets/js/commerce.js"));
@@ -49,7 +49,7 @@ test("sign-in page distinguishes local demo profiles from real authentication", 
 test("all authored local images on static pages have alt text and exist", () => {
   for (const page of pages) {
     const html = read(page);
-    for (const match of html.matchAll(/<img\\b[^>]*>/g)) {
+    for (const match of html.matchAll(/<img\b[^>]*>/g)) {
       const tag = match[0];
       const src = tag.match(/src="([^"]+)"/)?.[1];
       const alt = tag.match(/alt="([^"]*)"/)?.[1];
@@ -64,7 +64,7 @@ test("all authored local images on static pages have alt text and exist", () => 
 test("catalogue remains complete and all product image paths are valid", () => {
   const source = read("assets/js/products.js");
   const sandbox = {};
-  vm.runInNewContext(source + "\\nthis.products = products;", sandbox);
+  vm.runInNewContext(source + "\nthis.products = products;", sandbox);
   const products = sandbox.products;
   assert.equal(products.length, 53);
   assert.equal(new Set(products.map(product => product.id)).size, 53);
@@ -75,7 +75,7 @@ test("catalogue remains complete and all product image paths are valid", () => {
 });
 
 test("shared storefront logic persists cart, wishlist and theme across pages", () => {
-  const js = ["core.js", "commerce.js", "shared.js"].map(file => read("assets/js/" + file)).join("\\n");
+  const js = ["core.js", "commerce.js", "shared.js"].map(file => read("assets/js/" + file)).join("\n");
   assert.ok(js.includes('saveData("cart"'));
   assert.ok(js.includes('saveData("wishlist"'));
   assert.ok(js.includes('saveData("theme"'));
@@ -83,7 +83,7 @@ test("shared storefront logic persists cart, wishlist and theme across pages", (
 });
 
 test("checkout and contact flows explicitly avoid real transactions or message delivery", () => {
-  const js = ["checkout.js", "contact.js"].map(file => read("assets/js/" + file)).join("\\n");
+  const js = ["checkout.js", "contact.js"].map(file => read("assets/js/" + file)).join("\n");
   assert.ok(js.includes("No payment is processed"));
   assert.ok(js.includes("does not send or store messages"));
   assert.match(js, /DEMO ORDER CREATED/i);
