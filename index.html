@@ -13,7 +13,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>tailwind = { config: { prefix: 'tw-', corePlugins: { preflight: false } } };</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script type="module" src="assets/js/app.js"></script>
 </head>
 <body>
@@ -29,7 +34,7 @@
     <a href="#shipping">Explore delivery <span aria-hidden="true">↗</span></a>
   </div>
 
-  <header class="site-header">
+  <header class="site-header tw-sticky tw-top-0 tw-z-50 tw-backdrop-blur-lg tw-bg-[#0B0E11]/80 tw-border-b tw-border-white/10">
     <a class="brand" href="#" aria-label="Volt Market home">
       <span class="brand-symbol">V<span></span></span>
       <span class="brand-word">VOLT<span>MARKET</span></span>
@@ -83,10 +88,10 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid"></div>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-index">01</span> THE MODERN TECH DEPARTMENT</p>
-        <h1 id="hero-title">Objects for<br>what's <em>next.</em></h1>
+        <p class="eyebrow animate__animated animate__fadeInUp"><span class="eyebrow-index">01</span> THE MODERN TECH DEPARTMENT</p>
+        <h1 id="hero-title" class="animate__animated animate__fadeInUp animate__delay-1s">Objects for<br>what's <em>next.</em></h1>
         <p class="hero-description">Good technology should do more than work. It should move you, sharpen your ideas and make the everyday feel extraordinary.</p>
-        <div class="hero-cta-row">
+        <div class="hero-cta-row animate__animated animate__fadeInUp animate__delay-2s">
           <a class="button button-primary" href="#shop">Explore the edit <span aria-hidden="true">↗</span></a>
           <a class="quiet-link" href="#collections">Discover our world <span aria-hidden="true">↓</span></a>
         </div>
@@ -103,16 +108,28 @@
         <div class="stage-ring ring-front"></div>
         <div class="stage-disc"></div>
         <div class="stage-product-shadow"></div>
-        <figure class="stage-product">
-          <img src="assets/images/audio/studio-headphones.avif" alt="Sculptural premium wireless headphones" width="900" height="900" fetchpriority="high" decoding="async">
-        </figure>
+        <div class="hero-slider" role="group" aria-label="Featured Volt Market products">
+          <input class="hero-slide-radio" type="radio" name="hero-feature" id="hero-feature-1" checked aria-label="Studio Wireless Headphones">
+          <input class="hero-slide-radio" type="radio" name="hero-feature" id="hero-feature-2" aria-label="Nova Pro Smartphone">
+          <input class="hero-slide-radio" type="radio" name="hero-feature" id="hero-feature-3" aria-label="AirLite Ultrabook 14">
+          <input class="hero-slide-radio" type="radio" name="hero-feature" id="hero-feature-4" aria-label="Pulse Smart Watch">
+          <div class="hero-slide-track">
+            <figure class="stage-product hero-slide"><img src="assets/images/audio/studio-headphones.avif" alt="Studio Wireless Headphones" width="900" height="900" fetchpriority="high" decoding="async"><figcaption class="hero-slide-caption"><span>STUDIO WIRELESS</span><strong>₦189,000</strong></figcaption></figure>
+            <figure class="stage-product hero-slide"><img src="assets/images/smartphones/nova-smartphone.avif" alt="Nova Pro Smartphone" width="900" height="900" loading="lazy" decoding="async"><figcaption class="hero-slide-caption"><span>NOVA PRO SMARTPHONE</span><strong>₦625,000</strong></figcaption></figure>
+            <figure class="stage-product hero-slide"><img src="assets/images/laptops/airlite-laptop.avif" alt="AirLite Ultrabook 14" width="900" height="900" loading="lazy" decoding="async"><figcaption class="hero-slide-caption"><span>AIRLITE ULTRABOOK 14</span><strong>₦1,249,000</strong></figcaption></figure>
+            <figure class="stage-product hero-slide"><img src="assets/images/smartwatches/pulse-smartwatch.avif" alt="Pulse Smart Watch" width="900" height="900" loading="lazy" decoding="async"><figcaption class="hero-slide-caption"><span>PULSE SMART WATCH</span><strong>₦215,000</strong></figcaption></figure>
+          </div>
+          <div class="hero-slide-controls" aria-label="Choose featured product">
+            <label for="hero-feature-1">01</label><label for="hero-feature-2">02</label><label for="hero-feature-3">03</label><label for="hero-feature-4">04</label>
+          </div>
+        </div>
         <div class="stage-orbit-label orbit-label-top"><span>01 / 04</span><span>THE SOUND SERIES</span></div>
-        <div class="stage-float-card float-card-top">
+        <div class="stage-float-card float-card-top tw-backdrop-blur-md tw-bg-white/5 tw-border tw-border-white/10">
           <span class="micro-label">ENGINEERED FOR IMMERSION</span>
           <strong>Hear the<br>difference.</strong>
           <span class="float-card-line"></span>
         </div>
-        <div class="stage-float-card float-card-bottom">
+        <div class="stage-float-card float-card-bottom tw-backdrop-blur-md tw-bg-white/5 tw-border tw-border-white/10">
           <span class="float-card-dot"></span>
           <span>STUDIO WIRELESS</span>
           <strong>₦189,000</strong>
@@ -158,7 +175,7 @@
         <h2>Made for the<br><em>way you move.</em></h2>
         <p>From the first call of the day to the last idea at night. Start with what matters to you.</p>
       </div>
-      <div class="collection-grid">
+      <div class="collection-grid reveal-on-scroll">
         <a class="collection-card collection-a" href="#shop" data-category="Audio">
           <span class="collection-meta">01 / LISTEN</span>
           <div class="collection-visual visual-a"><img src="assets/images/audio/audio-collection.avif" alt="Over-ear headphones" width="700" height="700" loading="lazy" decoding="async"></div>
@@ -216,7 +233,7 @@
           </div>
         </div>
 
-        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <div class="product-grid reveal-on-scroll" id="product-grid" aria-live="polite"></div>
         <p class="empty-state hidden" id="empty-state">No objects match your current filter. Try another category or search term.</p>
 
         <div class="shop-bottom">
@@ -283,23 +300,18 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="overlay" id="overlay"></div>
-  <aside class="drawer" id="drawer" aria-label="Shopping panel" aria-hidden="true">
-    <div class="drawer-head">
-      <div>
-        <p class="eyebrow">YOUR SELECTION</p>
-        <h2 id="drawer-title">Your bag</h2>
-      </div>
-      <button class="icon-button" id="drawer-close" type="button" aria-label="Close panel">×</button>
-    </div>
-    <div class="drawer-content" id="drawer-content"></div>
+  <aside class="offcanvas offcanvas-end volt-offcanvas" tabindex="-1" id="drawer" aria-labelledby="drawer-title">
+    <div class="offcanvas-header drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2 id="drawer-title">Your bag</h2></div><button class="icon-button" id="drawer-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close panel">×</button></div>
+    <div class="offcanvas-body drawer-content" id="drawer-content"></div>
     <div class="drawer-foot" id="drawer-foot"></div>
   </aside>
 
-  <dialog class="product-dialog" id="product-dialog" aria-label="Product details">
-    <button class="dialog-close" id="dialog-close" type="button" aria-label="Close details">×</button>
-    <div id="product-dialog-content"></div>
-  </dialog>
+  <div class="modal fade volt-product-modal" id="product-dialog" tabindex="-1" aria-labelledby="product-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable"><div class="modal-content">
+      <button class="dialog-close" id="dialog-close" type="button" data-bs-dismiss="modal" aria-label="Close details">×</button>
+      <div class="modal-body" id="product-dialog-content"></div>
+    </div></div>
+  </div>
 
   <dialog class="account-dialog" id="account-dialog" aria-label="Volt account">
     <button class="dialog-close" id="account-close" type="button" aria-label="Close account">×</button>

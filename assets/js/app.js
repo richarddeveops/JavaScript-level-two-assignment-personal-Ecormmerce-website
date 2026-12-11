@@ -173,7 +173,7 @@ function updateHeaderCounts() {
 // 4. PRODUCT DISPLAY, SEARCH AND FILTERING
 // --------------------------------------------------
 
-function createFinishOptions(product) {
+function createFinishOptions(product, context = 'card') {
   if (product.id !== 1) {
     return "";
   }
@@ -185,8 +185,8 @@ function createFinishOptions(product) {
       <input
         class="vm-variant-input"
         type="radio"
-        name="vm-headphone-finish"
-        id="vm-finish-${finish.id}"
+        name="vm-headphone-finish-${context}"
+        id="vm-finish-${context}-${finish.id}"
         value="${finish.id}"
         ${checked}
         aria-label="${finish.label} finish"
@@ -194,7 +194,7 @@ function createFinishOptions(product) {
 
       <label
         class="vm-variant-panel vm-finish-${finish.id}"
-        for="vm-finish-${finish.id}"
+        for="vm-finish-${context}-${finish.id}"
       >
         <img src="${product.image}" alt="${finish.alt}">
         <span>${finish.label}</span>
@@ -262,7 +262,7 @@ function createProductCard(product, index) {
         </button>
       </div>
 
-      ${createFinishOptions(product)}
+      ${createFinishOptions(product, "modal")}
 
       <div class="product-details">
         <div>
@@ -318,6 +318,7 @@ function displayProducts() {
     productGrid.innerHTML = visibleProducts
       .map((product, index) => createProductCard(product, index))
       .join("");
+    observeScrollEntrances();
   }
 
   if (emptyMessage) {
@@ -352,16 +353,13 @@ function openDrawer(title, content, footer = "") {
   select("#drawer-title").textContent = title;
   select("#drawer-content").innerHTML = content;
   select("#drawer-foot").innerHTML = footer;
-
-  select("#overlay").classList.add("open");
-  select("#drawer").classList.add("open");
-  select("#drawer").setAttribute("aria-hidden", "false");
+  const drawer = select("#drawer");
+  if (window.bootstrap && drawer) window.bootstrap.Offcanvas.getOrCreateInstance(drawer).show();
 }
 
 function closeDrawer() {
-  select("#drawer")?.classList.remove("open");
-  select("#overlay")?.classList.remove("open");
-  select("#drawer")?.setAttribute("aria-hidden", "true");
+  const drawer = select("#drawer");
+  if (window.bootstrap && drawer) window.bootstrap.Offcanvas.getOrCreateInstance(drawer).hide();
 }
 
 function addToCart(productId) {
@@ -375,6 +373,13 @@ function addToCart(productId) {
 
   saveStorage("cart", cart);
   updateHeaderCounts();
+  const bagCount = select("#cart-count");
+  if (bagCount) {
+    bagCount.classList.remove("animate__animated", "animate__bounceIn");
+    void bagCount.offsetWidth;
+    bagCount.classList.add("animate__animated", "animate__bounceIn");
+    bagCount.addEventListener("animationend", () => bagCount.classList.remove("animate__animated", "animate__bounceIn"), { once: true });
+  }
 
   const finishMessage = productId === 1
     ? " (" + selectedFinish.toUpperCase() + ")"
@@ -518,39 +523,25 @@ function showProductDetails(productId) {
     return;
   }
 
+  const isDemoListing = product.description.toLowerCase().includes("illustrative");
   const details = `
     <div class="detail-layout">
       <img src="${product.image}" alt="${product.name}">
-
       <div>
-        <span class="product-category">
-          ${product.category}${product.rating ? " · ★ " + product.rating : " · Catalogue listing"}
-        </span>
-
-        <h2>${product.name}</h2>
+        <span class="product-category">${product.category}${product.rating ? " · ★ " + product.rating : " · Catalogue listing"}</span>
+        <h2 id="product-modal-title">${product.name}</h2>
         <p>${product.description}</p>
         <div class="detail-price">${formatMoney(product.price)}</div>
-
+        ${createFinishOptions(product, "modal")}
+        ${isDemoListing ? '<p class="demo-product-notice" role="note">ILLUSTRATIVE DEMO ENTRY — confirm the exact model, specifications, availability and final price before purchase.</p>' : ""}
         <h4>At a glance</h4>
-        <ul>
-          ${product.specs.map((specification) =>
-            `<li>${specification}</li>`
-          ).join("")}
-        </ul>
-
-        <button
-          class="button button-primary"
-          type="button"
-          data-add="${product.id}"
-        >
-          Add to bag ↗
-        </button>
+        <ul>${product.specs.map((specification) => `<li>${specification}</li>`).join("")}</ul>
+        <button class="button button-primary" type="button" data-modal-add="${product.id}">Add to bag ↗</button>
       </div>
     </div>
   `;
-
   select("#product-dialog-content").innerHTML = details;
-  select("#product-dialog").showModal();
+  window.bootstrap?.Modal.getOrCreateInstance(select("#product-dialog")).show();
 }
 
 // --------------------------------------------------
@@ -1116,7 +1107,13 @@ function setupProductEvents() {
 
     if (wishlistButton) {
       event.stopPropagation();
-      toggleWishlist(Number(wishlistButton.dataset.wish));
+      const productId = Number(wishlistButton.dataset.wish);
+      toggleWishlist(productId);
+      const updatedButton = productGrid.querySelector('[data-wish="' + productId + '"]');
+      if (updatedButton) {
+        updatedButton.classList.add("animate__animated", "animate__heartBeat");
+        updatedButton.addEventListener("animationend", () => updatedButton.classList.remove("animate__animated", "animate__heartBeat"), { once: true });
+      }
       return;
     }
 
@@ -1142,7 +1139,7 @@ function setupProductEvents() {
 
   productGrid?.addEventListener("change", (event) => {
     const finishInput = event.target.closest(
-      'input[name="vm-headphone-finish"]'
+      'input[name^="vm-headphone-finish"]'
     );
 
     if (!finishInput) {
@@ -1181,7 +1178,6 @@ function setupDrawerEvents() {
   select("#wishlist-open")?.addEventListener("click", showWishlist);
   select("#account-open")?.addEventListener("click", showAccount);
   select("#drawer-close")?.addEventListener("click", closeDrawer);
-  select("#overlay")?.addEventListener("click", closeDrawer);
 
   select("#drawer-content")?.addEventListener("click", (event) => {
     const quantityButton = event.target.closest("[data-qty]");
@@ -1235,21 +1231,23 @@ function setupDrawerEvents() {
 }
 
 function setupDialogEvents() {
-  select("#product-dialog")?.addEventListener("click", (event) => {
-    if (event.target === event.currentTarget) {
-      event.currentTarget.close();
-    }
-
-    const addButton = event.target.closest("[data-add]");
-
+  select("#product-dialog-content")?.addEventListener("click", (event) => {
+    const addButton = event.target.closest("[data-modal-add]");
     if (addButton) {
-      addToCart(Number(addButton.dataset.add));
-      event.currentTarget.close();
+      addToCart(Number(addButton.dataset.modalAdd));
+      window.bootstrap?.Modal.getOrCreateInstance(select("#product-dialog")).hide();
     }
   });
-
-  select("#dialog-close")?.addEventListener("click", () => {
-    select("#product-dialog").close();
+  select("#product-dialog-content")?.addEventListener("change", (event) => {
+    const finishInput = event.target.closest('input[name^="vm-headphone-finish"]');
+    if (finishInput) {
+      selectedFinish = finishInput.value;
+      saveStorage("headphone-finish", selectedFinish);
+      const detailLayout = finishInput.closest(".detail-layout");
+      detailLayout?.classList.remove("vm-card-finish-graphite", "vm-card-finish-silver", "vm-card-finish-midnight");
+      detailLayout?.classList.add("vm-card-finish-" + selectedFinish);
+      showMessage("Selected " + selectedFinish.toUpperCase() + " finish");
+    }
   });
 
   select("#account-close")?.addEventListener("click", () => {
@@ -1343,6 +1341,24 @@ function setupGeneralEvents() {
 }
 
 // --------------------------------------------------
+/* Reveal category and catalogue cards as they enter the viewport. */
+function observeScrollEntrances() {
+  const targets = document.querySelectorAll(".collection-card, #product-grid .product-card");
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((item) => item.classList.add("animate__animated", "animate__fadeInUp"));
+    return;
+  }
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("animate__animated", "animate__fadeInUp");
+      entry.target.addEventListener("animationend", () => entry.target.classList.remove("animate__animated", "animate__fadeInUp"), { once: true });
+      currentObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  targets.forEach((item) => observer.observe(item));
+}
+
 // 13. START THE WEBSITE
 // --------------------------------------------------
 
