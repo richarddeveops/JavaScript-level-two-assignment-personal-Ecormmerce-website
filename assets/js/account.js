@@ -43,7 +43,7 @@ function signInDemo() {
     feedback.innerText = "Welcome back, " + user.name + ". This demo profile is active in this browser.";
     showAccountStatus(user);
   } else {
-    feedback.innerText = "No local demo profile matches that email. Create an account first. The password is not stored or verified.";
+    feedback.innerText = "No local demo profile matches that email. Create an account first. The password field is not stored or verified.";
   }
 }
 
