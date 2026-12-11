@@ -69,7 +69,7 @@ test("shared storefront logic persists cart, wishlist and theme across pages",()
   assert.match(js,/checkout\.html/);
 });
 test("checkout and contact flows explicitly avoid real transactions or message delivery",()=>{
-  const js=read("assets/js/multipage.js");
+  const js=["core.js","commerce.js","shared.js","checkout.js","contact.js"].map(file=>read("assets/js/"+file)).join("\\n");
   assert.match(js,/No payment is processed/);
   assert.match(js,/does not send or store messages/);
   assert.match(js,/DEMO ORDER CREATED/i);
