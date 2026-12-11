@@ -68,7 +68,7 @@ test("each page loads shared scripts before its own page script", () => {
     "product.html": "product.js",
     "cart.html": "cart.js",
     "checkout.html": "checkout.js",
-    "about.html": null,
+    "about.html": "about.js",
     "contact.html": "contact.js",
     "signin.html": "account.js"
   };
@@ -80,7 +80,7 @@ test("each page loads shared scripts before its own page script", () => {
       "assets/js/commerce.js", "assets/js/shared.js"
     ], page + " must load shared scripts in order");
     if (pageScript) assert.equal(scripts[4], "assets/js/" + pageScript);
-    else assert.equal(scripts.length, 4);
+    else assert.equal(scripts.length, 5);
     assert.doesNotMatch(html, new RegExp('type="module"'));
     assert.doesNotMatch(html, new RegExp('assets/js/multipage.js'));
   }
