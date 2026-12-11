@@ -33,9 +33,9 @@ function renderCart() {
               <h3><a href="product.html?id=${product.id}">${escapeHTML(product.name)}</a></h3>
               <p>${formatMoney(product.price)}</p>
               <div class="qty-control">
-                <button type="button" onclick="changeCartQuantity(${product.id}, -1)" aria-label="Decrease quantity">−</button>
+                <button type="button" data-qty="${product.id}" data-delta="-1" onclick="changeCartQuantity(${product.id}, -1)" aria-label="Decrease quantity">−</button>
                 <span>${cartItem.qty}</span>
-                <button type="button" onclick="changeCartQuantity(${product.id}, 1)" aria-label="Increase quantity">+</button>
+                <button type="button" data-qty="${product.id}" data-delta="1" onclick="changeCartQuantity(${product.id}, 1)" aria-label="Increase quantity">+</button>
               </div>
             </div>
             <div>
