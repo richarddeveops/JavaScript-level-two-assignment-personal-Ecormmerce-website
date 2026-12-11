@@ -266,7 +266,7 @@ function createProductCard(product) {
   return '<article class="product-card">' +
     '<div class="product-image-wrap">' +
       '<span class="product-tag">' + escapeHTML(product.tag || "VOLT EDIT") + '</span>' +
-      '<button class="wish-button" type="button" data-wish="' + product.id + '" onclick="toggleWishlist(' + product.id + ')' aria-label="Save ' + escapeHTML(product.name) + '" aria-pressed="' + isSaved + '">' + heart + '</button>' +
+      '<button class="wish-button" type="button" data-wish="' + product.id + '" onclick="toggleWishlist(' + product.id + ')" aria-label="Save ' + escapeHTML(product.name) + '" aria-pressed="' + isSaved + '">' + heart + '</button>' +
       '<a href="product.html?id=' + product.id + '" aria-label="View ' + escapeHTML(product.name) + '">' +
         '<img src="' + escapeHTML(product.image) + '" alt="' + escapeHTML(product.name) + '" loading="lazy">' +
       '</a>' +
