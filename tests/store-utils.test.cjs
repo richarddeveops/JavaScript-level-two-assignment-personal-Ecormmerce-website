@@ -68,8 +68,8 @@ test("storefront scripts use classic deferred loading rather than module imports
     "checkout.html", "about.html", "contact.html", "signin.html"
   ]) {
     const html = read(page);
-    assert.match(html, /assets\\/js\\/products\\.js" defer/);
-    assert.match(html, /assets\\/js\\/multipage\\.js" defer/);
+    assert.match(html, /assets\/js\/products\.js" defer/);
+    assert.match(html, /assets\/js\/multipage\.js" defer/);
     assert.doesNotMatch(html, /type="module"/);
   }
 });
