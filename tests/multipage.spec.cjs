@@ -60,6 +60,7 @@ test("shop filters, searches and sorts the catalogue", async ({page}) => {
   await expect(page.locator("#product-grid .product-card")).toHaveCount(8);
   await page.locator('[data-category="Accessories"]').click();
   await expect(page.locator("#product-grid .product-card")).toHaveCount(5);
+  await page.locator('[data-category="All"]').click();
   await page.locator("#product-search").fill("Nova Pro");
   await expect(page.locator("#product-grid .product-card")).toHaveCount(1);
 });
@@ -104,8 +105,16 @@ test("cart removal asks for confirmation before deleting an item", async ({page}
 });
 test("wishlist and theme preferences are shared across pages", async ({page}) => {
   await page.goto("/shop.html");
-  await page.locator('[data-wish="1"]').click();
-  await page.locator('[data-theme-choice="arctic"]').click();
+  const wishlistButton = page.locator('[data-wish="1"]');
+  await expect(wishlistButton).toBeVisible();
+  await wishlistButton.click({ timeout: 5000 });
+  await expect(page.locator('[data-wish="1"]')).toHaveAttribute("aria-pressed","true");
+
+  const arcticThemeButton = page.locator('[data-theme-choice="arctic"]');
+  await expect(arcticThemeButton).toBeVisible();
+  await arcticThemeButton.click({ timeout: 5000 });
+  await expect(page.locator("html")).toHaveAttribute("data-theme","arctic");
+
   await page.goto("/about.html");
   await expect(page.locator("html")).toHaveAttribute("data-theme","arctic");
   await page.goto("/shop.html");
