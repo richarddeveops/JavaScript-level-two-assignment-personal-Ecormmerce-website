@@ -110,4 +110,3 @@ function setupRevealEffects() {
 
 
 setupHeader();
-setupRevealEffects();
