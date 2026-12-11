@@ -1251,3 +1251,197 @@ img { display: block; max-width: 100%; }
   body { background: #fff !important; color: #111 !important; }
   .section, .shop-section, .feature-section { padding: 24px 0 !important; background: #fff !important; border-color: #ccc !important; }
 }
+
+
+/* --------------------------------------------------
+   THREE SWITCHABLE ART DIRECTIONS
+   Direction controls layout and surface treatment.
+   The four existing colour themes remain independent.
+-------------------------------------------------- */
+
+.direction-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font: 9px var(--mono);
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+.direction-control select {
+  max-width: 132px;
+  border: 1px solid var(--control-border);
+  border-radius: 0;
+  padding: 7px 8px;
+  background: var(--control-bg);
+  color: var(--control-ink);
+  font: 9px var(--mono);
+  letter-spacing: .02em;
+  cursor: pointer;
+}
+.direction-control select:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 3px;
+}
+
+/* A — Obsidian Future: dimensional surfaces, layered depth and glow. */
+html[data-direction="obsidian"] .site-header {
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+html[data-direction="obsidian"] .stage-float-card {
+  backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow: 0 24px 70px #0005, inset 0 1px #ffffff12;
+}
+html[data-direction="obsidian"] .product-visual {
+  box-shadow: 0 18px 45px #00000016;
+}
+html[data-direction="obsidian"] .product-card:hover .product-visual {
+  box-shadow: 0 28px 65px color-mix(in srgb, var(--acid) 12%, transparent);
+}
+html[data-direction="obsidian"] .collection-card {
+  box-shadow: 0 18px 45px #00000012;
+}
+
+/* B — Arctic Minimal: quiet geometry, crisp edges and generous space. */
+html[data-direction="arctic"] .hero {
+  gap: clamp(35px, 6vw, 100px);
+}
+html[data-direction="arctic"] .hero h1,
+html[data-direction="arctic"] .section-heading h2,
+html[data-direction="arctic"] .shop-heading h2 {
+  letter-spacing: -.075em;
+  font-weight: 600;
+}
+html[data-direction="arctic"] .stage-disc {
+  border-radius: 28px;
+  transform: translateZ(-55px) rotateX(4deg) rotateZ(-7deg);
+  box-shadow: 0 22px 65px #31465b18;
+}
+html[data-direction="arctic"] .stage-ring {
+  border-radius: 28px;
+  transform: rotateX(58deg) rotateZ(-12deg);
+}
+html[data-direction="arctic"] .stage-product img {
+  border-radius: 28px;
+  mask-image: none;
+  -webkit-mask-image: none;
+  mix-blend-mode: normal;
+  object-fit: contain;
+}
+html[data-direction="arctic"] .stage-float-card {
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 35px #31465b16;
+}
+html[data-direction="arctic"] .collection-card,
+html[data-direction="arctic"] .product-visual,
+html[data-direction="arctic"] .feature-visual {
+  border-radius: 2px;
+  box-shadow: none;
+}
+html[data-direction="arctic"] .collection-card:hover,
+html[data-direction="arctic"] .collection-card:focus-within {
+  transform: translateY(-3px);
+}
+html[data-direction="arctic"] .product-card:hover .product-visual {
+  box-shadow: 0 12px 28px #31465b18;
+}
+
+/* C — Editorial Tech: oversized type, asymmetric composition and strong rules. */
+html[data-direction="editorial"] .hero {
+  grid-template-columns: 1.05fr .95fr;
+  column-gap: 3vw;
+}
+html[data-direction="editorial"] .hero h1 {
+  max-width: 720px;
+  font-size: clamp(76px, 9.2vw, 150px);
+  line-height: .82;
+  letter-spacing: -.105em;
+  font-weight: 800;
+}
+html[data-direction="editorial"] .hero h1 em {
+  display: inline-block;
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 9px;
+}
+html[data-direction="editorial"] .hero-stage {
+  transform: rotate(1.5deg);
+}
+html[data-direction="editorial"] .stage-disc {
+  border-radius: 8px;
+  transform: translateZ(-55px) rotateX(2deg) rotateZ(8deg);
+}
+html[data-direction="editorial"] .stage-ring {
+  border-radius: 0;
+}
+html[data-direction="editorial"] .stage-product img {
+  border-radius: 0;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+html[data-direction="editorial"] .section-heading h2,
+html[data-direction="editorial"] .shop-heading h2,
+html[data-direction="editorial"] .feature-copy h2 {
+  font-size: clamp(58px, 7vw, 108px);
+  line-height: .88;
+  letter-spacing: -.09em;
+}
+html[data-direction="editorial"] .collection-grid {
+  grid-template-columns: 1.15fr .85fr .95fr;
+  align-items: start;
+}
+html[data-direction="editorial"] .collection-card:nth-child(2) {
+  margin-top: 70px;
+}
+html[data-direction="editorial"] .collection-card:nth-child(3) {
+  margin-top: 28px;
+}
+html[data-direction="editorial"] .collection-card {
+  border-radius: 0;
+  border-width: 1px 0 0;
+}
+html[data-direction="editorial"] .product-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 18px;
+}
+html[data-direction="editorial"] .product-card:nth-child(5n + 1) {
+  grid-column: span 2;
+}
+html[data-direction="editorial"] .product-card:nth-child(5n + 1) .product-visual {
+  height: 420px;
+}
+html[data-direction="editorial"] .product-visual {
+  border-radius: 0;
+}
+html[data-direction="editorial"] .manifesto-strip {
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Direction selector and alternate layouts remain usable on smaller screens. */
+@media (max-width: 1100px) {
+  .direction-control { gap: 4px; padding-left: 7px; }
+  .direction-control > span { display: none; }
+  .direction-control select { max-width: 112px; }
+}
+@media (max-width: 760px) {
+  .direction-control { margin-left: 5px; padding-left: 6px; }
+  .direction-control select { max-width: 105px; padding: 6px 5px; font-size: 8px; }
+  html[data-direction="editorial"] .hero { grid-template-columns: 1fr; }
+  html[data-direction="editorial"] .hero h1 { font-size: clamp(58px, 12vw, 88px); }
+  html[data-direction="editorial"] .collection-grid { grid-template-columns: 1fr 1fr; }
+  html[data-direction="editorial"] .collection-card:nth-child(2),
+  html[data-direction="editorial"] .collection-card:nth-child(3) { margin-top: 0; }
+  html[data-direction="editorial"] .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-direction="editorial"] .product-card:nth-child(5n + 1) { grid-column: auto; }
+  html[data-direction="editorial"] .product-card:nth-child(5n + 1) .product-visual { height: 235px; }
+}
+@media (max-width: 520px) {
+  .direction-control { margin-right: 5px; }
+  .direction-control select { max-width: 94px; }
+  html[data-direction="editorial"] .collection-grid { grid-template-columns: 1fr; }
+  html[data-direction="editorial"] .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
