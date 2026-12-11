@@ -15,6 +15,16 @@ function previewMessage() {
   }
 }
 
-if (document.body.dataset.page === "contact") {
+function setupContactPage() {
+  const previewButton = document.getElementById("contact-preview");
+
+  if (previewButton) {
+    previewButton.onclick = previewMessage;
+  }
+
   setupRevealEffects();
+}
+
+if (document.body.dataset.page === "contact") {
+  setupContactPage();
 }
