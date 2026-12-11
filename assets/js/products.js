@@ -1,4 +1,4 @@
-var products = [
+const products = [
   {
     id: 1,
     name: "Studio Wireless Headphones",
@@ -766,3 +766,12 @@ var products = [
     ]
   }
 ];
+
+
+function findProduct(productId) {
+  const productNumber = Number(productId);
+
+  return products.find(function (product) {
+    return product.id === productNumber;
+  });
+}
