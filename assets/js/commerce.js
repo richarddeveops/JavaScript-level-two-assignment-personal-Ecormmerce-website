@@ -163,7 +163,7 @@ function createProductCard(product) {
   return `<article class="product-card">
     <div class="product-image-wrap">
       <span class="product-tag">${escapeHTML(product.tag || "VOLT EDIT")}</span>
-      <button class="wish-button" type="button" onclick="toggleWishlist(${product.id})" aria-label="Save ${escapeHTML(product.name)}" aria-pressed="${isSaved}">${heart}</button>
+      <button class="wish-button" type="button" data-wish="${product.id}" onclick="toggleWishlist(${product.id})" aria-label="Save ${escapeHTML(product.name)}" aria-pressed="${isSaved}">${heart}</button>
       <a href="product.html?id=${product.id}" aria-label="View ${escapeHTML(product.name)}">
         <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
       </a>
@@ -174,7 +174,7 @@ function createProductCard(product) {
       <strong class="product-card-price">${formatMoney(product.price)}</strong>
       <div class="product-card-actions">
         <a href="product.html?id=${product.id}">Details ↗</a>
-        <button type="button" onclick="addToCart(${product.id}, 1)">Add to bag +</button>
+        <button type="button" data-add="${product.id}" onclick="addToCart(${product.id}, 1)">Add to bag +</button>
       </div>
     </div>
   </article>`;
