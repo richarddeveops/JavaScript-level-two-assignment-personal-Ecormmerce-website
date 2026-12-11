@@ -157,9 +157,11 @@ function renderOrderHistory() {
     } else {
       orderHistory.innerHTML = orders.map(function (order) {
         const orderDate = new Date(order.createdAt).toLocaleDateString("en-NG");
-        const itemCount = order.items.reduce(function (total, item) {
-          return total + item.qty;
-        }, 0);
+        let itemCount = 0;
+
+        for (let i = 0; i < order.items.length; i++) {
+          itemCount += order.items[i].qty;
+        }
 
         return `
           <article class="order-history-item">
