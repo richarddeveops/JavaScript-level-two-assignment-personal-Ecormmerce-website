@@ -200,17 +200,20 @@ function openQuickView(productId) {
 
     quickView.hidden = false;
     document.body.classList.add("quick-view-open");
-    document.getElementById("quick-view-close")?.focus();
     const closeButton = quickView.querySelector(".quick-view-close");
     if (closeButton) {
       closeButton.focus();
     }
 
-    document.onkeydown = function (event) {
-      if (event.key === "Escape") {
-        closeQuickView();
-      }
-    };
+    document.onkeydown = handleQuickViewKeydown;
+  }
+}
+
+function handleQuickViewKeydown(event) {
+  const quickView = document.getElementById("quick-view-modal");
+
+  if (event.key === "Escape" && quickView && !quickView.hidden) {
+    closeQuickView();
   }
 }
 
@@ -222,7 +225,6 @@ function closeQuickView() {
     document.body.classList.remove("quick-view-open");
   }
 
-  document.onkeydown = null;
 
   if (quickViewTrigger && quickViewTrigger.focus) {
     quickViewTrigger.focus();
