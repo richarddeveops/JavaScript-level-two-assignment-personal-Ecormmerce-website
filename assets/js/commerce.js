@@ -1,27 +1,18 @@
-/* VOLT MARKET — shared product, cart and wishlist functions. */
-/* -------------------- CART -------------------- */
-
 function getCart() {
-  var savedCart = getData("cart", []);
-  var cleanCart = [];
+  const savedCart = getData("cart", []);
+  const cleanCart = [];
 
-  if (!Array.isArray(savedCart)) {
-    return cleanCart;
-  }
+  if (Array.isArray(savedCart)) {
+    const validCart = savedCart.filter(function (item) {
+      return findProduct(Number(item.id)) && Number(item.qty) > 0;
+    });
 
-  for (var i = 0; i < savedCart.length; i++) {
-    var productId = Number(savedCart[i].id);
-    var quantity = Math.floor(Number(savedCart[i].qty));
-    var product = findProduct(productId);
-    var existingItem = null;
-
-    if (product && quantity > 0) {
-      for (var j = 0; j < cleanCart.length; j++) {
-        if (cleanCart[j].id === productId) {
-          existingItem = cleanCart[j];
-          break;
-        }
-      }
+    for (let i = 0; i < validCart.length; i++) {
+      const productId = Number(validCart[i].id);
+      const quantity = Math.floor(Number(validCart[i].qty));
+      const existingItem = cleanCart.find(function (item) {
+        return item.id === productId;
+      });
 
       if (existingItem) {
         existingItem.qty = Math.min(99, existingItem.qty + quantity);
@@ -43,51 +34,49 @@ function saveCart(cart) {
 }
 
 function addToCart(productId, quantity) {
-  var cart = getCart();
-  var product = findProduct(productId);
-  var amount = Number(quantity) || 1;
-  var found = false;
+  const cart = getCart();
+  const product = findProduct(productId);
+  let amount = Number(quantity) || 1;
 
-  if (!product) {
-    showToast("This product could not be found.");
-    return;
-  }
+  if (product) {
+    amount = Math.max(1, Math.min(99, Math.floor(amount)));
 
-  amount = Math.max(1, Math.min(99, Math.floor(amount)));
-
-  for (var i = 0; i < cart.length; i++) {
-    if (cart[i].id === product.id) {
-      cart[i].qty = Math.min(99, cart[i].qty + amount);
-      found = true;
-      break;
-    }
-  }
-
-  if (!found) {
-    cart.push({
-      id: product.id,
-      qty: amount
+    const existingItem = cart.find(function (item) {
+      return item.id === product.id;
     });
-  }
 
-  saveCart(cart);
-  showToast("Added to your bag.");
+    if (existingItem) {
+      existingItem.qty = Math.min(99, existingItem.qty + amount);
+    } else {
+      cart.push({
+        id: product.id,
+        qty: amount
+      });
+    }
+
+    saveCart(cart);
+    showToast("Added to your bag.");
+  } else {
+    showToast("This product could not be found.");
+  }
 }
 
 function changeCartQuantity(productId, change) {
-  var cart = getCart();
+  let cart = getCart();
+  const productIdNumber = Number(productId);
+  const selectedItem = cart.find(function (item) {
+    return item.id === productIdNumber;
+  });
 
-  for (var i = 0; i < cart.length; i++) {
-    if (cart[i].id === Number(productId)) {
-      cart[i].qty += Number(change);
+  if (selectedItem) {
+    selectedItem.qty += Number(change);
 
-      if (cart[i].qty <= 0) {
-        cart.splice(i, 1);
-      } else if (cart[i].qty > 99) {
-        cart[i].qty = 99;
-      }
-
-      break;
+    if (selectedItem.qty <= 0) {
+      cart = cart.filter(function (item) {
+        return item.id !== productIdNumber;
+      });
+    } else if (selectedItem.qty > 99) {
+      selectedItem.qty = 99;
     }
   }
 
@@ -96,63 +85,59 @@ function changeCartQuantity(productId, change) {
 }
 
 function removeFromCart(productId) {
-  var cart = getCart();
-  var updatedCart = [];
-
-  for (var i = 0; i < cart.length; i++) {
-    if (cart[i].id !== Number(productId)) {
-      updatedCart.push(cart[i]);
-    }
-  }
+  const updatedCart = getCart().filter(function (item) {
+    return item.id !== Number(productId);
+  });
 
   saveCart(updatedCart);
   renderCart();
 }
 
 function updateHeader() {
-  var cart = getCart();
-  var totalItems = 0;
-  var cartCount = getElement("cart-count");
+  const cart = getCart();
+  const cartCount = document.getElementById("cart-count");
+  let totalItems = 0;
 
-  for (var i = 0; i < cart.length; i++) {
+  for (let i = 0; i < cart.length; i++) {
     totalItems += cart[i].qty;
   }
 
   if (cartCount) {
-    cartCount.innerText = String(totalItems).padStart(2, "0");
+    if (totalItems < 10) {
+      cartCount.innerText = "0" + totalItems;
+    } else {
+      cartCount.innerText = String(totalItems);
+    }
   }
 }
 
-/* -------------------- WISHLIST -------------------- */
-
 function getWishlist() {
-  var savedWishlist = getData("wishlist", []);
-  var wishlist = [];
+  const savedWishlist = getData("wishlist", []);
+  let wishlist = [];
 
-  if (!Array.isArray(savedWishlist)) {
-    return wishlist;
-  }
-
-  for (var i = 0; i < savedWishlist.length; i++) {
-    var productId = Number(savedWishlist[i]);
-
-    if (findProduct(productId) && wishlist.indexOf(productId) === -1) {
-      wishlist.push(productId);
-    }
+  if (Array.isArray(savedWishlist)) {
+    wishlist = savedWishlist.map(function (productId) {
+      return Number(productId);
+    }).filter(function (productId, index, allProducts) {
+      return findProduct(productId) && allProducts.indexOf(productId) === index;
+    });
   }
 
   return wishlist;
 }
 
 function toggleWishlist(productId) {
-  var wishlist = getWishlist();
-  var position = wishlist.indexOf(Number(productId));
+  let wishlist = getWishlist();
+  const productIdNumber = Number(productId);
+  const position = wishlist.indexOf(productIdNumber);
 
   if (position === -1) {
-    wishlist.push(Number(productId));
+    wishlist.push(productIdNumber);
     showToast("Saved to your wishlist.");
   } else {
-    wishlist.splice(position, 1);
+    wishlist = wishlist.filter(function (id) {
+      return id !== productIdNumber;
+    });
     showToast("Removed from your wishlist.");
   }
 
@@ -161,56 +146,46 @@ function toggleWishlist(productId) {
 }
 
 function renderCurrentProductLists() {
-  var page = document.body.dataset.page;
+  const page = document.body.dataset.page;
 
   if (page === "home") {
     renderProducts("featured-grid", products.slice(0, 4));
-  }
-
-  if (page === "shop") {
+  } else if (page === "shop") {
     updateShop();
   }
 }
 
-/* -------------------- PRODUCT DISPLAY -------------------- */
-
 function createProductCard(product) {
-  var wishlist = getWishlist();
-  var isSaved = wishlist.indexOf(product.id) !== -1;
-  var heart = isSaved ? "♥" : "♡";
+  const wishlist = getWishlist();
+  const isSaved = wishlist.indexOf(product.id) !== -1;
+  const heart = isSaved ? "♥" : "♡";
 
-  return '<article class="product-card">' +
-    '<div class="product-image-wrap">' +
-      '<span class="product-tag">' + escapeHTML(product.tag || "VOLT EDIT") + '</span>' +
-      '<button class="wish-button" type="button" data-wish="' + product.id + '" onclick="toggleWishlist(' + product.id + ')" aria-label="Save ' + escapeHTML(product.name) + '" aria-pressed="' + isSaved + '">' + heart + '</button>' +
-      '<a href="product.html?id=' + product.id + '" aria-label="View ' + escapeHTML(product.name) + '">' +
-        '<img src="' + escapeHTML(product.image) + '" alt="' + escapeHTML(product.name) + '" loading="lazy">' +
-      '</a>' +
-    '</div>' +
-    '<div class="product-card-body">' +
-      '<span class="product-category">' + escapeHTML(product.category) + '</span>' +
-      '<h3><a href="product.html?id=' + product.id + '">' + escapeHTML(product.name) + '</a></h3>' +
-      '<strong class="product-card-price">' + formatMoney(product.price) + '</strong>' +
-      '<div class="product-card-actions">' +
-        '<a href="product.html?id=' + product.id + '">Details ↗</a>' +
-        '<button type="button" data-add="' + product.id + '" onclick="addToCart(' + product.id + ', 1)">Add to bag +</button>' +
-      '</div>' +
-    '</div>' +
-  '</article>';
+  return `<article class="product-card">
+    <div class="product-image-wrap">
+      <span class="product-tag">${escapeHTML(product.tag || "VOLT EDIT")}</span>
+      <button class="wish-button" type="button" onclick="toggleWishlist(${product.id})" aria-label="Save ${escapeHTML(product.name)}" aria-pressed="${isSaved}">${heart}</button>
+      <a href="product.html?id=${product.id}" aria-label="View ${escapeHTML(product.name)}">
+        <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
+      </a>
+    </div>
+    <div class="product-card-body">
+      <span class="product-category">${escapeHTML(product.category)}</span>
+      <h3><a href="product.html?id=${product.id}">${escapeHTML(product.name)}</a></h3>
+      <strong class="product-card-price">${formatMoney(product.price)}</strong>
+      <div class="product-card-actions">
+        <a href="product.html?id=${product.id}">Details ↗</a>
+        <button type="button" onclick="addToCart(${product.id}, 1)">Add to bag +</button>
+      </div>
+    </div>
+  </article>`;
 }
 
 function renderProducts(containerId, productList) {
-  var container = getElement(containerId);
+  const container = document.getElementById(containerId);
 
-  if (!container) {
-    return;
+  if (container) {
+    container.innerHTML = productList.map(function (product) {
+      return createProductCard(product);
+    }).join("");
   }
-
-  var output = "";
-
-  for (var i = 0; i < productList.length; i++) {
-    output += createProductCard(productList[i]);
-  }
-
-  container.innerHTML = output;
 }
