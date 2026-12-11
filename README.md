@@ -89,8 +89,17 @@ assets/
     styles.css
     multipage.css
   js/
-    multipage.js
     products.js
+    core.js
+    commerce.js
+    shared.js
+    landing.js
+    shop.js
+    product.js
+    cart.js
+    checkout.js
+    account.js
+    contact.js
 tests/
   store-utils.test.cjs
   site-structure.test.cjs
