@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="assets/css/multipage.css">
   <script src="assets/js/products.js" defer></script>
   <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
   <script src="assets/js/commerce.js" defer></script>
   <script src="assets/js/shared.js" defer></script>
   <script src="assets/js/account.js" defer></script>
@@ -36,7 +37,7 @@
       </div>
       <label class="direction-control">STYLE <select id="direction-select" aria-label="Choose a design direction"><option value="obsidian">Obsidian Future</option><option value="arctic">Arctic Minimal</option><option value="editorial">Editorial Tech</option></select></label>
       <div class="header-actions">
-        <a class="header-action-btn" href="signin.html" aria-label="Sign in">↗</a>
+        <a class="header-action-btn" href="login.html" aria-label="Sign in">↗</a>
         <a class="header-action-btn" href="cart.html" aria-label="Shopping bag">BAG <span id="cart-count">00</span></a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span></button>
       </div>
@@ -48,7 +49,7 @@
 <div id="signin-form"><h2>Welcome back.</h2><p>Use the email address saved in this browser.</p><label for="signin-email">Email address</label><input id="signin-email" name="email" type="email" required autocomplete="email"><label for="signin-password">Demo password</label><input id="signin-password" name="password" type="password" required autocomplete="current-password"><button class="button button-primary" type="button" onclick="signInDemo()">Sign in ↗</button></div>
 <div id="register-form" hidden><h2>Make it yours.</h2><p>Create a local profile to continue.</p><label for="register-name">Full name</label><input id="register-name" name="name" required autocomplete="name"><label for="register-email">Email address</label><input id="register-email" name="email" type="email" required autocomplete="email"><label for="register-password">Demo password</label><input id="register-password" name="password" type="password" minlength="6" required autocomplete="new-password"><button class="button button-primary" type="button" onclick="registerDemo()">Create demo account ↗</button></div><div id="account-status" class="account-status" hidden></div></div></section></main>
   <footer class="site-footer">
-    <div class="footer-top"><a class="brand" href="index.html"><span class="brand-symbol">V<span></span></span><span class="brand-word">VOLT<span>MARKET</span></span></a><p>Objects for what's next.<br><span>Curated technology. Clear choices.</span></p><nav aria-label="Footer navigation"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="signin.html">Account</a></nav></div>
+    <div class="footer-top"><a class="brand" href="index.html"><span class="brand-symbol">V<span></span></span><span class="brand-word">VOLT<span>MARKET</span></span></a><p>Objects for what's next.<br><span>Curated technology. Clear choices.</span></p><nav aria-label="Footer navigation"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Account</a></nav></div>
     <div class="footer-bottom"><span>© <span id="year">2026</span> VOLT MARKET · LAGOS, NIGERIA</span><span>INTERACTIVE PORTFOLIO DEMO · NO LIVE PAYMENTS</span></div>
   </footer>
   <div class="toast-message" id="toast" role="status" aria-live="polite"></div>
