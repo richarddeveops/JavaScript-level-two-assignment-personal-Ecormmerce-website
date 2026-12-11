@@ -101,6 +101,7 @@ assets/
     checkout.js
     account.js
     contact.js
+    about.js
 tests/
   store-utils.test.cjs
   site-structure.test.cjs
