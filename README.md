@@ -5,7 +5,7 @@ VOLT MARKET is a responsive, multi-page electronics storefront concept built wit
 ## Storefront pages
 
 1. **Landing** — brand introduction, hero feature, collections and featured products.
-2. **Shop** — 8 illustrative catalogue listings, category filters, live search and sorting.
+2. **Shop** — 53 illustrative catalogue listings, category filters, live search and sorting.
 3. **Product** — dedicated product detail route using `product.html?id=PRODUCT_ID`.
 4. **Cart** — editable quantities, item removal and order summary.
 5. **Checkout** — customer and delivery form with a simulated order confirmation.
@@ -17,7 +17,7 @@ VOLT MARKET is a responsive, multi-page electronics storefront concept built wit
 
 - Each signed-in user has a separate shopping bag and order history. Wishlist and theme preferences persist in browser LocalStorage.
 - Four visual themes: Obsidian, Arctic, Luxe and Neo.
-- Shared 8-product catalogue and local product imagery.
+- Shared 53-product catalogue and local product imagery.
 - Beginner-friendly JavaScript implementation using function declarations, arrays, objects, loops, conditions and DOM event properties.
 - Responsive navigation and layouts.
 - Accessible landmarks, skip navigation, labelled controls and reduced-motion support.
@@ -59,7 +59,7 @@ The Node suite checks the page architecture, catalogue integrity, local image re
 
 The storefront uses small, classic JavaScript files. Every page loads the shared files in this order: `products.js`, `core.js`, `commerce.js`, then `shared.js`. Pages with interactive content load their own page script last.
 
-- `products.js` — shared 8-product catalogue.
+- `products.js` — shared 53-product catalogue.
 - `core.js` — DOM helpers, money formatting, safe HTML, browser storage, product lookup and toast notifications.
 - `commerce.js` — shared product cards, cart, wishlist and cart-count functions.
 - `shared.js` — header, theme and scroll-reveal behaviour.
