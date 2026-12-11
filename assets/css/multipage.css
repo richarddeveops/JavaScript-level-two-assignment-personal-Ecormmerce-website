@@ -275,3 +275,10 @@ main{animation:voltPageEnter .55s ease both}
 .form-feedback{min-height:22px;margin:14px 0;color:var(--accent);font-size:12px;line-height:1.6}
 .user-greeting{font:9px var(--mono);letter-spacing:.1em;color:var(--accent);white-space:nowrap}
 @media(max-width:760px){.auth-page{padding:35px 16px}.auth-card-single{padding:25px 20px}.user-greeting{display:none}}
+
+.order-history-list{display:grid;gap:10px;margin-top:22px}
+.order-history-item{display:flex;justify-content:space-between;gap:20px;padding:18px 20px;border:1px solid var(--line);background:var(--panel)}
+.order-history-item p,.order-history-empty{margin:6px 0 0;color:var(--muted);font-size:11px}
+.order-history-item strong{font-size:14px}
+.order-history-item .eyebrow{display:block;margin:0;font-size:9px}
+@media(max-width:520px){.order-history-item{flex-direction:column}}
