@@ -176,3 +176,28 @@ main{animation:voltPageEnter .55s ease both}
   font-size: 12px;
   margin: 0 0 8px;
 }
+
+
+/* Home hero copy rhythm: keep the supporting copy and actions visually connected. */
+.home-copy > p:not(.eyebrow):not(.demo-disclaimer) {
+  margin: 18px 0 0;
+  line-height: 1.65;
+}
+.home-copy .demo-disclaimer {
+  margin: 14px 0 0;
+  line-height: 1.4;
+}
+.home-copy .hero-actions {
+  margin-top: 20px;
+}
+@media (max-width: 760px) {
+  .home-copy > p:not(.eyebrow):not(.demo-disclaimer) {
+    margin-top: 16px;
+  }
+  .home-copy .demo-disclaimer {
+    margin-top: 12px;
+  }
+  .home-copy .hero-actions {
+    margin-top: 18px;
+  }
+}
