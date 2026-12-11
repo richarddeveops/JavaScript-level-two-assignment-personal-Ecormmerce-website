@@ -69,19 +69,19 @@ function changeCartQuantity(productId, change) {
   });
 
   if (selectedItem) {
-    selectedItem.qty += Number(change);
+    if (selectedItem.qty + Number(change) <= 0) {
+      openRemoveModal(productIdNumber);
+    } else {
+      selectedItem.qty += Number(change);
 
-    if (selectedItem.qty <= 0) {
-      cart = cart.filter(function (item) {
-        return item.id !== productIdNumber;
-      });
-    } else if (selectedItem.qty > 99) {
-      selectedItem.qty = 99;
+      if (selectedItem.qty > 99) {
+        selectedItem.qty = 99;
+      }
+
+      saveCart(cart);
+      renderCart();
     }
   }
-
-  saveCart(cart);
-  renderCart();
 }
 
 function removeFromCart(productId) {
