@@ -64,9 +64,22 @@ test("cart quantities persist and checkout creates a local demo order", async ({
   await page.locator("#co-phone").fill("08000000000");
   await page.locator("#co-address").fill("1 Demo Street");
   await page.locator("#co-city").fill("Lagos");
-  await page.locator("#checkout-form button[type=submit]").click();
+  await page.locator("#checkout-form button[type=button]").click();
   await expect(page.locator("#checkout-page")).toContainText("DEMO ORDER CREATED");
   await expect(page.locator("#checkout-page")).toContainText("No payment was taken");
+});
+test("cart removal asks for confirmation before deleting an item", async ({page}) => {
+  await page.goto("/product.html?id=1");
+  await page.locator("#product-add").click();
+  await page.goto("/cart.html");
+  await page.locator(".remove-item").click();
+  await expect(page.locator("#remove-modal")).toBeVisible();
+  await expect(page.locator("#remove-modal-message")).toContainText("Studio Wireless Headphones");
+  await page.locator("#cancel-remove").click();
+  await expect(page.locator(".cart-row")).toHaveCount(1);
+  await page.locator(".remove-item").click();
+  await page.locator("#remove-modal .button-primary").click();
+  await expect(page.locator(".cart-row")).toHaveCount(0);
 });
 test("wishlist and theme preferences are shared across pages", async ({page}) => {
   await page.goto("/shop.html");
@@ -83,7 +96,7 @@ test("sign-in and registration clearly remain demo-only", async ({page}) => {
   await page.locator("#register-name").fill("Demo User");
   await page.locator("#register-email").fill("demo@example.com");
   await page.locator("#register-password").fill("example123");
-  await page.locator("#register-form button[type=submit]").click();
+  await page.locator("#register-form button[type=button]").click();
   await expect(page.locator("#auth-feedback")).toContainText("password is discarded");
   await expect(page.locator("#account-status")).toContainText("Demo User");
 });
@@ -93,6 +106,6 @@ test("contact form previews but does not send messages", async ({page}) => {
   await page.locator("#contact-email").fill("demo@example.com");
   await page.locator("#contact-subject").fill("Question");
   await page.locator("#contact-message").fill("Hello");
-  await page.locator("#contact-form button[type=submit]").click();
+  await page.locator("#contact-form button[type=button]").click();
   await expect(page.locator("#contact-feedback")).toContainText("does not send");
 });
