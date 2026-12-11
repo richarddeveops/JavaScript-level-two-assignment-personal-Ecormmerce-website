@@ -1,2 +1,0 @@
-export function normalizeAccount(value){if(!value||typeof value!=='object')return null;const name=String(value.name||'').trim().slice(0,60),email=String(value.email||'').trim().toLowerCase().slice(0,120);if(!name||!/^\S+@\S+\.\S+$/.test(email))return null;return {name,email,createdAt:value.createdAt||null};}
-export function validateAccount(name,email){return String(name||'').trim().length>=2&&/^\S+@\S+\.\S+$/.test(String(email||'').trim())}
