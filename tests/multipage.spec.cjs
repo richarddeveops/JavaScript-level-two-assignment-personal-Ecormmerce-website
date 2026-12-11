@@ -32,6 +32,17 @@ test("landing page introduces VOLT and links into the shop", async ({page}) => {
   await page.getByRole("link",{name:/Explore the edit/i}).first().click();
   await expect(page).toHaveURL(/shop.html/);
 });
+test("index page is the primary product listing and filters the catalogue", async ({page}) => {
+  await page.goto("/");
+  const cards = page.locator("#product-grid .product-card");
+  await expect(cards).toHaveCount(12);
+  await page.locator('[data-category="Fashion"]').click();
+  await expect(cards).toHaveCount(4);
+  await page.locator('[data-category="All"]').click();
+  await page.locator("#product-search").fill("hoodie");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText("Essential Streetwear Hoodie");
+});
 test("landing hero cycles through all four featured products and exposes manual controls", async ({page}) => {
   await page.goto("/");
   await expect(page.locator("[data-hero-slide]")).toHaveCount(4);
