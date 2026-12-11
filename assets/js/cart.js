@@ -9,6 +9,7 @@ function renderCart() {
     if (cart.length === 0) {
       cartPage.innerHTML = `
         <div class="empty-state">
+          <a class="back-to-shop" href="shop.html">← Continue shopping</a>
           <h2>Your bag is empty.</h2>
           <p>Find something worth bringing home.</p>
           <a class="button button-primary" href="shop.html">Explore the shop ↗</a>
@@ -46,6 +47,7 @@ function renderCart() {
       }).join("");
 
       cartPage.innerHTML = `
+        <a class="back-to-shop" href="shop.html">← Continue shopping</a>
         <div class="cart-layout">
           <div class="cart-items">${cartRows}</div>
           <aside class="summary-card">

@@ -13,11 +13,12 @@ function setupProductPage() {
       }).join("");
 
       productPage.innerHTML = `
+        <a class="back-to-shop" href="shop.html">← Back to shop</a>
         <p class="eyebrow">${escapeHTML(product.category.toUpperCase())} / PRODUCT ${product.id}</p>
         <div class="product-detail-layout">
           <div class="product-detail-image"><img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}"></div>
           <div class="product-detail-copy">
-            <span class="product-category">${escapeHTML(product.tag || "VOLT EDIT")} · ${product.rating ? "★ " + product.rating : "CATALOGUE LISTING"}</span>
+            <span class="product-category">${escapeHTML(product.tag || "VOLT EDIT")} · ${product.rating ? "★ " + product.rating + " / 5 · " + (product.reviewCount || 0) + " sample reviews" : "CATALOGUE LISTING"}</span>
             <h1>${escapeHTML(product.name)}</h1>
             <p>${escapeHTML(product.description)}</p>
             <div class="detail-price">${formatMoney(product.price)}</div>
@@ -27,7 +28,7 @@ function setupProductPage() {
             <label class="sr-only" for="product-quantity">Quantity</label>
             <input class="quantity-input" id="product-quantity" type="number" min="1" max="99" value="1">
             <button class="button button-primary" id="product-add" type="button">Add to bag ↗</button>
-            <p><a class="text-link" href="shop.html">← Back to the edit</a></p>
+            <p><a class="text-link" href="shop.html">Continue exploring the catalogue ↗</a></p>
           </div>
         </div>`;
 

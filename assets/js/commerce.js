@@ -155,6 +155,87 @@ function renderCurrentProductLists() {
   }
 }
 
+let quickViewTrigger;
+
+function openQuickView(productId) {
+  const product = findProduct(productId);
+
+  if (product) {
+    quickViewTrigger = document.activeElement;
+    let quickView = document.getElementById("quick-view-modal");
+
+    if (!quickView) {
+      document.body.insertAdjacentHTML("beforeend", `
+        <div class="quick-view-backdrop" id="quick-view-modal" hidden>
+          <section class="quick-view-panel" role="dialog" aria-modal="true" aria-labelledby="quick-view-title">
+            <button class="quick-view-close" type="button" onclick="closeQuickView()" aria-label="Close quick view">×</button>
+            <div id="quick-view-content"></div>
+          </section>
+        </div>`);
+      quickView = document.getElementById("quick-view-modal");
+    }
+
+    const specifications = product.specs.map(function (specification) {
+      return "<li>" + escapeHTML(specification) + "</li>";
+    }).join("");
+
+    document.getElementById("quick-view-content").innerHTML = `
+      <div class="quick-view-layout">
+        <div class="quick-view-image"><img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}"></div>
+        <div class="quick-view-copy">
+          <span class="product-category">${escapeHTML(product.category)} / ${escapeHTML(product.tag || "VOLT EDIT")}</span>
+          <h2 id="quick-view-title">${escapeHTML(product.name)}</h2>
+          <p>${escapeHTML(product.description)}</p>
+          <strong class="quick-view-price">${formatMoney(product.price)}</strong>
+          <p class="quick-view-rating">${product.rating ? "★ " + product.rating + " / 5" : "Catalogue listing"} · ${product.reviewCount || 0} sample reviews</p>
+          <h3>At a glance</h3>
+          <ul class="spec-list">${specifications}</ul>
+          <div class="quick-view-actions">
+            <button class="button button-primary" type="button" onclick="addQuickViewToCart(${product.id})">Add to bag ↗</button>
+            <a class="button button-quiet" href="product.html?id=${product.id}">Full details</a>
+          </div>
+          <p class="quick-view-note">Illustrative product information. Specifications and prices are sample data.</p>
+        </div>
+      </div>`;
+
+    quickView.hidden = false;
+    document.body.classList.add("quick-view-open");
+    const closeButton = quickView.querySelector(".quick-view-close");
+    if (closeButton) {
+      closeButton.focus();
+    }
+
+    document.onkeydown = handleQuickViewKeydown;
+  }
+}
+
+function handleQuickViewKeydown(event) {
+  const quickView = document.getElementById("quick-view-modal");
+
+  if (event.key === "Escape" && quickView && !quickView.hidden) {
+    closeQuickView();
+  }
+}
+
+function closeQuickView() {
+  const quickView = document.getElementById("quick-view-modal");
+
+  if (quickView) {
+    quickView.hidden = true;
+    document.body.classList.remove("quick-view-open");
+  }
+
+
+  if (quickViewTrigger && quickViewTrigger.focus) {
+    quickViewTrigger.focus();
+  }
+}
+
+function addQuickViewToCart(productId) {
+  addToCart(productId, 1);
+  closeQuickView();
+}
+
 function createProductCard(product) {
   const wishlist = getWishlist();
   const isSaved = wishlist.indexOf(product.id) !== -1;
@@ -164,16 +245,19 @@ function createProductCard(product) {
     <div class="product-image-wrap">
       <span class="product-tag">${escapeHTML(product.tag || "VOLT EDIT")}</span>
       <button class="wish-button" type="button" data-wish="${product.id}" onclick="toggleWishlist(${product.id})" aria-label="Save ${escapeHTML(product.name)}" aria-pressed="${isSaved}">${heart}</button>
-      <a href="product.html?id=${product.id}" aria-label="View ${escapeHTML(product.name)}">
+      <button class="product-quick-view" type="button" onclick="openQuickView(${product.id})" aria-label="Quick view ${escapeHTML(product.name)}">
         <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
-      </a>
+        <span>QUICK VIEW ↗</span>
+      </button>
     </div>
     <div class="product-card-body">
       <span class="product-category">${escapeHTML(product.category)}</span>
-      <h3><a href="product.html?id=${product.id}">${escapeHTML(product.name)}</a></h3>
+      <h3><button class="product-title-trigger" type="button" onclick="openQuickView(${product.id})">${escapeHTML(product.name)}</button></h3>
+      <div class="product-card-rating" aria-label="Sample rating">${product.rating ? "★ " + product.rating : "NEW"} <span>(${product.reviewCount || 0})</span></div>
       <strong class="product-card-price">${formatMoney(product.price)}</strong>
       <div class="product-card-actions">
-        <a href="product.html?id=${product.id}">Details ↗</a>
+        <button type="button" onclick="openQuickView(${product.id})">Quick view</button>
+        <a href="product.html?id=${product.id}">Full details</a>
         <button type="button" data-add="${product.id}" onclick="addToCart(${product.id}, 1)">Add to bag +</button>
       </div>
     </div>
