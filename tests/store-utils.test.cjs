@@ -74,14 +74,14 @@ test("each page loads shared scripts before its own page script", () => {
   };
   for (const [page, pageScript] of Object.entries(expected)) {
     const html = read(page);
-    const scripts = [...html.matchAll(/<script src="([^"]+)" defer><\\/script>/g)].map(match => match[1]);
+    const scripts = [...html.matchAll(new RegExp('<script src="([^"]+)" defer>', "g"))].map(match => match[1]);
     assert.deepEqual(scripts.slice(0, 4), [
       "assets/js/products.js", "assets/js/core.js",
       "assets/js/commerce.js", "assets/js/shared.js"
     ], page + " must load shared scripts in order");
     if (pageScript) assert.equal(scripts[4], "assets/js/" + pageScript);
     else assert.equal(scripts.length, 4);
-    assert.doesNotMatch(html, /type="module"/);
-    assert.doesNotMatch(html, /assets\\/js\\/multipage\\.js/);
+    assert.doesNotMatch(html, new RegExp('type="module"'));
+    assert.doesNotMatch(html, new RegExp('assets/js/multipage.js'));
   }
 });
