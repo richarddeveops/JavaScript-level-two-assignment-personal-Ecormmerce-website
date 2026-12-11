@@ -70,6 +70,7 @@ The storefront uses small, classic JavaScript files. Every page loads the shared
 - `checkout.js` — demo checkout and local sample order.
 - `account.js` — local demo sign-in and registration.
 - `contact.js` — contact-form preview.
+- `about.js` — scroll-reveal setup for the static About page.
 
 All scripts use classic deferred loading, so shared functions remain available to page scripts without introducing JavaScript modules at this learning stage. The About page has no page-specific JavaScript because its content is static.
 
