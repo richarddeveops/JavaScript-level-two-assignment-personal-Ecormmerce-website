@@ -1,4 +1,4 @@
-export const products = [
+var products = [
   {
     id: 1,
     name: "Studio Wireless Headphones",
