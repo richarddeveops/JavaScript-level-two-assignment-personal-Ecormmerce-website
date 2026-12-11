@@ -93,3 +93,5 @@ function setupCheckoutPage() {
 if (document.body.dataset.page === "checkout") {
   setupCheckoutPage();
 }
+
+setupRevealEffects();
