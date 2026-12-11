@@ -118,3 +118,5 @@ if (document.body.dataset.page === "home") {
   setupHomePage();
   setupHero();
 }
+
+setupRevealEffects();
