@@ -21,3 +21,5 @@ function setupContactPage() {
 if (document.body.dataset.page === "contact") {
   setupContactPage();
 }
+
+setupRevealEffects();
