@@ -18,13 +18,13 @@ test("all eight storefront routes are separate HTML documents", () => {
     assert.match(html, /<header\\b/);
     assert.match(html, /<nav\\b/);
     assert.match(html, /<footer\\b/);
-    assert.match(html, /assets\\/js\\/products.js/);
-    assert.match(html, /assets\\/js\\/core.js/);
-    assert.match(html, /assets\\/js\\/commerce.js/);
-    assert.match(html, /assets\\/js\\/shared.js/);
+    assert.ok(html.includes("assets/js/products.js"));
+    assert.ok(html.includes("assets/js/core.js"));
+    assert.ok(html.includes("assets/js/commerce.js"));
+    assert.ok(html.includes("assets/js/shared.js"));
+    assert.ok(html.includes("assets/css/multipage.css"));
+    assert.ok(!html.includes("assets/js/multipage.js"));
     assert.match(html, /defer/);
-    assert.match(html, /assets\\/css\\/multipage.css/);
-    assert.doesNotMatch(html, /assets\\/js\\/multipage.js/);
   }
 });
 
@@ -33,7 +33,7 @@ test("landing page clearly introduces the store and demo limitations", () => {
   assert.match(html, /Objects for/);
   assert.match(html, /NO LIVE INVENTORY OR PAYMENTS/i);
   assert.match(html, /illustrative sample data/i);
-  assert.match(html, /href="shop.html"/);
+  assert.ok(html.includes('href="shop.html"'));
 });
 
 test("sign-in page distinguishes local demo profiles from real authentication", () => {
@@ -54,7 +54,7 @@ test("all authored local images on static pages have alt text and exist", () => 
       const src = tag.match(/src="([^"]+)"/)?.[1];
       const alt = tag.match(/alt="([^"]*)"/)?.[1];
       assert.ok(alt?.trim(), page + " has an image without alt text");
-      if (src && !/^(https?:|data:|\\/\\/)/i.test(src)) {
+      if (src && !src.startsWith("http") && !src.startsWith("data:") && !src.startsWith("//")) {
         assert.ok(fs.existsSync(path.join(root, src)), "Missing image: " + src);
       }
     }
@@ -76,15 +76,15 @@ test("catalogue remains complete and all product image paths are valid", () => {
 
 test("shared storefront logic persists cart, wishlist and theme across pages", () => {
   const js = ["core.js", "commerce.js", "shared.js"].map(file => read("assets/js/" + file)).join("\\n");
-  assert.match(js, /saveData\\("cart"/);
-  assert.match(js, /saveData\\("wishlist"/);
-  assert.match(js, /saveData\\("theme"/);
-  assert.match(js, /product\\.html\\?id=/);
+  assert.ok(js.includes('saveData("cart"'));
+  assert.ok(js.includes('saveData("wishlist"'));
+  assert.ok(js.includes('saveData("theme"'));
+  assert.ok(js.includes("product.html?id="));
 });
 
 test("checkout and contact flows explicitly avoid real transactions or message delivery", () => {
   const js = ["checkout.js", "contact.js"].map(file => read("assets/js/" + file)).join("\\n");
-  assert.match(js, /No payment is processed/);
-  assert.match(js, /does not send or store messages/);
+  assert.ok(js.includes("No payment is processed"));
+  assert.ok(js.includes("does not send or store messages"));
   assert.match(js, /DEMO ORDER CREATED/i);
 });
