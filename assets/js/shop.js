@@ -12,7 +12,7 @@ function updateShop() {
   let matchingProducts = products.filter(function (product) {
     const matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
     const productText = (product.name + " " + product.category + " " + product.description).toLowerCase();
-    const matchesSearch = productText.includes(searchText);
+    const matchesSearch = productText.indexOf(searchText) !== -1;
 
     return matchesCategory && matchesSearch;
   });
