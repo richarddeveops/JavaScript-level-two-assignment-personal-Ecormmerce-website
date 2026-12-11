@@ -18,6 +18,7 @@ VOLT MARKET is a responsive, multi-page electronics storefront concept built wit
 - Cart, wishlist and theme preferences persist across page navigation using browser LocalStorage.
 - Four visual themes: Obsidian, Arctic, Luxe and Neo.
 - Shared 53-product catalogue and local product imagery.
+- Beginner-friendly JavaScript implementation using function declarations, arrays, objects, loops, conditions and DOM event properties.
 - Responsive navigation and layouts.
 - Accessible landmarks, skip navigation, labelled controls and reduced-motion support.
 - Bootstrap 5 and Animate.css are included alongside the custom design system.
@@ -54,6 +55,12 @@ npm run test:browser
 
 The Node suite checks the page architecture, catalogue integrity, local image references and demo disclosures. Playwright checks cross-page navigation, search/filtering, product details, shared cart and wishlist state, checkout, account registration and contact-form behaviour.
 
+## JavaScript structure
+
+- `assets/js/products.js` contains the shared 53-product catalogue.
+- `assets/js/multipage.js` contains shared browser storage, product rendering, search, filters, sorting, cart, wishlist, checkout, demo account, contact form, themes and page effects.
+- Both scripts load with `defer`, in that order, on all eight pages. The storefront uses classic scripts so the product catalogue is available to the main file without introducing JavaScript modules at this learning stage.
+
 ## Project structure
 
 ```text
@@ -70,7 +77,6 @@ assets/
     styles.css
     multipage.css
   js/
-    app.js
     multipage.js
     products.js
 tests/

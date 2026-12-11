@@ -16,7 +16,9 @@ test("all eight storefront routes are separate HTML documents",()=>{
     assert.match(html,/<header\b/);
     assert.match(html,/<nav\b/);
     assert.match(html,/<footer\b/);
+    assert.match(html,/assets\/js\/products.js/);
     assert.match(html,/assets\/js\/multipage.js/);
+    assert.match(html,/defer/);
     assert.match(html,/assets\/css\/multipage.css/);
   }
 });
@@ -46,7 +48,11 @@ test("all authored local images on static pages have alt text and exist",()=>{
   }
 });
 test("catalogue remains complete and all product image paths are valid",async()=>{
-  const {products}=await import("../assets/js/products.js");
+  const vm=require("node:vm");
+  const source=read("assets/js/products.js");
+  const sandbox={};
+  vm.runInNewContext(source+"\nthis.products=products;",sandbox);
+  const products=sandbox.products;
   assert.equal(products.length,53);
   assert.equal(new Set(products.map(p=>p.id)).size,53);
   for(const product of products){
@@ -56,9 +62,9 @@ test("catalogue remains complete and all product image paths are valid",async()=
 });
 test("shared storefront logic persists cart, wishlist and theme across pages",()=>{
   const js=read("assets/js/multipage.js");
-  assert.match(js,/write\("cart"/);
-  assert.match(js,/write\("wishlist"/);
-  assert.match(js,/write\("theme"/);
+  assert.match(js,/saveData\("cart"/);
+  assert.match(js,/saveData\("wishlist"/);
+  assert.match(js,/saveData\("theme"/);
   assert.match(js,/product\.html\?id=/);
   assert.match(js,/checkout\.html/);
 });
