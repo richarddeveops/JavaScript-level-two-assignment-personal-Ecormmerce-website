@@ -145,5 +145,32 @@ function setupAuthPage() {
   }
 }
 
+function renderOrderHistory() {
+  const currentUser = getCurrentUser();
+  const orderHistory = document.getElementById("order-history-list");
+
+  if (currentUser && orderHistory) {
+    const orders = getData("orders-" + currentUser.email, []);
+
+    if (orders.length === 0) {
+      orderHistory.innerHTML = "<p class='order-history-empty'>Your demo orders will appear here after checkout.</p>";
+    } else {
+      orderHistory.innerHTML = orders.map(function (order) {
+        const orderDate = new Date(order.createdAt).toLocaleDateString("en-NG");
+        const itemCount = order.items.reduce(function (total, item) {
+          return total + item.qty;
+        }, 0);
+
+        return `
+          <article class="order-history-item">
+            <div><span class="eyebrow">ORDER / ${escapeHTML(order.id)}</span><p>${orderDate} · ${itemCount} items</p></div>
+            <div><strong>${formatMoney(order.total)}</strong><p>${escapeHTML(order.status)}</p></div>
+          </article>`;
+      }).join("");
+    }
+  }
+}
+
 protectPage();
 setupAuthPage();
+renderOrderHistory();
