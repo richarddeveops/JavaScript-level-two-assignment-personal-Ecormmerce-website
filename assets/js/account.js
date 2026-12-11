@@ -91,3 +91,5 @@ function setupSigninPage() {
 if (document.body.dataset.page === "signin") {
   setupSigninPage();
 }
+
+setupRevealEffects();
