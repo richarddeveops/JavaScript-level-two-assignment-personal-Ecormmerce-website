@@ -28,7 +28,7 @@ function setupCheckoutPage() {
       }).join("");
 
       checkoutPage.innerHTML = `
-        <form class="form-panel" id="checkout-form">
+        <div class="form-panel" id="checkout-form">
           <p class="eyebrow">CUSTOMER & DELIVERY DETAILS</p>
           <h2>Where should we send it?</h2>
           <label for="co-name">Full name</label>
@@ -48,7 +48,7 @@ function setupCheckoutPage() {
           </select>
           <button class="button button-primary" type="button" onclick="placeDemoOrder()">Place demo order ↗</button>
           <p class="form-feedback" id="checkout-feedback">No payment is processed. This creates a local sample order only.</p>
-        </form>
+        </div>
         <aside class="summary-card">
           <h2>Your order</h2>
           ${orderItems}
