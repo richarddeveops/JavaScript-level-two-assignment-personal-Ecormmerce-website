@@ -70,7 +70,9 @@ function registerDemo() {
     saveData("user", user);
     feedback.innerText = "Demo profile created. Only your name and email are saved locally; the password is discarded.";
     showAccountStatus(user);
-    document.getElementById("register-form").reset();
+    document.getElementById("register-name").value = "";
+    document.getElementById("register-email").value = "";
+    document.getElementById("register-password").value = "";
   }
 }
 
