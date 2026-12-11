@@ -63,3 +63,5 @@ function setupCartPage() {
 if (document.body.dataset.page === "cart") {
   setupCartPage();
 }
+
+setupRevealEffects();
