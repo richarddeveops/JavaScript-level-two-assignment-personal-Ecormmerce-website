@@ -5,7 +5,7 @@ VOLT MARKET is a responsive, multi-page electronics storefront concept built wit
 ## Storefront pages
 
 1. **Landing** — brand introduction, hero feature, collections and featured products.
-2. **Shop** — 53 illustrative catalogue listings, category filters, live search and sorting.
+2. **Shop** — 8 illustrative catalogue listings, category filters, live search and sorting.
 3. **Product** — dedicated product detail route using `product.html?id=PRODUCT_ID`.
 4. **Cart** — editable quantities, item removal and order summary.
 5. **Checkout** — customer and delivery form with a simulated order confirmation.
@@ -15,9 +15,9 @@ VOLT MARKET is a responsive, multi-page electronics storefront concept built wit
 
 ## Shared storefront features
 
-- Cart, wishlist and theme preferences persist across page navigation using browser LocalStorage.
+- Each signed-in user has a separate shopping bag and order history. Wishlist and theme preferences persist in browser LocalStorage.
 - Four visual themes: Obsidian, Arctic, Luxe and Neo.
-- Shared 53-product catalogue and local product imagery.
+- Shared 8-product catalogue and local product imagery.
 - Beginner-friendly JavaScript implementation using function declarations, arrays, objects, loops, conditions and DOM event properties.
 - Responsive navigation and layouts.
 - Accessible landmarks, skip navigation, labelled controls and reduced-motion support.
@@ -27,7 +27,7 @@ VOLT MARKET is a responsive, multi-page electronics storefront concept built wit
 
 - Product names, images, ratings, specifications and NGN prices are illustrative sample data. They are not verified listings, quotes or inventory.
 - Cart, wishlist, theme and demo profile data stay in the current browser only.
-- Sign-in is not secure authentication. The demo stores a profile name and email only; passwords are discarded and never verified.
+- Login is a classroom simulation. User records and passwords are stored in browser LocalStorage and are not secure authentication. Never use real passwords or sensitive information.
 - Checkout creates a local sample order. No payment is processed, order is submitted to a server, or delivery is arranged.
 - The contact form only previews a demo interaction. It does not send or store messages.
 - Do not enter real payment credentials or sensitive personal information.
@@ -59,7 +59,7 @@ The Node suite checks the page architecture, catalogue integrity, local image re
 
 The storefront uses small, classic JavaScript files. Every page loads the shared files in this order: `products.js`, `core.js`, `commerce.js`, then `shared.js`. Pages with interactive content load their own page script last.
 
-- `products.js` — shared 53-product catalogue.
+- `products.js` — shared 8-product catalogue.
 - `core.js` — DOM helpers, money formatting, safe HTML, browser storage, product lookup and toast notifications.
 - `commerce.js` — shared product cards, cart, wishlist and cart-count functions.
 - `shared.js` — header, theme and scroll-reveal behaviour.
@@ -68,7 +68,8 @@ The storefront uses small, classic JavaScript files. Every page loads the shared
 - `product.js` — individual product details and quantity selection.
 - `cart.js` — cart rendering, quantity updates and item removal.
 - `checkout.js` — demo checkout and local sample order.
-- `account.js` — local demo sign-in and registration.
+- `auth.js` — classroom signup, login, logout, route protection and user-specific order history.
+- `account.js` — legacy profile demo page.
 - `contact.js` — contact-form preview.
 - `about.js` — scroll-reveal setup for the static About page.
 
@@ -84,7 +85,7 @@ cart.html
 checkout.html
 about.html
 contact.html
-signin.html
+login.html and signup.html
 assets/
   css/
     styles.css
