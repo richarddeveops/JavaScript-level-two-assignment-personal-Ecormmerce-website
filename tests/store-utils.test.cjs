@@ -10,13 +10,12 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 function loadProducts() {
   const source = read("assets/js/products.js");
   const sandbox = {};
-  vm.runInNewContext(source + "\nthis.products = products;", sandbox);
+  vm.runInNewContext(source + "\\nthis.products = products;", sandbox);
   return sandbox.products;
 }
 
 test("catalogue contains all 53 unique products", () => {
   const products = loadProducts();
-
   assert.equal(products.length, 53);
   assert.equal(new Set(products.map(product => product.id)).size, 53);
 });
@@ -24,11 +23,9 @@ test("catalogue contains all 53 unique products", () => {
 test("catalogue retains the expected department totals", () => {
   const products = loadProducts();
   const counts = {};
-
   for (const product of products) {
     counts[product.category] = (counts[product.category] || 0) + 1;
   }
-
   assert.equal(counts.Audio, 10);
   assert.equal(counts.Phones, 11);
   assert.equal(counts.Computers, 11);
@@ -39,7 +36,6 @@ test("catalogue retains the expected department totals", () => {
 
 test("every catalogue entry has a valid local image path and product details", () => {
   const products = loadProducts();
-
   for (const product of products) {
     assert.ok(product.name);
     assert.ok(product.category);
@@ -49,30 +45,43 @@ test("every catalogue entry has a valid local image path and product details", (
   }
 });
 
-test("storefront logic contains the required page and shopping functions", () => {
-  const sources = [
+test("storefront functions are split into shared and page-specific files", () => {
+  const files = [
     "core.js", "commerce.js", "shared.js", "landing.js", "shop.js",
     "product.js", "cart.js", "checkout.js", "account.js", "contact.js"
-  ].map(file => read("assets/js/" + file)).join("\\n");
-
+  ];
+  const sources = files.map(file => read("assets/js/" + file)).join("\\n");
   for (const functionName of [
     "getCart", "addToCart", "changeCartQuantity", "removeFromCart",
     "getWishlist", "toggleWishlist", "renderProducts", "updateShop",
     "setupHomePage", "setupHero", "setupProductPage", "renderCart",
     "setupCheckoutPage", "setupSigninPage", "setupContactPage", "setupHeader"
   ]) {
-    assert.match(sources, new RegExp("function " + functionName + "\\\\("));
+    assert.match(sources, new RegExp("function " + functionName + "\\("));
   }
 });
 
-test("storefront scripts use classic deferred loading rather than module imports", () => {
-  for (const page of [
-    "index.html", "shop.html", "product.html", "cart.html",
-    "checkout.html", "about.html", "contact.html", "signin.html"
-  ]) {
+test("each page loads shared scripts before its own page script", () => {
+  const expected = {
+    "index.html": "landing.js",
+    "shop.html": "shop.js",
+    "product.html": "product.js",
+    "cart.html": "cart.js",
+    "checkout.html": "checkout.js",
+    "about.html": null,
+    "contact.html": "contact.js",
+    "signin.html": "account.js"
+  };
+  for (const [page, pageScript] of Object.entries(expected)) {
     const html = read(page);
-    assert.match(html, /assets\/js\/products\.js" defer/);
-    assert.match(html, /assets\/js\/multipage\.js" defer/);
+    const scripts = [...html.matchAll(/<script src="([^"]+)" defer><\\/script>/g)].map(match => match[1]);
+    assert.deepEqual(scripts.slice(0, 4), [
+      "assets/js/products.js", "assets/js/core.js",
+      "assets/js/commerce.js", "assets/js/shared.js"
+    ], page + " must load shared scripts in order");
+    if (pageScript) assert.equal(scripts[4], "assets/js/" + pageScript);
+    else assert.equal(scripts.length, 4);
     assert.doesNotMatch(html, /type="module"/);
+    assert.doesNotMatch(html, /assets\\/js\\/multipage\\.js/);
   }
 });
