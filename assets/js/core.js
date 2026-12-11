@@ -1,16 +1,21 @@
-/* VOLT MARKET — shared helpers, browser storage and notifications. */
-/*
-  VOLT MARKET — Storefront JavaScript
-  Built with beginner-friendly functions, variables, arrays, objects and DOM methods.
-  This is a front-end demonstration. It does not process payments or contact a server.
-*/
+let toastTimer = 0;
 
-function getElement(id) {
-  return document.getElementById(id);
+function saveData(key, value) {
+  localStorage.setItem("volt-" + key, JSON.stringify(value));
 }
 
-function selectAll(selector) {
-  return document.querySelectorAll(selector);
+function getData(key, defaultValue) {
+  const savedData = localStorage.getItem("volt-" + key);
+
+  if (savedData) {
+    try {
+      return JSON.parse(savedData);
+    } catch (error) {
+      return defaultValue;
+    }
+  } else {
+    return defaultValue;
+  }
 }
 
 function formatMoney(amount) {
@@ -22,34 +27,29 @@ function formatMoney(amount) {
 }
 
 function escapeHTML(value) {
+  const characters = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  };
+
   return String(value).replace(/[&<>"']/g, function (character) {
-    var characters = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
     return characters[character];
   });
 }
 
-/* -------------------- NOTIFICATIONS -------------------- */
-
 function showToast(message) {
-  var toast = getElement("toast");
+  const toast = document.getElementById("toast");
 
-  if (!toast) {
-    return;
+  if (toast) {
+    toast.innerText = message;
+    toast.className = "toast-message show";
+
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toast.className = "toast-message";
+    }, 2200);
   }
-
-  toast.innerText = message;
-  toast.className = "toast-message show";
-
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(function () {
-    toast.className = "toast-message";
-  }, 2200);
 }
-
-var toastTimer;
