@@ -9,6 +9,7 @@ on:
       - 'feat/**'
       - 'rebuild/**'
       - 'refactor/**'
+      - 'ux/**'
   pull_request:
     branches:
       - main
@@ -17,6 +18,7 @@ on:
       - redesign/volt-market-complete-storefront
       - feat/volt-market-effects-parity
       - rebuild/javascript-foundation
+      - refactor/course-level-javascript
 
 permissions:
   contents: read
