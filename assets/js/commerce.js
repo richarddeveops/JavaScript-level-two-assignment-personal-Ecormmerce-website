@@ -155,7 +155,7 @@ function renderCurrentProductLists() {
   }
 }
 
-let quickViewTrigger = null;
+let quickViewTrigger;
 
 function openQuickView(productId) {
   const product = findProduct(productId);
