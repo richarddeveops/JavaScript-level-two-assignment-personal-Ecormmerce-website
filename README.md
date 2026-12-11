@@ -57,9 +57,21 @@ The Node suite checks the page architecture, catalogue integrity, local image re
 
 ## JavaScript structure
 
-- `assets/js/products.js` contains the shared 53-product catalogue.
-- `assets/js/multipage.js` contains shared browser storage, product rendering, search, filters, sorting, cart, wishlist, checkout, demo account, contact form, themes and page effects.
-- Both scripts load with `defer`, in that order, on all eight pages. The storefront uses classic scripts so the product catalogue is available to the main file without introducing JavaScript modules at this learning stage.
+The storefront uses small, classic JavaScript files. Every page loads the shared files in this order: `products.js`, `core.js`, `commerce.js`, then `shared.js`. Pages with interactive content load their own page script last.
+
+- `products.js` — shared 53-product catalogue.
+- `core.js` — DOM helpers, money formatting, safe HTML, browser storage, product lookup and toast notifications.
+- `commerce.js` — shared product cards, cart, wishlist and cart-count functions.
+- `shared.js` — header, theme and scroll-reveal behaviour.
+- `landing.js` — homepage featured products and hero carousel.
+- `shop.js` — catalogue search, category filters and sorting.
+- `product.js` — individual product details and quantity selection.
+- `cart.js` — cart rendering, quantity updates and item removal.
+- `checkout.js` — demo checkout and local sample order.
+- `account.js` — local demo sign-in and registration.
+- `contact.js` — contact-form preview.
+
+All scripts use classic deferred loading, so shared functions remain available to page scripts without introducing JavaScript modules at this learning stage. The About page has no page-specific JavaScript because its content is static.
 
 ## Project structure
 
