@@ -1515,3 +1515,14 @@ html[data-direction="editorial"] .manifesto-strip {
 
 /* Avoid unnecessary image repaints while preserving the existing product effects. */
 img { height: auto; }
+
+
+/* Release polish: visible demo context, safer motion and compact-screen controls. */
+.demo-disclaimer { display:inline-flex; align-items:center; gap:8px; margin:18px 0 0; padding:9px 11px; border:1px solid color-mix(in srgb,var(--acid) 38%,var(--line)); color:var(--muted); background:color-mix(in srgb,var(--panel) 76%,transparent); font:9px/1.5 var(--mono); letter-spacing:.08em; }
+.demo-disclaimer::before { content:""; width:6px; height:6px; flex:0 0 6px; border-radius:50%; background:var(--acid); box-shadow:0 0 12px color-mix(in srgb,var(--acid) 70%,transparent); }
+.site-footer .footer-copy { max-width:100%; text-align:right; }
+.site-footer .footer-links { flex-wrap:wrap; }
+.newsletter-form small { max-width:100%; }
+@media (max-width:760px) { .demo-disclaimer { max-width:100%; font-size:8px; } .site-footer .footer-copy { text-align:left; } }
+@media (max-width:420px) { .demo-disclaimer { letter-spacing:.045em; } .hero-slide-caption { left:8px; right:8px; width:auto; } }
+@media (prefers-reduced-motion:reduce) { .hero-stage::before,.guarantee-track,.hero-slide,.product-card,.button,.collection-card { animation:none!important; transition:none!important; } html { scroll-behavior:auto; } }

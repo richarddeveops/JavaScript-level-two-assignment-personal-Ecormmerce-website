@@ -23,8 +23,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" defer></script>
   <script type="module" src="assets/js/app.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#shop">Skip to shop</a>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <input class="theme-input" type="radio" name="site-theme" id="theme-obsidian" value="obsidian" checked aria-label="Obsidian theme">
   <input class="theme-input" type="radio" name="site-theme" id="theme-arctic" value="arctic" aria-label="Arctic theme">
   <input class="theme-input" type="radio" name="site-theme" id="theme-luxe" value="luxe" aria-label="Luxe theme">
@@ -32,17 +32,17 @@
 
   <div class="announcement">
     <span class="status-dot"></span>
-    LAGOS, NIGERIA <span class="announcement-divider">/</span> DELIVERY, DONE DIFFERENTLY
-    <a href="#shipping">Explore delivery <span aria-hidden="true">↗</span></a>
+    LAGOS, NIGERIA <span class="announcement-divider">/</span> VOLT MARKET STOREFRONT CONCEPT
+    <a href="#shop">Explore the edit <span aria-hidden="true">↗</span></a>
   </div>
 
   <header class="site-header">
-    <a class="brand" href="#" aria-label="Volt Market home">
+    <a class="brand" href="#top" aria-label="Volt Market home">
       <span class="brand-symbol">V<span></span></span>
       <span class="brand-word">VOLT<span>MARKET</span></span>
     </a>
 
-    <nav class="main-nav" aria-label="Main navigation">
+    <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
       <a href="#shop">Shop <span>01</span></a>
       <a href="#collections">Collections <span>02</span></a>
       <a href="#standard">Our standard <span>03</span></a>
@@ -66,7 +66,7 @@
       </label>
 
       <div class="header-actions">
-        <button class="header-action-btn" id="search-toggle" type="button" aria-label="Focus product search" title="Search products">
+        <button class="header-action-btn" id="search-toggle" type="button" aria-label="Focus product search" aria-controls="product-search" title="Search products">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
         </button>
         <button class="header-action-btn" id="account-open" type="button" aria-label="Account" title="Account">
@@ -76,23 +76,24 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 5.2-8.5 10.3-8.5 10.3S3.5 14 3.5 8.8A4.5 4.5 0 0 1 12 6.2a4.5 4.5 0 0 1 8.5 2.6Z"/></svg>
           <span class="action-count" id="wishlist-count">0</span>
         </button>
-        <button class="bag-link" id="cart-open" type="button" aria-label="Open shopping bag">
+        <button class="bag-link" id="cart-open" type="button" aria-label="Open shopping bag" aria-controls="drawer">
           BAG <span id="cart-count">00</span><i aria-hidden="true">↗</i>
         </button>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">
           <span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid"></div>
       <div class="hero-copy">
         <p class="eyebrow animate__animated animate__fadeInUp"><span class="eyebrow-index">01</span> THE MODERN TECH DEPARTMENT</p>
         <h1 id="hero-title" class="animate__animated animate__fadeInUp animate__delay-1s">Objects for<br>what's <em>next.</em></h1>
         <p class="hero-description">Good technology should do more than work. It should move you, sharpen your ideas and make the everyday feel extraordinary.</p>
+        <p class="demo-disclaimer">INTERACTIVE PORTFOLIO DEMO · NO LIVE INVENTORY OR PAYMENTS</p>
         <div class="hero-cta-row animate__animated animate__fadeInUp animate__delay-2s">
           <a class="button button-primary" href="#shop">Explore the edit <span aria-hidden="true">↗</span></a>
           <a class="quiet-link" href="#collections">Discover our world <span aria-hidden="true">↓</span></a>
@@ -155,16 +156,16 @@
 
     <div class="guarantee-marquee" aria-label="Volt Market service guarantees">
       <div class="guarantee-track">
-        <span>01 / SAME-DAY LAGOS DISPATCH</span><i>·</i>
-        <span>02 / 12-MONTH HARDWARE COVERAGE</span><i>·</i>
-        <span>03 / CLEAR NAIRA PRICING</span><i>·</i>
-        <span>04 / VERIFIED ORIGINAL DEVICES</span><i>·</i>
-        <span>05 / 14-DAY CONSIDERED RETURNS</span><i>·</i>
-        <span aria-hidden="true">01 / SAME-DAY LAGOS DISPATCH</span><i aria-hidden="true">·</i>
-        <span aria-hidden="true">02 / 12-MONTH HARDWARE COVERAGE</span><i aria-hidden="true">·</i>
-        <span aria-hidden="true">03 / CLEAR NAIRA PRICING</span><i aria-hidden="true">·</i>
-        <span aria-hidden="true">04 / VERIFIED ORIGINAL DEVICES</span><i aria-hidden="true">·</i>
-        <span aria-hidden="true">05 / 14-DAY CONSIDERED RETURNS</span><i aria-hidden="true">·</i>
+        <span>01 / CURATED PRODUCT DISCOVERY</span><i>·</i>
+        <span>02 / ILLUSTRATIVE CATALOGUE DATA</span><i>·</i>
+        <span>03 / NGN DISPLAY PRICING</span><i>·</i>
+        <span>04 / RESPONSIVE STOREFRONT DESIGN</span><i>·</i>
+        <span>05 / SIMULATED CHECKOUT FLOW</span><i>·</i>
+        <span aria-hidden="true">01 / CURATED PRODUCT DISCOVERY</span><i aria-hidden="true">·</i>
+        <span aria-hidden="true">02 / ILLUSTRATIVE CATALOGUE DATA</span><i aria-hidden="true">·</i>
+        <span aria-hidden="true">03 / NGN DISPLAY PRICING</span><i aria-hidden="true">·</i>
+        <span aria-hidden="true">04 / RESPONSIVE STOREFRONT DESIGN</span><i aria-hidden="true">·</i>
+        <span aria-hidden="true">05 / SIMULATED CHECKOUT FLOW</span><i aria-hidden="true">·</i>
       </div>
     </div>
 
@@ -204,7 +205,7 @@
         </div>
         <div class="shop-heading">
           <div><h2>Consider this<br><em>your shortlist.</em></h2></div>
-          <p>Browse the full edit across six departments. New catalogue entries use illustrative demo prices and require model and specification confirmation.</p>
+          <p>Explore six departments. Product names, imagery, ratings, specifications and NGN prices are illustrative demo data, not verified retail listings.</p>
         </div>
 
         <div class="shop-toolbar">
@@ -254,20 +255,20 @@
       </div>
       <div class="feature-copy">
         <p class="eyebrow"><span class="eyebrow-index">04</span> THE VOLT STANDARD</p>
-        <h2>Good tech.<br><em>No guesswork.</em></h2>
-        <p>Buying technology should feel considered, not complicated. We're building a shopping experience around clarity: useful details, honest presentation and a smoother path from discovery to delivery.</p>
+        <h2>A storefront<br><em>built to explore.</em></h2>
+        <p>VOLT MARKET is a front-end e-commerce concept. It demonstrates product discovery, shopping interactions and a considered visual system without pretending to be a live retailer.</p>
         <div class="standard-list">
           <details class="standard-item" open>
-            <summary><span>01</span><strong>Curated with purpose</strong><i aria-hidden="true">+</i></summary>
-            <p>Each device is selected for real daily endurance, clean industrial design, and verifiable specs—no filler SKUs.</p>
+            <summary><span>01</span><strong>A considered catalogue</strong><i aria-hidden="true">+</i></summary>
+            <p>Product names, imagery, ratings and specifications are illustrative sample content. Confirm manufacturer details before making a real purchase.</p>
           </details>
           <details class="standard-item">
-            <summary><span>02</span><strong>Clear before checkout</strong><i aria-hidden="true">+</i></summary>
-            <p>Upfront Naira pricing, transparent technical breakdowns, and zero surprise fees before you confirm an order.</p>
+            <summary><span>02</span><strong>Transparent demo pricing</strong><i aria-hidden="true">+</i></summary>
+            <p>Displayed NGN prices are examples for interface testing. They are not live quotes, stock availability or seller offers.</p>
           </details>
           <details class="standard-item">
-            <summary><span>03</span><strong>Delivery that keeps moving</strong><i aria-hidden="true">+</i></summary>
-            <p>Same-day dispatch across Lagos on orders placed before 2:00 PM, plus tracked nationwide courier delivery.</p>
+            <summary><span>03</span><strong>A simulated checkout</strong><i aria-hidden="true">+</i></summary>
+            <p>The bag and checkout demonstrate front-end interactions only. No payment is processed, order dispatched or newsletter email sent.</p>
           </details>
         </div>
         <a class="button button-outline" href="#shop">Shop the selection <span aria-hidden="true">↗</span></a>
@@ -282,7 +283,7 @@
         <label class="sr-only" for="newsletter-email">Email address</label>
         <input id="newsletter-email" type="email" placeholder="Join the Volt dispatch — your email" required>
         <button class="button button-primary" type="submit">JOIN LIST <span aria-hidden="true">↗</span></button>
-        <small id="newsletter-message">Occasional drops &amp; notes. No spam.</small>
+        <small id="newsletter-message">Demo interaction only — no email is stored or sent.</small>
       </form>
       <a href="#shop">FIND YOUR NEXT <span aria-hidden="true">↗</span></a>
       <div class="closing-orbit closing-orbit-one"></div>
@@ -291,14 +292,14 @@
   </main>
 
   <footer class="site-footer">
-    <a class="brand" href="#"><span class="brand-symbol">V<span></span></span><span class="brand-word">VOLT<span>MARKET</span></span></a>
-    <p>Technology, thoughtfully chosen.</p>
+    <a class="brand" href="#top"><span class="brand-symbol">V<span></span></span><span class="brand-word">VOLT<span>MARKET</span></span></a>
+    <p>A front-end e-commerce concept built for exploration.</p>
     <div class="footer-links">
       <a href="#shop">Shop</a>
       <a href="#collections">Collections</a>
       <a href="#standard">Our standard</a>
     </div>
-    <span class="footer-copy">© <span id="year">2026</span> VOLT MARKET / INTERACTIVE DEMO</span>
+    <span class="footer-copy">© <span id="year">2026</span> VOLT MARKET / PORTFOLIO CONCEPT · NO LIVE ORDERS OR PAYMENTS</span>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
