@@ -5,10 +5,10 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
-const pages = ["index.html", "shop.html", "product.html", "cart.html", "checkout.html", "about.html", "contact.html", "signin.html"];
+const pages = ["index.html", "shop.html", "product.html", "cart.html", "checkout.html", "about.html", "contact.html", "signin.html", "login.html", "signup.html"];
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 
-test("all eight storefront routes are separate HTML documents", () => {
+test("all storefront routes are separate HTML documents", () => {
   for (const page of pages) {
     assert.ok(fs.existsSync(path.join(root, page)), "Missing page: " + page);
     const html = read(page);
@@ -74,9 +74,10 @@ test("catalogue remains complete and all product image paths are valid", () => {
   }
 });
 
-test("shared storefront logic persists cart, wishlist and theme across pages", () => {
+test("shared storefront logic keeps each signed-in user cart separate", () => {
   const js = ["core.js", "commerce.js", "shared.js"].map(file => read("assets/js/" + file)).join("\n");
-  assert.ok(js.includes('saveData("cart"'));
+  assert.ok(js.includes("saveData(getCartStorageKey(), cart)"));
+  assert.ok(js.includes("getCartStorageKey"));
   assert.ok(js.includes('saveData("wishlist"'));
   assert.ok(js.includes('saveData("theme"'));
   assert.ok(js.includes("product.html?id="));
@@ -87,4 +88,20 @@ test("checkout and contact flows explicitly avoid real transactions or message d
   assert.ok(js.includes("No payment is processed"));
   assert.ok(js.includes("does not send or store messages"));
   assert.match(js, /DEMO ORDER CREATED/i);
+});
+
+test("account pages provide registration, login and protected user sessions", () => {
+  const signup = read("signup.html");
+  const login = read("login.html");
+  const auth = read("assets/js/auth.js");
+  assert.match(signup, /signup-name/);
+  assert.match(signup, /signup-email/);
+  assert.match(signup, /signup-password/);
+  assert.match(signup, /signup-confirm-password/);
+  assert.ok(auth.includes('localStorage.setItem("users"'));
+  assert.ok(auth.includes('localStorage.setItem("currentUser"'));
+  assert.ok(auth.includes("password.length < 6"));
+  assert.ok(auth.includes("password !== confirmPassword"));
+  assert.ok(auth.includes("protectedPages"));
+  assert.ok(login.includes("logIn()"));
 });

@@ -1,5 +1,15 @@
+function getCartStorageKey() {
+  const currentUser = getCurrentUser();
+
+  if (currentUser && currentUser.email) {
+    return "cart-" + currentUser.email;
+  } else {
+    return "cart-guest";
+  }
+}
+
 function getCart() {
-  const savedCart = getData("cart", []);
+  const savedCart = getData(getCartStorageKey(), []);
   const cleanCart = [];
 
   if (Array.isArray(savedCart)) {
@@ -29,7 +39,7 @@ function getCart() {
 }
 
 function saveCart(cart) {
-  saveData("cart", cart);
+  saveData(getCartStorageKey(), cart);
   updateHeader();
 }
 

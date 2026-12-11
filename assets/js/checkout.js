@@ -106,9 +106,11 @@ function placeDemoOrder() {
       payment: "Simulation — " + document.getElementById("co-payment").value
     };
 
-    const orders = getData("orders", []);
+    const currentUser = getCurrentUser();
+    const orderKey = "orders-" + currentUser.email;
+    const orders = getData(orderKey, []);
     orders.unshift(order);
-    saveData("orders", orders);
+    saveData(orderKey, orders);
     saveCart([]);
 
     document.getElementById("checkout-page").innerHTML = `

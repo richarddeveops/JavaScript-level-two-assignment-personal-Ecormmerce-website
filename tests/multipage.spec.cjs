@@ -1,6 +1,23 @@
 const { test, expect } = require("@playwright/test");
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/shop.html");
+  await page.evaluate(() => {
+    localStorage.setItem("currentUser", JSON.stringify({
+      id: 1,
+      name: "Demo User",
+      email: "demo@example.com"
+    }));
+    localStorage.setItem("users", JSON.stringify([{
+      id: 1,
+      name: "Demo User",
+      email: "demo@example.com",
+      password: "example123"
+    }]));
+  });
+});
 test("all eight storefront pages load and share navigation", async ({page}) => {
-  for (const route of ["/","/shop.html","/product.html?id=1","/cart.html","/checkout.html","/about.html","/contact.html","/signin.html"]) {
+  for (const route of ["/","/shop.html","/product.html?id=1","/cart.html","/checkout.html","/about.html","/contact.html","/signin.html","/login.html","/signup.html"]) {
     await page.goto(route);
     await expect(page.locator("header.site-header")).toBeVisible();
     await expect(page.locator("footer.site-footer")).toBeVisible();
@@ -37,8 +54,8 @@ test("shop renders product images and reveals cards as they enter view", async (
 test("shop filters, searches and sorts the catalogue", async ({page}) => {
   await page.goto("/shop.html");
   await expect(page.locator("#product-grid .product-card")).toHaveCount(53);
-  await page.locator('[data-category="Phones"]').click();
-  await expect(page.locator("#product-grid .product-card")).toHaveCount(11);
+  await page.locator('[data-category="Electronics"]').click();
+  await expect(page.locator("#product-grid .product-card")).toHaveCount(48);
   await page.locator("#product-search").fill("Nova Pro");
   await expect(page.locator("#product-grid .product-card")).toHaveCount(1);
 });
@@ -108,4 +125,28 @@ test("contact form previews but does not send messages", async ({page}) => {
   await page.locator("#contact-message").fill("Hello");
   await page.locator("#contact-form button[type=button]").click();
   await expect(page.locator("#contact-feedback")).toContainText("does not send");
+});
+
+test("dedicated signup validates details and login starts a user session", async ({page}) => {
+  await page.goto("/signup.html");
+  await page.evaluate(() => localStorage.removeItem("currentUser"));
+  await page.locator("#signup-name").fill("New Demo User");
+  await page.locator("#signup-email").fill("new-demo@example.com");
+  await page.locator("#signup-password").fill("sample123");
+  await page.locator("#signup-confirm-password").fill("sample123");
+  await page.getByRole("button", {name:/Create account/i}).click();
+  await expect(page).toHaveURL(/login.html/);
+  await expect(page.locator("#login-feedback")).toContainText("account is ready");
+  await page.locator("#login-email").fill("new-demo@example.com");
+  await page.locator("#login-password").fill("sample123");
+  await page.getByRole("button", {name:/Log in/i}).click();
+  await expect(page).toHaveURL(/index.html/);
+  await expect(page.locator("#user-greeting")).toContainText("NEW");
+});
+
+test("signed-out visitors cannot open the shopping bag", async ({page}) => {
+  await page.goto("/shop.html");
+  await page.evaluate(() => localStorage.removeItem("currentUser"));
+  await page.goto("/cart.html");
+  await expect(page).toHaveURL(/login.html/);
 });

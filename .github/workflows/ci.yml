@@ -19,6 +19,7 @@ on:
       - feat/volt-market-effects-parity
       - rebuild/javascript-foundation
       - refactor/course-level-javascript
+      - ux/shopping-journey-overhaul
 
 permissions:
   contents: read

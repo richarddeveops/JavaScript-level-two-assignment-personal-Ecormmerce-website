@@ -10,7 +10,13 @@ function updateShop() {
   }
 
   let matchingProducts = products.filter(function (product) {
-    const matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
+    let matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
+
+    if (selectedCategory === "Electronics") {
+      matchesCategory = product.category !== "Accessories";
+    } else if (selectedCategory === "Fashion") {
+      matchesCategory = product.category === "Fashion";
+    }
     const productText = (product.name + " " + product.category + " " + product.description).toLowerCase();
     const matchesSearch = productText.indexOf(searchText) !== -1;
 
@@ -80,7 +86,7 @@ function setupShopPage() {
   const categoryButtons = document.querySelectorAll("[data-category]");
   const pageParameters = new URLSearchParams(window.location.search);
   const startingCategory = pageParameters.get("category");
-  const validCategories = ["All", "Audio", "Phones", "Computers", "Accessories", "Wearables", "Gaming"];
+  const validCategories = ["All", "Electronics", "Fashion", "Accessories", "Audio", "Phones", "Computers", "Wearables", "Gaming"];
 
   if (startingCategory) {
     selectedCategory = startingCategory;
