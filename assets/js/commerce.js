@@ -4,7 +4,7 @@ function getCart() {
 
   if (Array.isArray(savedCart)) {
     const validCart = savedCart.filter(function (item) {
-      return findProduct(Number(item.id)) && Number(item.qty) > 0;
+      return item && findProduct(Number(item.id)) && Number(item.qty) > 0;
     });
 
     for (let i = 0; i < validCart.length; i++) {
