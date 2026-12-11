@@ -1,5 +1,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const path = require("node:path");
 
 test("normalizes valid cart rows and merges duplicate product ids", async () => {
   const store = await import("../assets/js/app.js");
@@ -75,7 +78,10 @@ test("rejects invalid account profile data", async () => {
 
 
 test("catalogue includes every product department and local product image", async () => {
-  const { products } = await import("../assets/js/products.js");
+  const source = fs.readFileSync(path.join(__dirname, "../assets/js/products.js"), "utf8");
+  const sandbox = {};
+  vm.runInNewContext(source + "\nthis.products = products;", sandbox);
+  const products = sandbox.products;
   const counts = products.reduce((groups, product) => {
     groups[product.category] = (groups[product.category] || 0) + 1;
     return groups;
