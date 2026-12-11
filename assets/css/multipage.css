@@ -164,3 +164,15 @@ main{animation:voltPageEnter .55s ease both}
 @media (prefers-reduced-motion: reduce) {
   .remove-modal { animation: none; }
 }
+
+.auth-card #signin-form,
+.auth-card #register-form {
+  display: grid;
+  gap: 10px;
+}
+.auth-card #signin-form > p,
+.auth-card #register-form > p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 8px;
+}
