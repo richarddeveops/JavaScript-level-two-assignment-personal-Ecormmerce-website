@@ -498,12 +498,12 @@ function renderCart() {
         '<div><h3><a href="product.html?id=' + product.id + '">' + escapeHTML(product.name) + '</a></h3>' +
         '<p>' + formatMoney(product.price) + '</p>' +
         '<div class="qty-control">' +
-          '<button type="button" onclick="changeCartQuantity(' + product.id + ', -1)" aria-label="Decrease quantity">−</button>' +
+          '<button type="button" data-qty="' + product.id + '" data-delta="-1" onclick="changeCartQuantity(' + product.id + ', -1)" aria-label="Decrease quantity">−</button>' +
           '<span>' + quantity + '</span>' +
-          '<button type="button" onclick="changeCartQuantity(' + product.id + ', 1)" aria-label="Increase quantity">+</button>' +
+          '<button type="button" data-qty="' + product.id + '" data-delta="1" onclick="changeCartQuantity(' + product.id + ', 1)" aria-label="Increase quantity">+</button>' +
         '</div></div>' +
         '<div><strong>' + formatMoney(itemTotal) + '</strong>' +
-        '<p><button class="remove-item" type="button" onclick="removeFromCart(' + product.id + ')">Remove</button></p></div>' +
+        '<p><button class="remove-item" type="button" data-remove="' + product.id + '" onclick="removeFromCart(' + product.id + ')">Remove</button></p></div>' +
       '</article>';
   }
 
