@@ -13,7 +13,7 @@ function updateShop() {
     let matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
 
     if (selectedCategory === "Electronics") {
-      matchesCategory = product.category !== "Accessories";
+      matchesCategory = product.category !== "Accessories" && product.category !== "Fashion";
     } else if (selectedCategory === "Fashion") {
       matchesCategory = product.category === "Fashion";
     }

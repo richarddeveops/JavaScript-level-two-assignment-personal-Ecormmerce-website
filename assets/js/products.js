@@ -944,9 +944,112 @@ const products = [
       "Padded head strap",
       "Immersive gaming category"
     ]
+  },
+  {
+    id: 54,
+    name: "Everyday Canvas Backpack",
+    category: "Fashion",
+    price: 65000,
+    oldPrice: 78000,
+    tag: "NEW ARRIVAL",
+    rating: 4.7,
+    reviewCount: 42,
+    description: "A practical everyday backpack with a clean, versatile look.",
+    image: "assets/images/fashion/backpack.jpg",
+    specs: ["Everyday carry design", "Spacious main compartment", "Adjustable shoulder straps", "Versatile casual style"]
+  },
+  {
+    id: 55,
+    name: "Essential Streetwear Hoodie",
+    category: "Fashion",
+    price: 48000,
+    oldPrice: 0,
+    tag: "NEW ARRIVAL",
+    rating: 4.8,
+    reviewCount: 36,
+    description: "A comfortable hoodie built for relaxed days and easy streetwear styling.",
+    image: "assets/images/fashion/hoodie.jpg",
+    specs: ["Relaxed fit", "Soft casual fabric", "Long sleeves", "Everyday streetwear style"]
+  },
+  {
+    id: 56,
+    name: "Classic Everyday Sneakers",
+    category: "Fashion",
+    price: 72000,
+    oldPrice: 85000,
+    tag: "POPULAR",
+    rating: 4.8,
+    reviewCount: 58,
+    description: "Versatile sneakers designed to work with casual everyday outfits.",
+    image: "assets/images/fashion/sneakers-white.jpg",
+    specs: ["Low-top silhouette", "Everyday casual styling", "Lace-up fastening", "Versatile colourway"]
+  },
+  {
+    id: 57,
+    name: "Colourway Street Sneakers",
+    category: "Fashion",
+    price: 79500,
+    oldPrice: 0,
+    tag: "NEW ARRIVAL",
+    rating: 4.6,
+    reviewCount: 31,
+    description: "A bold sneaker option with a colour-forward look.",
+    image: "assets/images/fashion/sneakers-colour.jpg",
+    specs: ["Statement colour design", "Lace-up fastening", "Casual streetwear style", "Everyday footwear"]
+  },
+  {
+    id: 58,
+    name: "Premium Sneaker Detail Edition",
+    category: "Fashion",
+    price: 82500,
+    oldPrice: 0,
+    tag: "FEATURED",
+    rating: 4.7,
+    reviewCount: 27,
+    description: "A closer look at sneaker detailing, texture and finish.",
+    image: "assets/images/fashion/sneaker-detail.jpg",
+    specs: ["Detailed upper finish", "Casual sneaker profile", "Everyday styling", "Comfort-focused design"]
+  },
+  {
+    id: 59,
+    name: "Minimal Frame Sunglasses",
+    category: "Fashion",
+    price: 35000,
+    oldPrice: 42000,
+    tag: "LIMITED OFFER",
+    rating: 4.5,
+    reviewCount: 24,
+    description: "A clean, easy-to-style pair of sunglasses for bright days.",
+    image: "assets/images/fashion/sunglasses.jpg",
+    specs: ["Minimal frame styling", "Lightweight look", "Everyday accessory", "Unisex-inspired design"]
+  },
+  {
+    id: 60,
+    name: "Classic Everyday Wallet",
+    category: "Fashion",
+    price: 28000,
+    oldPrice: 0,
+    tag: "NEW ARRIVAL",
+    rating: 4.6,
+    reviewCount: 19,
+    description: "A compact wallet with a timeless look for daily essentials.",
+    image: "assets/images/fashion/wallet.jpg",
+    specs: ["Compact everyday carry", "Classic wallet design", "Organised essentials", "Easy to carry"]
+  },
+  {
+    id: 61,
+    name: "Modern Everyday Watch",
+    category: "Fashion",
+    price: 59000,
+    oldPrice: 69000,
+    tag: "FEATURED",
+    rating: 4.7,
+    reviewCount: 33,
+    description: "A versatile wristwatch that completes both casual and smart-casual looks.",
+    image: "assets/images/fashion/watch.jpg",
+    specs: ["Classic wristwatch design", "Everyday styling", "Adjustable strap", "Versatile finish"]
   }
 ];
-
 
 function findProduct(productId) {
   const productNumber = Number(productId);
