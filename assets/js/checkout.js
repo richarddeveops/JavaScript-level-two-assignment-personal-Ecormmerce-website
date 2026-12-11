@@ -28,7 +28,9 @@ function setupCheckoutPage() {
       }).join("");
 
       checkoutPage.innerHTML = `
+        <div class="checkout-progress" aria-label="Checkout progress"><span class="is-complete">01 / BAG</span><span class="is-active">02 / DELIVERY</span><span>03 / CONFIRMATION</span></div>
         <div class="form-panel" id="checkout-form">
+          <a class="back-to-shop" href="cart.html">← Edit your bag</a>
           <p class="eyebrow">CUSTOMER & DELIVERY DETAILS</p>
           <h2>Where should we send it?</h2>
           <label for="co-name">Full name</label>
@@ -51,6 +53,7 @@ function setupCheckoutPage() {
         </div>
         <aside class="summary-card">
           <h2>Your order</h2>
+          <p class="checkout-summary-note">Review your selection before creating the demo order.</p>
           ${orderItems}
           <div class="summary-line total"><span>Total</span><span>${formatMoney(total)}</span></div>
         </aside>`;

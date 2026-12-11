@@ -35,6 +35,12 @@ function updateShop() {
 
   renderProducts("product-grid", matchingProducts);
 
+  const resultsCount = document.getElementById("results-count");
+
+  if (resultsCount) {
+    resultsCount.innerText = matchingProducts.length + (matchingProducts.length === 1 ? " product found" : " products found");
+  }
+
   const emptyMessage = document.getElementById("empty-state");
 
   if (emptyMessage) {
@@ -50,6 +56,22 @@ function updateShop() {
       categoryButtons[i].classList.remove("is-active");
     }
   }
+}
+
+function clearShopFilters() {
+  selectedCategory = "All";
+  const searchInput = document.getElementById("product-search");
+  const sortSelect = document.getElementById("sort-products");
+
+  if (searchInput) {
+    searchInput.value = "";
+  }
+
+  if (sortSelect) {
+    sortSelect.value = "featured";
+  }
+
+  updateShop();
 }
 
 function setupShopPage() {
