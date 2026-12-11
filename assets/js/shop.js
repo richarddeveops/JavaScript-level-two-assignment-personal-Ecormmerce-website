@@ -118,4 +118,6 @@ if (document.body.dataset.page === "shop" || document.body.dataset.page === "hom
   setupShopPage();
 }
 
-setupRevealEffects();
+if (document.body.dataset.page === "shop") {
+  setupRevealEffects();
+}
