@@ -1,86 +1,74 @@
-/* -------------------- SHOP PAGE -------------------- */
-
-var selectedCategory = "All";
+let selectedCategory = "All";
 
 function updateShop() {
-  var searchInput = getElement("product-search");
-  var sortSelect = getElement("sort-products");
-  var searchText = "";
+  const searchInput = document.getElementById("product-search");
+  const sortSelect = document.getElementById("sort-products");
+  let searchText = "";
 
   if (searchInput) {
     searchText = searchInput.value.toLowerCase().trim();
   }
 
-  var matchingProducts = [];
+  let matchingProducts = products.filter(function (product) {
+    const matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
+    const productText = (product.name + " " + product.category + " " + product.description).toLowerCase();
+    const matchesSearch = productText.includes(searchText);
 
-  for (var i = 0; i < products.length; i++) {
-    var product = products[i];
-    var matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
-    var productText = (product.name + " " + product.category + " " + product.description).toLowerCase();
-    var matchesSearch = productText.indexOf(searchText) !== -1;
-
-    if (matchesCategory && matchesSearch) {
-      matchingProducts.push(product);
-    }
-  }
+    return matchesCategory && matchesSearch;
+  });
 
   if (sortSelect) {
     if (sortSelect.value === "price-low") {
-      matchingProducts.sort(function (a, b) {
-        return a.price - b.price;
+      matchingProducts.sort(function (firstProduct, secondProduct) {
+        return firstProduct.price - secondProduct.price;
       });
-    }
-
-    if (sortSelect.value === "price-high") {
-      matchingProducts.sort(function (a, b) {
-        return b.price - a.price;
+    } else if (sortSelect.value === "price-high") {
+      matchingProducts.sort(function (firstProduct, secondProduct) {
+        return secondProduct.price - firstProduct.price;
       });
-    }
-
-    if (sortSelect.value === "name") {
-      matchingProducts.sort(function (a, b) {
-        return a.name.localeCompare(b.name);
+    } else if (sortSelect.value === "name") {
+      matchingProducts.sort(function (firstProduct, secondProduct) {
+        return firstProduct.name.localeCompare(secondProduct.name);
       });
     }
   }
 
   renderProducts("product-grid", matchingProducts);
 
-  var emptyMessage = getElement("empty-state");
+  const emptyMessage = document.getElementById("empty-state");
 
   if (emptyMessage) {
     emptyMessage.hidden = matchingProducts.length !== 0;
   }
 
-  var categoryButtons = selectAll("[data-category]");
+  const categoryButtons = document.querySelectorAll("[data-category]");
 
-  for (var j = 0; j < categoryButtons.length; j++) {
-    if (categoryButtons[j].dataset.category === selectedCategory) {
-      categoryButtons[j].classList.add("is-active");
+  for (let i = 0; i < categoryButtons.length; i++) {
+    if (categoryButtons[i].dataset.category === selectedCategory) {
+      categoryButtons[i].classList.add("is-active");
     } else {
-      categoryButtons[j].classList.remove("is-active");
+      categoryButtons[i].classList.remove("is-active");
     }
   }
 }
 
 function setupShopPage() {
-  var searchInput = getElement("product-search");
-  var sortSelect = getElement("sort-products");
-  var categoryButtons = selectAll("[data-category]");
-  var pageParameters = new URLSearchParams(window.location.search);
-  var startingCategory = pageParameters.get("category");
+  const searchInput = document.getElementById("product-search");
+  const sortSelect = document.getElementById("sort-products");
+  const categoryButtons = document.querySelectorAll("[data-category]");
+  const pageParameters = new URLSearchParams(window.location.search);
+  const startingCategory = pageParameters.get("category");
+  const validCategories = ["All", "Audio", "Phones", "Computers", "Accessories", "Wearables", "Gaming"];
 
   if (startingCategory) {
     selectedCategory = startingCategory;
   }
 
-  var validCategories = ["All", "Audio", "Phones", "Computers", "Accessories", "Wearables", "Gaming"];
-
   if (validCategories.indexOf(selectedCategory) === -1) {
     selectedCategory = "All";
   }
 
-  for (var i = 0; i < categoryButtons.length; i++) {
+  for (let i = 0; i < categoryButtons.length; i++) {
     categoryButtons[i].onclick = function () {
       selectedCategory = this.dataset.category;
       updateShop();
