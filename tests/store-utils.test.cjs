@@ -14,10 +14,11 @@ function loadProducts() {
   return sandbox.products;
 }
 
-test("catalogue contains all 53 unique products", () => {
+test("catalogue contains all 61 unique products, including eight Fashion products", () => {
   const products = loadProducts();
-  assert.equal(products.length, 53);
-  assert.equal(new Set(products.map(product => product.id)).size, 53);
+  assert.equal(products.length, 61);
+  assert.equal(new Set(products.map(product => product.id)).size, 61);
+  assert.equal(products.filter(product => product.category === "Fashion").length, 8);
 });
 
 test("catalogue retains the expected department totals", () => {
@@ -32,6 +33,7 @@ test("catalogue retains the expected department totals", () => {
   assert.equal(counts.Wearables, 9);
   assert.equal(counts.Accessories, 5);
   assert.equal(counts.Gaming, 7);
+  assert.equal(counts.Fashion, 8);
 });
 
 test("every catalogue entry has a valid local image path and product details", () => {
