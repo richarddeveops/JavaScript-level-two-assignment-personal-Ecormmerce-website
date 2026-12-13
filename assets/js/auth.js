@@ -26,6 +26,27 @@ function getUsers() {
   return users;
 }
 
+function getSafeNextDestination() {
+  const parameters = new URLSearchParams(window.location.search);
+  const nextPage = parameters.get("next") || "index.html";
+
+  try {
+    const destination = new URL(nextPage, window.location.href);
+    const pageName = destination.pathname.split("/").pop();
+
+    if (
+      destination.origin !== window.location.origin ||
+      ["login.html", "signup.html", "signin.html"].indexOf(pageName) !== -1
+    ) {
+      return "index.html";
+    }
+
+    return destination.pathname + destination.search + destination.hash;
+  } catch (error) {
+    return "index.html";
+  }
+}
+
 function signUp() {
   const fullName = document.getElementById("signup-name").value.trim();
   const email = document.getElementById("signup-email").value.trim().toLowerCase();
@@ -59,7 +80,7 @@ function signUp() {
     users.push(user);
     localStorage.setItem("users", JSON.stringify(users));
     feedback.innerText = "Account created successfully. Redirecting to login...";
-    window.location.href = "login.html?registered=1";
+    window.location.href = "login.html?registered=1&next=" + encodeURIComponent(getSafeNextDestination());
   }
 }
 
@@ -87,7 +108,7 @@ function logIn() {
       };
 
       localStorage.setItem("currentUser", JSON.stringify(currentUser));
-      window.location.href = "index.html";
+      window.location.href = getSafeNextDestination();
     } else {
       feedback.innerText = "Incorrect email or password. Check your details and try again.";
     }
@@ -140,8 +161,8 @@ function setupAuthPage() {
     feedback.innerText = "Your account is ready. Log in to continue.";
   }
 
-  if (page === "login" && getCurrentUser()) {
-    window.location.href = "index.html";
+  if ((page === "login" || page === "signup") && getCurrentUser()) {
+    window.location.replace(getSafeNextDestination());
   }
 }
 
