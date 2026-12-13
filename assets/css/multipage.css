@@ -580,3 +580,29 @@ main{animation:voltPageEnter .55s ease both}
 @media (prefers-reduced-motion: reduce) {
   .auth-overlay, .auth-overlay-copy, .auth-pane input { transition: none; animation: none; }
 }
+
+@media (max-width: 767px) {
+  .auth-mobile-switch { margin-bottom: 12px; }
+  .auth-mobile-toggle-label {
+    display: grid;
+    place-items: center;
+    min-height: 42px;
+    margin: 0;
+    padding: 0 12px;
+    background: var(--accent);
+    color: var(--accent-ink) !important;
+    font: 9px var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .auth-mobile-toggle-label span { display: none; }
+  .auth-mobile-toggle-label::after { content: "Create account ↗"; }
+  .auth-mode-toggle:checked ~ .auth-mobile-switch .auth-mobile-toggle-label {
+    background: var(--panel2);
+    color: var(--ink) !important;
+  }
+  .auth-mode-toggle:checked ~ .auth-mobile-switch .auth-mobile-toggle-label::after {
+    content: "Back to sign in ↗";
+  }
+}
