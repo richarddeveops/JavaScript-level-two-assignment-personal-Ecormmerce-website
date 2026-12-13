@@ -1120,3 +1120,222 @@ main{animation:voltPageEnter .55s ease both}
 .auth-view-toggle:checked ~ .auth-unified-grid .auth-cover-login {
   display: block;
 }
+
+
+/* =========================================================
+   VOLT MARKET — editorial auth / 2.6s architectural shutter
+   ========================================================= */
+.auth-unified-grid {
+  background:
+    linear-gradient(90deg, transparent calc(50% - .5px), rgba(255,255,255,.08) 50%, transparent calc(50% + .5px)),
+    #0b101b;
+}
+.auth-form-panel {
+  position: relative;
+  align-items: flex-start;
+  padding: clamp(34px, 5vw, 76px) clamp(30px, 4.8vw, 72px);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.012), transparent 30%),
+    #0e1622;
+  opacity: .4;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 2.6s cubic-bezier(.22, 1, .36, 1),
+    transform 2.6s cubic-bezier(.22, 1, .36, 1),
+    visibility 0s linear 2.6s;
+  will-change: opacity, transform;
+}
+.auth-signup-panel {
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.auth-login-panel {
+  border-left: 1px solid rgba(255,255,255,.08);
+}
+.auth-view-toggle:checked ~ .auth-unified-grid .auth-signup-panel,
+.auth-view-toggle:not(:checked) ~ .auth-unified-grid .auth-login-panel {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  transition:
+    opacity 2.6s cubic-bezier(.22, 1, .36, 1),
+    transform 2.6s cubic-bezier(.22, 1, .36, 1),
+    visibility 0s;
+}
+.auth-slide-cover {
+  background-color: #070b12;
+  background-image:
+    radial-gradient(ellipse at 52% 38%, rgba(212,255,0,.06), transparent 48%),
+    linear-gradient(145deg, rgba(255,255,255,.035), transparent 36%, rgba(0,0,0,.3)),
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(145deg, #101722 0%, #070b12 58%, #0b101b 100%);
+  background-size: auto, auto, 42px 42px, 42px 42px, auto;
+  box-shadow:
+    0 25px 60px rgba(0,0,0,.75),
+    inset 0 0 0 1px rgba(255,255,255,.08),
+    inset 0 1px 0 rgba(212,255,0,.25),
+    inset 1px 0 0 rgba(255,255,255,.08),
+    inset 0 0 90px rgba(212,255,0,.025);
+  transition: transform 2.6s cubic-bezier(.22, 1, .36, 1);
+}
+.auth-slide-cover::before {
+  opacity: .5;
+  background:
+    repeating-linear-gradient(135deg,
+      transparent 0 19px,
+      rgba(255,255,255,.018) 19px 20px,
+      transparent 20px 40px);
+}
+.auth-slide-cover::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .65;
+  background:
+    linear-gradient(#d4ff00,#d4ff00) left top / 18px 1px no-repeat,
+    linear-gradient(#d4ff00,#d4ff00) left top / 1px 18px no-repeat,
+    linear-gradient(#d4ff00,#d4ff00) right top / 18px 1px no-repeat,
+    linear-gradient(#d4ff00,#d4ff00) right top / 1px 18px no-repeat,
+    linear-gradient(#d4ff00,#d4ff00) left bottom / 18px 1px no-repeat,
+    linear-gradient(#d4ff00,#d4ff00) left bottom / 1px 18px no-repeat,
+    linear-gradient(#d4ff00,#d4ff00) right bottom / 18px 1px no-repeat,
+    linear-gradient(#d4ff00,#d4ff00) right bottom / 1px 18px no-repeat;
+}
+.auth-cover-copy {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 2.6s cubic-bezier(.22, 1, .36, 1),
+    transform 2.6s cubic-bezier(.22, 1, .36, 1);
+}
+.auth-cover-login {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  pointer-events: none;
+}
+.auth-view-toggle:checked ~ .auth-unified-grid .auth-cover-create {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0);
+  pointer-events: none;
+}
+.auth-view-toggle:checked ~ .auth-unified-grid .auth-cover-login {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+.auth-cover-status {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: 5px;
+  max-width: 350px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  letter-spacing: .11em;
+}
+.auth-cover-status span {
+  color: #d4ff00;
+  font-size: 7px;
+}
+.auth-cover-kicker {
+  margin-top: 30px;
+}
+.auth-cover-copy h2 {
+  max-width: 340px;
+  font-size: clamp(38px, 4.2vw, 60px);
+  line-height: .96;
+}
+.auth-cover-copy > p:not(.auth-cover-kicker):not(.auth-cover-status) {
+  max-width: 285px;
+  padding-left: 13px;
+  border-left: 1px solid rgba(212,255,0,.45);
+  line-height: 1.9;
+}
+.auth-cover-button {
+  min-height: 48px;
+  padding-inline: 20px;
+  border-color: rgba(212,255,0,.7);
+  background: rgba(7,11,18,.35);
+  transition:
+    color 320ms cubic-bezier(.22, 1, .36, 1),
+    background 320ms cubic-bezier(.22, 1, .36, 1),
+    border-color 320ms cubic-bezier(.22, 1, .36, 1),
+    transform 320ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 320ms cubic-bezier(.22, 1, .36, 1);
+}
+.auth-cover-button::after {
+  content: "↗";
+  margin-left: 2px;
+  transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
+}
+.auth-cover-button:hover,
+.auth-cover-button:focus-visible {
+  border-color: #d4ff00;
+  background: #d4ff00;
+  color: #0b101b;
+  box-shadow: 0 8px 24px rgba(212,255,0,.14);
+}
+.auth-cover-button:hover::after,
+.auth-cover-button:focus-visible::after {
+  transform: translate(4px,-2px);
+}
+.auth-fields > input,
+.auth-fields .password-field input {
+  border-color: rgba(255,255,255,.12);
+  transition: border-color 320ms ease, box-shadow 320ms ease, background 320ms ease;
+}
+.auth-fields > input:focus,
+.auth-fields .password-field input:focus {
+  border-color: #d4ff00;
+  background: #0b121c;
+  box-shadow: 0 0 0 2px rgba(212,255,0,.09);
+}
+.auth-fields .password-field button {
+  border-color: rgba(255,255,255,.12);
+  transition: color 260ms ease, background 260ms ease, border-color 260ms ease;
+}
+.auth-fields .password-field button:hover,
+.auth-fields .password-field button:focus-visible {
+  border-color: rgba(212,255,0,.55);
+  color: #efffa0;
+}
+.auth-form-panel .auth-switch {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.auth-form-panel .auth-disclaimer {
+  max-width: 440px;
+}
+@media (max-width: 900px) and (min-width: 768px) {
+  .auth-form-panel { padding: 28px 25px; }
+  .auth-cover-status { font-size: 7px; }
+}
+@media (max-width: 767px) {
+  .auth-form-panel {
+    opacity: 1;
+    transform: none;
+    padding: 30px 24px;
+    border: 1px solid rgba(255,255,255,.08);
+    transition: none;
+  }
+  .auth-signup-panel,
+  .auth-login-panel { border: 1px solid rgba(255,255,255,.08); }
+  .auth-view-toggle:checked ~ .auth-unified-grid .auth-signup-panel,
+  .auth-view-toggle:not(:checked) ~ .auth-unified-grid .auth-login-panel {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-form-panel,
+  .auth-slide-cover,
+  .auth-cover-copy,
+  .auth-cover-button,
+  .auth-cover-button::after,
+  .auth-fields > input,
+  .auth-fields .password-field input,
+  .auth-fields .password-field button {
+    transition: none !important;
+  }
+}
