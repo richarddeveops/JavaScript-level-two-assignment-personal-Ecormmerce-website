@@ -114,8 +114,10 @@ function setupShopPage() {
   updateShop();
 }
 
-if (document.body.dataset.page === "shop") {
+if (document.body.dataset.page === "shop" || document.body.dataset.page === "home") {
   setupShopPage();
 }
 
-setupRevealEffects();
+if (document.body.dataset.page === "shop") {
+  setupRevealEffects();
+}
