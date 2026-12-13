@@ -31,7 +31,7 @@ function getSafeNextDestination() {
   const nextPage = parameters.get("next") || "index.html";
 
   try {
-    const destination = new URL(nextPage, window.location.origin);
+    const destination = new URL(nextPage, window.location.href);
     const pageName = destination.pathname.split("/").pop();
 
     if (
