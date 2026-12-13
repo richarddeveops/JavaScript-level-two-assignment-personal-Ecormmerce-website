@@ -960,3 +960,163 @@ main{animation:voltPageEnter .55s ease both}
   .auth-fields .auth-submit { transition: none; }
   .auth-cover-copy { animation: none !important; }
 }
+
+
+/* =========================================================
+   VOLT MARKET — weighted architectural auth shutter
+   ========================================================= */
+.auth-form-panel {
+  opacity: .4;
+  transform: scale(.98);
+  transition:
+    opacity 900ms cubic-bezier(.22, 1, .36, 1),
+    transform 900ms cubic-bezier(.22, 1, .36, 1),
+    visibility 0s linear 900ms;
+  will-change: opacity, transform;
+}
+.auth-view-toggle:checked ~ .auth-unified-grid .auth-signup-panel,
+.auth-view-toggle:not(:checked) ~ .auth-unified-grid .auth-login-panel {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 900ms cubic-bezier(.22, 1, .36, 1),
+    transform 900ms cubic-bezier(.22, 1, .36, 1),
+    visibility 0s;
+}
+.auth-slide-cover {
+  background-color: #070b12;
+  background-image:
+    radial-gradient(ellipse at 52% 42%, rgba(212, 255, 0, .06), transparent 48%),
+    linear-gradient(135deg, rgba(255,255,255,.025), transparent 38%, rgba(0,0,0,.24)),
+    linear-gradient(rgba(212,255,0,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,255,0,.03) 1px, transparent 1px),
+    linear-gradient(145deg, #0c121c 0%, #070b12 58%, #0b111b 100%);
+  background-size: auto, auto, 34px 34px, 34px 34px, auto;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, .75),
+    inset 0 0 0 1px rgba(255,255,255,.08),
+    inset 0 0 0 2px rgba(212,255,0,.08),
+    inset 0 1px 0 rgba(212,255,0,.25),
+    inset 0 0 85px rgba(212,255,0,.025);
+  transition: transform 900ms cubic-bezier(.22, 1, .36, 1);
+}
+.auth-slide-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .45;
+  background:
+    repeating-linear-gradient(135deg,
+      transparent 0 17px,
+      rgba(255,255,255,.018) 17px 18px,
+      transparent 18px 36px);
+  mix-blend-mode: screen;
+}
+.auth-cover-copy {
+  grid-area: 1 / 1;
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 420ms cubic-bezier(.22, 1, .36, 1),
+    transform 520ms cubic-bezier(.22, 1, .36, 1);
+}
+.auth-cover-create,
+.auth-cover-login {
+  display: block;
+}
+.auth-cover-login {
+  opacity: 0;
+  transform: translate3d(18px, 0, 0);
+  pointer-events: none;
+}
+.auth-view-toggle:checked ~ .auth-unified-grid .auth-cover-create {
+  opacity: 0;
+  transform: translate3d(-18px, 0, 0);
+  pointer-events: none;
+}
+.auth-view-toggle:checked ~ .auth-unified-grid .auth-cover-login {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+.auth-cover-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 24px;
+  color: #8d9aaa;
+  font: 8px/1.5 var(--mono);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.auth-cover-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #d4ff00;
+  box-shadow: 0 0 10px rgba(212,255,0,.65);
+}
+.auth-cover-kicker {
+  margin-top: 0;
+  color: #d4ff00;
+}
+.auth-cover-button {
+  position: relative;
+  gap: 14px;
+  transition:
+    color 280ms cubic-bezier(.22, 1, .36, 1),
+    background 280ms cubic-bezier(.22, 1, .36, 1),
+    border-color 280ms cubic-bezier(.22, 1, .36, 1),
+    transform 280ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 280ms cubic-bezier(.22, 1, .36, 1);
+}
+.auth-cover-button::after {
+  content: "↗";
+  display: inline-block;
+  transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+}
+.auth-cover-button:hover,
+.auth-cover-button:focus-visible {
+  transform: translateY(-2px);
+  border-color: #efffa0;
+  background: #d4ff00;
+  color: #070b12;
+  box-shadow: 0 7px 22px rgba(212,255,0,.12);
+}
+.auth-cover-button:hover::after,
+.auth-cover-button:focus-visible::after {
+  transform: translate(3px, -2px);
+}
+.auth-cover-coordinate {
+  z-index: 2;
+  color: #7b8999;
+}
+@media (max-width: 767px) {
+  .auth-form-panel {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-form-panel,
+  .auth-slide-cover,
+  .auth-cover-copy,
+  .auth-cover-button,
+  .auth-cover-button::after {
+    transition: none !important;
+  }
+}
+
+/* Keep both copy layers rendered so their opacity/translation can cross-fade. */
+.auth-view-toggle:checked ~ .auth-unified-grid .auth-cover-create,
+.auth-view-toggle:checked ~ .auth-unified-grid .auth-cover-login {
+  display: block;
+}
