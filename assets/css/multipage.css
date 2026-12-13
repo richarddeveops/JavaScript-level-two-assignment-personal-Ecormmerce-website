@@ -1114,3 +1114,9 @@ main{animation:voltPageEnter .55s ease both}
     transition: none !important;
   }
 }
+
+/* Keep both copy layers rendered so their opacity/translation can cross-fade. */
+.auth-view-toggle:checked ~ .auth-unified-grid .auth-cover-create,
+.auth-view-toggle:checked ~ .auth-unified-grid .auth-cover-login {
+  display: block;
+}
