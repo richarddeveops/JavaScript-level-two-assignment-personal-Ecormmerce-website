@@ -1843,3 +1843,22 @@ body[data-page="login"] .auth-view-toggle:checked ~ .auth-unified-grid .auth-sig
     transform 2.6s cubic-bezier(.22,1,.36,1),
     visibility 0s linear 2.6s;
 }
+
+
+/* Form bays share the full 2.6s shutter timing, including visibility hand-off. */
+.auth-form-panel {
+  transition:
+    opacity 2.6s cubic-bezier(.22,1,.36,1),
+    transform 2.6s cubic-bezier(.22,1,.36,1),
+    visibility 0s linear 2.6s;
+}
+.auth-view-toggle:checked ~ .auth-unified-grid .auth-signup-panel,
+.auth-view-toggle:not(:checked) ~ .auth-unified-grid .auth-login-panel {
+  transition:
+    opacity 2.6s cubic-bezier(.22,1,.36,1),
+    transform 2.6s cubic-bezier(.22,1,.36,1),
+    visibility 0s;
+}
+@media (max-width: 767px) {
+  .auth-form-panel { transition: none !important; }
+}
