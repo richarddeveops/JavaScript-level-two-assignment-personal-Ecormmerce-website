@@ -967,7 +967,7 @@ main{animation:voltPageEnter .55s ease both}
    ========================================================= */
 .auth-form-panel {
   opacity: .4;
-  transform: scale(.98);
+  transform: translate3d(0,12px,0);
   transition:
     opacity 900ms cubic-bezier(.22, 1, .36, 1),
     transform 900ms cubic-bezier(.22, 1, .36, 1),
@@ -977,7 +977,7 @@ main{animation:voltPageEnter .55s ease both}
 .auth-view-toggle:checked ~ .auth-unified-grid .auth-signup-panel,
 .auth-view-toggle:not(:checked) ~ .auth-unified-grid .auth-login-panel {
   opacity: 1;
-  transform: scale(1);
+  transform: translate3d(0,0,0);
   transition:
     opacity 900ms cubic-bezier(.22, 1, .36, 1),
     transform 900ms cubic-bezier(.22, 1, .36, 1),
@@ -1827,4 +1827,19 @@ body[data-page="login"] .auth-view-toggle:not(:checked) ~ .auth-unified-grid .au
   .auth-cover-copy {
     transform: none !important;
   }
+}
+
+
+/* Keep the login bay immediately visible in its checked default state. */
+body[data-page="login"] .auth-view-toggle:checked ~ .auth-unified-grid .auth-login-panel {
+  transition:
+    opacity 2.6s cubic-bezier(.22,1,.36,1),
+    transform 2.6s cubic-bezier(.22,1,.36,1),
+    visibility 0s;
+}
+body[data-page="login"] .auth-view-toggle:checked ~ .auth-unified-grid .auth-signup-panel {
+  transition:
+    opacity 2.6s cubic-bezier(.22,1,.36,1),
+    transform 2.6s cubic-bezier(.22,1,.36,1),
+    visibility 0s linear 2.6s;
 }
