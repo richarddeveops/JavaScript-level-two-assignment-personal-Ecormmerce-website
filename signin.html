@@ -83,20 +83,20 @@
         </div>
       </section>
 
-      <div class="auth-overlay" aria-hidden="true">
+      <div class="auth-overlay">
         <div class="auth-overlay-copy auth-overlay-register">
           <span class="auth-overlay-mark">V<span></span></span>
           <p class="auth-overlay-kicker">VOLT MARKET / 01</p>
           <h2>Good to<br>have you <em>here.</em></h2>
           <p>Discover a sharper shortlist of considered technology and everyday essentials.</p>
-          <label class="button button-overlay" for="auth-mode-toggle">Create account ↗</label>
+          <label class="button button-overlay" for="auth-mode-toggle" data-auth-mode="register" aria-selected="false">Create account ↗</label>
         </div>
         <div class="auth-overlay-copy auth-overlay-signin">
           <span class="auth-overlay-mark">V<span></span></span>
           <p class="auth-overlay-kicker">VOLT MARKET / 02</p>
           <h2>Already<br>part of the <em>edit?</em></h2>
           <p>Your saved profile is ready when you are. Sign in and pick up where you left off.</p>
-          <label class="button button-overlay" for="auth-mode-toggle">Sign in ↗</label>
+          <label class="button button-overlay" for="auth-mode-toggle" data-auth-mode="signin" aria-selected="true">Sign in ↗</label>
         </div>
         <span class="auth-overlay-coordinate">06° 27' N · 03° 23' E</span>
       </div>
@@ -105,11 +105,7 @@
     <div class="auth-mobile-switch"><label for="auth-mode-toggle" class="auth-mobile-toggle-label"><span>Switch account view</span></label></div>
     <div id="auth-feedback" class="form-feedback auth-feedback-split" role="status" aria-live="polite"></div>
     <div id="account-status" class="account-status auth-account-status" hidden></div>
-
-    <div class="auth-legacy-tabs" hidden>
-      <button type="button" class="is-active" data-auth-mode="signin" aria-selected="true">Sign in</button>
-      <button type="button" data-auth-mode="register" aria-selected="false">Create account</button>
-    </div>
+ 
   </div>
 </section></main>
   <footer class="site-footer">
