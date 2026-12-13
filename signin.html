@@ -44,10 +44,77 @@
     </div>
   </header>
   <main id="main-content" tabindex="-1">
-<section class="auth-layout"><div class="auth-intro"><p class="eyebrow">YOUR VOLT / ACCOUNT ACCESS</p><h1>Your space.<br><em>Your shortlist.</em></h1><p>Create a local demo profile to explore the account experience. Your details stay in this browser only.</p><div class="auth-note">DEMO ACCOUNT ONLY<br>No server authentication. The password field is not stored or verified.</div></div>
-<div class="auth-card"><div class="auth-tabs" role="tablist" aria-label="Account access"><button type="button" class="is-active" data-auth-mode="signin" aria-selected="true">Sign in</button><button type="button" data-auth-mode="register" aria-selected="false">Create account</button></div><div id="auth-feedback" class="form-feedback" role="status"></div>
-<div id="signin-form"><h2>Welcome back.</h2><p>Use the email address saved in this browser.</p><label for="signin-email">Email address</label><input id="signin-email" name="email" type="email" required autocomplete="email"><label for="signin-password">Demo password</label><input id="signin-password" name="password" type="password" required autocomplete="current-password"><button class="button button-primary" type="button" onclick="signInDemo()">Sign in ↗</button></div>
-<div id="register-form" hidden><h2>Make it yours.</h2><p>Create a local profile to continue.</p><label for="register-name">Full name</label><input id="register-name" name="name" required autocomplete="name"><label for="register-email">Email address</label><input id="register-email" name="email" type="email" required autocomplete="email"><label for="register-password">Demo password</label><input id="register-password" name="password" type="password" minlength="6" required autocomplete="new-password"><button class="button button-primary" type="button" onclick="registerDemo()">Create demo account ↗</button></div><div id="account-status" class="account-status" hidden></div></div></section></main>
+<section class="auth-layout auth-layout-split">
+  <div class="auth-intro auth-intro-split">
+    <p class="eyebrow">YOUR VOLT / ACCOUNT ACCESS</p>
+    <h1>Your space.<br><em>Your shortlist.</em></h1>
+    <p>One account. A more considered way to explore the edit.</p>
+    <div class="auth-note">DEMO ACCOUNT ONLY<br>No server authentication. Your profile stays in this browser.</div>
+  </div>
+
+  <div class="auth-switch-shell">
+    <input class="auth-mode-toggle" type="checkbox" id="auth-mode-toggle" aria-label="Switch between sign in and create account">
+    <div class="auth-split">
+      <section class="auth-pane auth-pane-register" aria-label="Create account">
+        <div class="auth-form-content" id="register-form" hidden>
+          <p class="auth-form-index">01 / JOIN THE VOLT LIST</p>
+          <h2>Make it<br><em>yours.</em></h2>
+          <p class="auth-form-copy">Create a local profile to keep your VOLT experience in one place.</p>
+          <label for="register-name">Full name</label>
+          <input id="register-name" name="name" type="text" required autocomplete="name" placeholder="Your full name">
+          <label for="register-email">Email address</label>
+          <input id="register-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          <label for="register-password">Demo password</label>
+          <input id="register-password" name="password" type="password" minlength="6" required autocomplete="new-password" placeholder="At least 6 characters">
+          <button class="button button-primary auth-submit" type="button" onclick="registerDemo()">Create demo account ↗</button>
+        </div>
+      </section>
+
+      <section class="auth-pane auth-pane-signin" aria-label="Sign in">
+        <div class="auth-form-content" id="signin-form">
+          <p class="auth-form-index">02 / ACCOUNT ACCESS</p>
+          <h2>Welcome<br><em>back.</em></h2>
+          <p class="auth-form-copy">Sign in with the email address saved in this browser.</p>
+          <label for="signin-email">Email address</label>
+          <input id="signin-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          <label for="signin-password">Demo password</label>
+          <input id="signin-password" name="password" type="password" required autocomplete="current-password" placeholder="Your demo password">
+          <button class="button button-primary auth-submit" type="button" onclick="signInDemo()">Sign in ↗</button>
+        </div>
+      </section>
+
+      <div class="auth-overlay" aria-hidden="true">
+        <div class="auth-overlay-copy auth-overlay-register">
+          <span class="auth-overlay-mark">V<span></span></span>
+          <p class="auth-overlay-kicker">VOLT MARKET / 01</p>
+          <h2>Good to<br>have you <em>here.</em></h2>
+          <p>Discover a sharper shortlist of considered technology and everyday essentials.</p>
+          <label class="button button-overlay" for="auth-mode-toggle">Create account ↗</label>
+        </div>
+        <div class="auth-overlay-copy auth-overlay-signin">
+          <span class="auth-overlay-mark">V<span></span></span>
+          <p class="auth-overlay-kicker">VOLT MARKET / 02</p>
+          <h2>Already<br>part of the <em>edit?</em></h2>
+          <p>Your saved profile is ready when you are. Sign in and pick up where you left off.</p>
+          <label class="button button-overlay" for="auth-mode-toggle">Sign in ↗</label>
+        </div>
+        <span class="auth-overlay-coordinate">06° 27' N · 03° 23' E</span>
+      </div>
+    </div>
+
+    <div class="auth-mobile-switch" aria-label="Choose account action">
+      <label for="auth-mode-toggle" class="auth-mobile-signin">Sign in</label>
+      <label for="auth-mode-toggle" class="auth-mobile-register">Create account</label>
+    </div>
+    <div id="auth-feedback" class="form-feedback auth-feedback-split" role="status" aria-live="polite"></div>
+    <div id="account-status" class="account-status auth-account-status" hidden></div>
+
+    <div class="auth-legacy-tabs" hidden>
+      <button type="button" class="is-active" data-auth-mode="signin" aria-selected="true">Sign in</button>
+      <button type="button" data-auth-mode="register" aria-selected="false">Create account</button>
+    </div>
+  </div>
+</section>></main>
   <footer class="site-footer">
     <div class="footer-top"><a class="brand" href="index.html"><span class="brand-symbol">V<span></span></span><span class="brand-word">VOLT<span>MARKET</span></span></a><p>Objects for what's next.<br><span>Curated technology. Clear choices.</span></p><nav aria-label="Footer navigation"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Account</a></nav></div>
     <div class="footer-bottom"><span>© <span id="year">2026</span> VOLT MARKET · LAGOS, NIGERIA</span><span>INTERACTIVE PORTFOLIO DEMO · NO LIVE PAYMENTS</span></div>
