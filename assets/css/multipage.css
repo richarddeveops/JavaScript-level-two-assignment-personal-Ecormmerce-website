@@ -438,7 +438,6 @@ main{animation:voltPageEnter .55s ease both}
 .auth-overlay-copy {
   width: 100%;
   max-width: 340px;
-  animation: authCopyIn .55s both;
 }
 .auth-overlay-copy h2 {
   margin: 24px 0 16px;
@@ -614,4 +613,8 @@ main{animation:voltPageEnter .55s ease both}
 @media (max-width: 767px) {
   .auth-pane-register { visibility: visible; }
   .auth-mode-toggle:checked ~ .auth-split .auth-pane-signin { visibility: visible; }
+}
+
+.auth-mode-toggle:checked ~ .auth-split .auth-overlay-signin {
+  animation: authCopyIn .5s both;
 }
