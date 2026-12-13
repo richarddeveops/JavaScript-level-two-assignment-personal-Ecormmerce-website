@@ -282,3 +282,12 @@ main{animation:voltPageEnter .55s ease both}
 .order-history-item strong{font-size:14px}
 .order-history-item .eyebrow{display:block;margin:0;font-size:9px}
 @media(max-width:520px){.order-history-item{flex-direction:column}}
+
+
+/* Keep the homepage department section visible without scroll-reveal JavaScript. */
+.home-category-section {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  padding-block: clamp(56px, 7vw, 80px);
+}
