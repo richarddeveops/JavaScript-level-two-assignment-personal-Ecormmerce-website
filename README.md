@@ -44,6 +44,7 @@ The primary visual direction uses an editorial dark palette, including an Obsidi
 | File | Purpose |
 |---|---|
 | `index.html` | Home page and featured product catalogue. |
+| `404.html` | Custom VOLT MARKET not-found page for static hosting. |
 | `shop.html` | Product browsing, search, and category filters. |
 | `product.html` | Product details selected by URL query parameter. |
 | `cart.html` | Shopping cart, quantity changes, and item removal. |
@@ -59,6 +60,7 @@ The primary visual direction uses an editorial dark palette, including an Obsidi
 ```text
 volt-market/
 ├── index.html
+├── 404.html                # Custom static-host not-found page
 ├── shop.html
 ├── product.html
 ├── cart.html
@@ -109,6 +111,10 @@ volt-market/
 ├── playwright.config.cjs
 └── README.md
 ```
+
+## Custom 404 page
+
+The root-level `404.html` provides a branded not-found experience for static hosts that support custom error documents, including GitHub Pages, Netlify, and Vercel. It uses relative links to the storefront and login pages, so it also works when the project is served from a subdirectory. Preview it locally at [http://localhost:8100/404.html](http://localhost:8100/404.html).
 
 ## Run locally
 
