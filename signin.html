@@ -1,117 +1,16 @@
 <!doctype html>
-<html lang="en" data-theme="obsidian">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090d12">
-  <meta name="description" content="Sign in or create a local demo account for VOLT MARKET.">
-  <title>Sign in | VOLT MARKET</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-  <link rel="stylesheet" href="assets/css/multipage.css">
-  <script src="assets/js/products.js" defer></script>
-  <script src="assets/js/core.js" defer></script>
-  <script src="assets/js/auth.js" defer></script>
-  <script src="assets/js/commerce.js" defer></script>
-  <script src="assets/js/shared.js" defer></script>
-  <script src="assets/js/account.js" defer></script>
+  <meta http-equiv="refresh" content="0; url=login.html">
+  <meta name="robots" content="noindex">
+  <title>Redirecting to VOLT MARKET login</title>
+  <script>
+    window.location.replace("login.html" + window.location.search + window.location.hash);
+  </script>
 </head>
-<body data-page="signin">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="announcement"><span class="status-dot"></span> LAGOS, NIGERIA <span>/</span> VOLT MARKET STOREFRONT CONCEPT <a href="shop.html">Explore the edit ↗</a></div>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Volt Market home"><span class="brand-symbol">V<span></span></span><span class="brand-word">VOLT<span>MARKET</span></span></a>
-    <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
-      <a href="shop.html">Shop <small>01</small></a><a href="about.html">Our story <small>02</small></a><a href="contact.html">Contact <small>03</small></a>
-    </nav>
-    <div class="header-right">
-      <div class="theme-switcher" role="group" aria-label="Choose theme">
-        <span class="theme-switcher-label">THEME</span>
-        <button type="button" data-theme-choice="obsidian" aria-label="Obsidian theme" title="Obsidian">●</button>
-        <button type="button" data-theme-choice="arctic" aria-label="Arctic theme" title="Arctic">○</button>
-        <button type="button" data-theme-choice="luxe" aria-label="Luxe theme" title="Luxe">◒</button>
-        <button type="button" data-theme-choice="neo" aria-label="Neo theme" title="Neo">◉</button>
-      </div>
-      <label class="direction-control">STYLE <select id="direction-select" aria-label="Choose a design direction"><option value="obsidian">Obsidian Future</option><option value="arctic">Arctic Minimal</option><option value="editorial">Editorial Tech</option></select></label>
-      <div class="header-actions">
-        <a class="header-action-btn" href="login.html" aria-label="Sign in">↗</a>
-        <a class="header-action-btn" href="cart.html" aria-label="Shopping bag">BAG <span id="cart-count">00</span></a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span></button>
-      </div>
-    </div>
-  </header>
-  <main id="main-content" tabindex="-1">
-<section class="auth-layout auth-layout-split">
-  <div class="auth-intro auth-intro-split">
-    <p class="eyebrow">YOUR VOLT / ACCOUNT ACCESS</p>
-    <h1>Your space.<br><em>Your shortlist.</em></h1>
-    <p>One account. A more considered way to explore the edit.</p>
-    <div class="auth-note">DEMO ACCOUNT ONLY<br>No server authentication. Your profile stays in this browser.</div>
-  </div>
-
-  <div class="auth-switch-shell">
-    <input class="auth-mode-toggle" type="checkbox" id="auth-mode-toggle" aria-label="Switch between sign in and create account">
-    <div class="auth-split">
-      <section class="auth-pane auth-pane-register" aria-label="Create account">
-        <div class="auth-form-content" id="register-form" hidden>
-          <p class="auth-form-index">01 / JOIN THE VOLT LIST</p>
-          <h2>Make it<br><em>yours.</em></h2>
-          <p class="auth-form-copy">Create a local profile to keep your VOLT experience in one place.</p>
-          <label for="register-name">Full name</label>
-          <input id="register-name" name="name" type="text" required autocomplete="name" placeholder="Your full name">
-          <label for="register-email">Email address</label>
-          <input id="register-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
-          <label for="register-password">Demo password</label>
-          <input id="register-password" name="password" type="password" minlength="6" required autocomplete="new-password" placeholder="At least 6 characters">
-          <button class="button button-primary auth-submit" type="button" onclick="registerDemo()">Create demo account ↗</button>
-        </div>
-      </section>
-
-      <section class="auth-pane auth-pane-signin" aria-label="Sign in">
-        <div class="auth-form-content" id="signin-form">
-          <p class="auth-form-index">02 / ACCOUNT ACCESS</p>
-          <h2>Welcome<br><em>back.</em></h2>
-          <p class="auth-form-copy">Sign in with the email address saved in this browser.</p>
-          <label for="signin-email">Email address</label>
-          <input id="signin-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
-          <label for="signin-password">Demo password</label>
-          <input id="signin-password" name="password" type="password" required autocomplete="current-password" placeholder="Your demo password">
-          <button class="button button-primary auth-submit" type="button" onclick="signInDemo()">Sign in ↗</button>
-        </div>
-      </section>
-
-      <div class="auth-overlay">
-        <div class="auth-overlay-copy auth-overlay-register animate__animated animate__fadeInUp">
-          <span class="auth-overlay-mark">V<span></span></span>
-          <p class="auth-overlay-kicker">VOLT MARKET / 01</p>
-          <h2>Good to<br>have you <em>here.</em></h2>
-          <p>Discover a sharper shortlist of considered technology and everyday essentials.</p>
-          <label class="button button-overlay" for="auth-mode-toggle" data-auth-mode="register" aria-selected="false">Create account ↗</label>
-        </div>
-        <div class="auth-overlay-copy auth-overlay-signin animate__animated animate__fadeInUp">
-          <span class="auth-overlay-mark">V<span></span></span>
-          <p class="auth-overlay-kicker">VOLT MARKET / 02</p>
-          <h2>Already<br>part of the <em>edit?</em></h2>
-          <p>Your saved profile is ready when you are. Sign in and pick up where you left off.</p>
-          <label class="button button-overlay" for="auth-mode-toggle" data-auth-mode="signin" aria-selected="true">Sign in ↗</label>
-        </div>
-        <span class="auth-overlay-coordinate">06° 27' N · 03° 23' E</span>
-      </div>
-    </div>
-
-    <div class="auth-mobile-switch"><label for="auth-mode-toggle" class="auth-mobile-toggle-label"><span>Switch account view</span></label></div>
-    <div id="auth-feedback" class="form-feedback auth-feedback-split" role="status" aria-live="polite"></div>
-    <div id="account-status" class="account-status auth-account-status" hidden></div>
- 
-  </div>
-</section></main>
-  <footer class="site-footer">
-    <div class="footer-top"><a class="brand" href="index.html"><span class="brand-symbol">V<span></span></span><span class="brand-word">VOLT<span>MARKET</span></span></a><p>Objects for what's next.<br><span>Curated technology. Clear choices.</span></p><nav aria-label="Footer navigation"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Account</a></nav></div>
-    <div class="footer-bottom"><span>© <span id="year">2026</span> VOLT MARKET · LAGOS, NIGERIA</span><span>INTERACTIVE PORTFOLIO DEMO · NO LIVE PAYMENTS</span></div>
-  </footer>
-  <div class="toast-message" id="toast" role="status" aria-live="polite"></div>
+<body>
+  <p>VOLT MARKET now uses one account system. <a href="login.html">Continue to login</a>.</p>
 </body>
 </html>

@@ -1862,3 +1862,101 @@ body[data-page="login"] .auth-view-toggle:checked ~ .auth-unified-grid .auth-sig
 @media (max-width: 767px) {
   .auth-form-panel { transition: none !important; }
 }
+
+
+/* VOLT MARKET — itemized confirmation and compact bag icon */
+.header-action-btn.bag-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.bag-action .bag-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+.bag-action .bag-label {
+  line-height: 1;
+}
+.order-confirmation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.order-confirmation-message {
+  padding: 32px;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.order-confirmation-message h2 {
+  margin: 0 0 18px;
+  color: var(--ink);
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -.055em;
+}
+.order-confirmation-message > p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.8;
+}
+.order-reference {
+  padding: 12px 14px;
+  border-left: 2px solid var(--accent);
+  background: var(--panel2);
+  color: var(--ink) !important;
+  font: 10px var(--mono);
+  letter-spacing: .08em;
+}
+.order-confirmation-summary {
+  min-width: 0;
+}
+.order-confirmation-summary .eyebrow {
+  margin-bottom: 12px;
+}
+.order-confirmation-summary .summary-line {
+  gap: 16px;
+  align-items: start;
+}
+.order-confirmation-line > span:first-child {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.order-confirmation-line strong {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.order-confirmation-line small {
+  color: var(--muted);
+  font: 10px var(--mono);
+}
+.order-confirmation-line > span:last-child {
+  color: var(--ink);
+  font: 11px var(--mono);
+  white-space: nowrap;
+}
+.order-confirmation-summary .summary-line.total {
+  margin-top: 8px;
+  border-bottom: 0;
+  color: var(--accent);
+}
+.order-confirmation-summary .summary-line.total strong {
+  color: var(--accent);
+  font: 700 16px var(--mono);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .order-confirmation {
+    grid-template-columns: 1fr;
+  }
+  .order-confirmation-message,
+  .order-confirmation-summary {
+    padding: 22px;
+  }
+}
