@@ -114,7 +114,7 @@ function setupAccountHeader() {
   }
 
   document.body.classList.add("has-current-user");
-  const firstName = currentUser.name.trim().split(/\\s+/)[0].toUpperCase();
+  const firstName = currentUser.name.trim().split(" ")[0].toUpperCase();
   let greeting = headerActions.querySelector(".user-greeting");
 
   if (!greeting) {
