@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VOLT MARKET">
+  <rect x="1" y="1" width="62" height="62" fill="#0B101B" stroke="#D4FF00" stroke-width="1"/>
+  <path d="M12 14h10l10 25 10-25h10L35 52h-6L12 14Z" fill="#D4FF00"/>
+  <path d="M37 14h14L39 32h-9l7-18Z" fill="#0B101B"/>
+</svg>
