@@ -1960,3 +1960,49 @@ body[data-page="login"] .auth-view-toggle:checked ~ .auth-unified-grid .auth-sig
     padding: 22px;
   }
 }
+
+
+/* VOLT MARKET — restrained feedback and motion polish */
+.form-feedback.is-error {
+  display: block;
+  padding: 10px 12px;
+  color: #FF4D4F !important;
+  background: rgba(255, 77, 79, 0.12);
+  border: 1px solid rgba(255, 77, 79, 0.45);
+  border-radius: 2px;
+}
+.form-feedback.animate__animated {
+  --animate-duration: .55s;
+}
+.button,
+.header-action-btn {
+  transition:
+    transform .24s cubic-bezier(.2,.7,.25,1),
+    box-shadow .24s ease,
+    background-color .24s ease,
+    border-color .24s ease,
+    color .24s ease;
+}
+.button:hover,
+.header-action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.button:active,
+.header-action-btn:active {
+  transform: translateY(0) scale(.99);
+}
+#cart-count.animate__animated {
+  display: inline-block;
+  --animate-duration: .7s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .form-feedback.animate__animated,
+  #cart-count.animate__animated {
+    animation: none !important;
+  }
+  .button,
+  .header-action-btn {
+    transition: none !important;
+  }
+}
