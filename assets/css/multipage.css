@@ -2006,3 +2006,10 @@ body[data-page="login"] .auth-view-toggle:checked ~ .auth-unified-grid .auth-sig
     transition: none !important;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate__animated {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
