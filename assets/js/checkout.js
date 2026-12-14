@@ -113,14 +113,39 @@ function placeDemoOrder() {
     saveData(orderKey, orders);
     saveCart([]);
 
+    const confirmationItems = order.items.map(function (cartItem) {
+      const product = findProduct(cartItem.id);
+      const itemSubtotal = product.price * cartItem.qty;
+
+      return `
+        <div class="summary-line order-confirmation-line">
+          <span>
+            <strong>${escapeHTML(product.name)}</strong>
+            <small>Qty ${cartItem.qty} × ${formatMoney(product.price)}</small>
+          </span>
+          <span>${formatMoney(itemSubtotal)}</span>
+        </div>`;
+    }).join("");
+
     document.getElementById("checkout-page").innerHTML = `
-      <div class="empty-state">
-        <p class="eyebrow">DEMO ORDER CREATED</p>
-        <h2>Thank you, ${escapeHTML(customerName)}.</h2>
-        <p>Reference: <strong>${order.id}</strong></p>
-        <p>Your sample order is saved in this browser. No payment was taken and no delivery was arranged.</p>
-        <a class="button button-primary" href="shop.html">Continue exploring ↗</a>
-      </div>`;
+      <section class="order-confirmation" aria-label="Order confirmation">
+        <div class="empty-state order-confirmation-message">
+          <p class="eyebrow">DEMO ORDER CREATED / CONFIRMED</p>
+          <h2>Thank you, ${escapeHTML(customerName)}.</h2>
+          <p class="order-reference">REFERENCE / <strong>${escapeHTML(order.id)}</strong></p>
+          <p>Your sample order is saved in this browser. No payment was taken and no delivery was arranged.</p>
+          <a class="button button-primary" href="shop.html">Continue exploring ↗</a>
+        </div>
+        <aside class="summary-card order-confirmation-summary">
+          <p class="eyebrow">YOUR PURCHASE / ${order.items.length} ${order.items.length === 1 ? "ITEM" : "ITEMS"}</p>
+          <h2>Order summary</h2>
+          ${confirmationItems}
+          <div class="summary-line total">
+            <span>Final order total</span>
+            <strong>${formatMoney(order.total)}</strong>
+          </div>
+        </aside>
+      </section>`;
   }
 }
 
