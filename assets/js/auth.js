@@ -239,3 +239,81 @@ function renderOrderHistory() {
 protectPage();
 setupAuthPage();
 renderOrderHistory();
+
+
+/* Mobile account card: button switching and horizontal touch gestures. */
+function setupMobileAuthSwipe() {
+  const page = document.body.dataset.page;
+  const card = document.querySelector(".auth-unified-grid");
+  const toggle = document.getElementById("auth-view-toggle");
+
+  if ((page !== "login" && page !== "signup") || !card || !toggle) {
+    return;
+  }
+
+  const modeButtons = document.querySelectorAll("[data-auth-mode]");
+  const firstMode = page === "signup" ? "signup" : "login";
+  const secondMode = page === "signup" ? "login" : "signup";
+
+  function syncModeButtons() {
+    const activeMode = toggle.checked ? "signup" : "login";
+
+    for (let i = 0; i < modeButtons.length; i++) {
+      modeButtons[i].setAttribute("aria-pressed", String(modeButtons[i].dataset.authMode === activeMode));
+    }
+  }
+
+  function setMode(mode) {
+    toggle.checked = mode === "signup";
+    toggle.dispatchEvent(new Event("change", { bubbles: true }));
+    syncModeButtons();
+  }
+
+  for (let i = 0; i < modeButtons.length; i++) {
+    modeButtons[i].addEventListener("click", function () {
+      setMode(this.dataset.authMode);
+    });
+  }
+
+  toggle.addEventListener("change", syncModeButtons);
+  syncModeButtons();
+
+  let startX = 0;
+  let startY = 0;
+  let trackingTouch = false;
+
+  card.addEventListener("touchstart", function (event) {
+    if (!window.matchMedia("(max-width: 767px)").matches || !event.touches.length) {
+      trackingTouch = false;
+      return;
+    }
+
+    if (event.target.closest("input, textarea, select, button")) {
+      trackingTouch = false;
+      return;
+    }
+
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+    trackingTouch = true;
+  }, { passive: true });
+
+  card.addEventListener("touchend", function (event) {
+    if (!trackingTouch || !event.changedTouches.length) {
+      trackingTouch = false;
+      return;
+    }
+
+    const deltaX = event.changedTouches[0].clientX - startX;
+    const deltaY = event.changedTouches[0].clientY - startY;
+    trackingTouch = false;
+
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) {
+      return;
+    }
+
+    setMode(deltaX < 0 ? secondMode : firstMode);
+  }, { passive: true });
+}
+
+setupMobileAuthSwipe();
