@@ -136,7 +136,7 @@ function logIn() {
   if (!email || !password) {
     showAuthFeedback(feedback, "Enter your email address and password.", true);
   } else if (!emailPattern.test(email)) {
-    feedback.innerText = "Enter a valid email address.";
+    showAuthFeedback(feedback, "Enter a valid email address.", true);
   } else {
     const user = users.find(function (savedUser) {
       return savedUser.email === email && savedUser.password === password;
