@@ -2013,3 +2013,175 @@ body[data-page="login"] .auth-view-toggle:checked ~ .auth-unified-grid .auth-sig
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* VOLT MARKET — touch-first mobile layout and account navigation */
+@media (max-width: 767px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body { min-width: 320px; }
+  .site-header {
+    height: auto;
+    min-height: 68px;
+    flex-wrap: wrap;
+    gap: 7px 10px;
+    padding: 10px 14px;
+  }
+  .site-header > .brand { order: 0; gap: 7px; }
+  .site-header > .header-right { display: contents; }
+  .site-header .header-actions { order: 1; margin-left: auto; gap: 4px; }
+  .site-header .theme-switcher { order: 2; border-left: 0; padding: 2px 0 0; margin: 0; }
+  .site-header .direction-control { order: 3; margin: 0; padding: 2px 0 0 8px; }
+  .site-header .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 10px 16px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .main-nav.open { display: flex; }
+  .site-header .main-nav a { min-height: 44px; display: flex; align-items: center; }
+  .site-header .brand-symbol { width: 30px; height: 30px; font-size: 19px; }
+  .site-header .brand-word { font-size: 11px; }
+  .site-header .brand-word span { font-size: 8px; }
+  .site-header .header-action-btn {
+    min-height: 44px;
+    width: auto;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 8px;
+  }
+  .site-header .bag-action { gap: 4px; padding-inline: 7px; }
+  .site-header .bag-action .bag-label { display: none; }
+  .site-header .menu-toggle { min-width: 36px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 4px; }
+  .site-header .user-greeting { max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 8px var(--mono); letter-spacing: .02em; }
+  .site-header .theme-switcher { gap: 5px; }
+  .site-header .theme-switcher button { width: 26px; height: 26px; }
+  .site-header .theme-switcher-label { font-size: 8px; }
+  .site-header .direction-control { font-size: 8px; }
+  .site-header .direction-control select { min-height: 34px; max-width: 118px; font-size: 11px; }
+  .content-section, .page-hero, .shop-page, .checkout-layout, .cart-page, .product-page, .contact-layout, .story-grid, .values-grid {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .content-section { padding-inline: clamp(16px, 5vw, 28px); }
+  .product-grid, .collection-grid, .values-grid, .story-grid, .contact-layout, .checkout-layout, .cart-layout, .order-confirmation {
+    min-width: 0;
+  }
+  .product-card, .product-visual, .product-details, .cart-row, .summary-card, .form-panel { min-width: 0; }
+  .toolbar-categories { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .toolbar-categories button, .category-pill, .button, .auth-submit, .password-field button,
+  .form-panel button, .checkout-layout button, .cart-layout button, .header-action-btn,
+  .toolbar-sort, .menu-toggle {
+    min-height: 44px;
+  }
+  input, select, textarea, .auth-fields > input, .auth-fields .password-field input,
+  .search-box input, .toolbar-sort {
+    min-height: 44px;
+    font-size: 16px !important;
+  }
+  .password-field button { min-width: 76px; font-size: 10px; }
+  .button { padding-block: 10px; }
+  .form-panel input, .form-panel select, .form-panel textarea { width: 100%; max-width: 100%; }
+  .summary-card, .form-panel, .cart-row { overflow-wrap: anywhere; }
+  .site-footer, .footer-top, .footer-bottom { min-width: 0; }
+  .footer-bottom { flex-wrap: wrap; gap: 8px 16px; }
+}
+
+/* Swipeable two-panel account card — desktop shutter remains unchanged. */
+.auth-mobile-switch { display: none; }
+.auth-mobile-track { display: contents; }
+@media (max-width: 767px) {
+  .auth-page-unified { min-height: auto; padding: 26px 14px 40px; }
+  .auth-unified-shell { width: 100%; max-width: 520px; }
+  .auth-unified-grid {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid #263344;
+    background: #0e1622;
+    box-shadow: 0 18px 50px #0007;
+  }
+  .auth-mobile-switch {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    padding: 8px;
+    border-bottom: 1px solid #263344;
+    background: #0b101b;
+  }
+  .auth-mobile-switch button {
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #8795a5;
+    font: 9px var(--mono);
+    letter-spacing: .06em;
+    white-space: nowrap;
+  }
+  .auth-mobile-switch button[aria-pressed="true"] {
+    border-color: #d4ff00;
+    background: #d4ff00;
+    color: #0b101b;
+  }
+  .auth-mobile-track {
+    display: flex;
+    width: 200%;
+    align-items: stretch;
+    transform: translateX(0);
+    transition: transform .65s cubic-bezier(.22, 1, .36, 1);
+    will-change: transform;
+    touch-action: pan-y;
+  }
+  .auth-form-panel {
+    display: flex !important;
+    flex: 0 0 50%;
+    width: 50%;
+    min-width: 0;
+    min-height: 0;
+    padding: 28px clamp(18px, 5vw, 26px);
+    visibility: visible !important;
+    border: 0;
+    background: #0e1622;
+  }
+  body[data-page="login"] .auth-login-panel { order: 0; }
+  body[data-page="login"] .auth-signup-panel { order: 1; }
+  body[data-page="signup"] .auth-signup-panel { order: 0; }
+  body[data-page="signup"] .auth-login-panel { order: 1; }
+  body[data-page="login"] .auth-view-toggle:checked ~ .auth-unified-grid .auth-mobile-track { transform: translateX(-50%); }
+  body[data-page="login"] .auth-view-toggle:not(:checked) ~ .auth-unified-grid .auth-mobile-track { transform: translateX(0); }
+  body[data-page="signup"] .auth-view-toggle:checked ~ .auth-unified-grid .auth-mobile-track { transform: translateX(0); }
+  body[data-page="signup"] .auth-view-toggle:not(:checked) ~ .auth-unified-grid .auth-mobile-track { transform: translateX(-50%); }
+  .auth-slide-cover, .auth-mobile-hint { display: none !important; }
+  .auth-form-panel h1, .auth-form-panel h2 { font-size: clamp(36px, 9vw, 46px); }
+  .auth-form-panel .auth-description { margin-bottom: 20px; font-size: 13px; }
+  .auth-fields { gap: 10px; }
+  .auth-fields > input, .auth-fields .password-field input {
+    min-height: 48px;
+    padding: 12px 13px;
+    font-size: 16px !important;
+  }
+  .auth-fields > label { font-size: 9px; }
+  .auth-fields .password-field button { min-height: 48px; min-width: 72px; }
+  .auth-submit { width: 100%; min-height: 48px; }
+  .auth-switch { margin-top: 20px; }
+  .auth-disclaimer { font-size: 8px; line-height: 1.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-mobile-track { transition: none !important; }
+}
