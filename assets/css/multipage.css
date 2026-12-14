@@ -2064,7 +2064,7 @@ body[data-page="login"] .auth-view-toggle:checked ~ .auth-unified-grid .auth-sig
   .site-header .bag-action { gap: 4px; padding-inline: 7px; }
   .site-header .bag-action .bag-label { display: none; }
   .site-header .menu-toggle { min-width: 36px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 4px; }
-  .site-header .user-greeting { max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 8px var(--mono); letter-spacing: .02em; }
+  .site-header .user-greeting { display: inline-flex !important; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 8px var(--mono); letter-spacing: .02em; }
   .site-header .theme-switcher { gap: 5px; }
   .site-header .theme-switcher button { width: 26px; height: 26px; }
   .site-header .theme-switcher-label { font-size: 8px; }
