@@ -47,6 +47,48 @@ function getSafeNextDestination() {
   }
 }
 
+const authFeedbackTimers = {};
+
+function showAuthFeedback(feedback, message, isError) {
+  if (!feedback) {
+    return;
+  }
+
+  const feedbackId = feedback.id || "auth-feedback";
+
+  if (authFeedbackTimers[feedbackId]) {
+    clearTimeout(authFeedbackTimers[feedbackId]);
+  }
+
+  feedback.textContent = message;
+  feedback.classList.toggle("is-error", Boolean(isError));
+  feedback.classList.remove("animate__fadeOut", "animate__headShake");
+  feedback.classList.add("animate__animated", "animate__faster");
+
+  // Reflow lets a repeated error replay its entrance animation.
+  void feedback.offsetWidth;
+
+  if (isError) {
+    feedback.classList.add("animate__headShake");
+
+    authFeedbackTimers[feedbackId] = setTimeout(function () {
+      feedback.classList.remove("animate__headShake");
+      feedback.classList.add("animate__fadeOut");
+
+      authFeedbackTimers[feedbackId] = setTimeout(function () {
+        feedback.textContent = "";
+        feedback.classList.remove(
+          "is-error",
+          "animate__animated",
+          "animate__faster",
+          "animate__fadeOut"
+        );
+        delete authFeedbackTimers[feedbackId];
+      }, 450);
+    }, 4500);
+  }
+}
+
 function signUp() {
   const fullName = document.getElementById("signup-name").value.trim();
   const email = document.getElementById("signup-email").value.trim().toLowerCase();
@@ -57,17 +99,17 @@ function signUp() {
   const users = getUsers();
 
   if (!fullName || !email || !password || !confirmPassword) {
-    feedback.innerText = "Please complete every required field.";
+    showAuthFeedback(feedback, "Please complete every required field.", true);
   } else if (!emailPattern.test(email)) {
-    feedback.innerText = "Enter a valid email address.";
+    showAuthFeedback(feedback, "Enter a valid email address.", true);
   } else if (password.length < 6) {
-    feedback.innerText = "Your password must contain at least six characters.";
+    showAuthFeedback(feedback, "Your password must contain at least six characters.", true);
   } else if (password !== confirmPassword) {
-    feedback.innerText = "Your passwords do not match.";
+    showAuthFeedback(feedback, "Your passwords do not match.", true);
   } else if (users.find(function (user) {
     return user.email === email;
   })) {
-    feedback.innerText = "An account with this email already exists. Please log in.";
+    showAuthFeedback(feedback, "An account with this email already exists. Please log in.", true);
   } else {
     const user = {
       id: Date.now(),
@@ -79,7 +121,7 @@ function signUp() {
 
     users.push(user);
     localStorage.setItem("users", JSON.stringify(users));
-    feedback.innerText = "Account created successfully. Redirecting to login...";
+    showAuthFeedback(feedback, "Account created successfully. Redirecting to login...", false);
     window.location.href = "login.html?registered=1&next=" + encodeURIComponent(getSafeNextDestination());
   }
 }
@@ -92,9 +134,9 @@ function logIn() {
   const users = getUsers();
 
   if (!email || !password) {
-    feedback.innerText = "Enter your email address and password.";
+    showAuthFeedback(feedback, "Enter your email address and password.", true);
   } else if (!emailPattern.test(email)) {
-    feedback.innerText = "Enter a valid email address.";
+    showAuthFeedback(feedback, "Enter a valid email address.", true);
   } else {
     const user = users.find(function (savedUser) {
       return savedUser.email === email && savedUser.password === password;
@@ -110,7 +152,7 @@ function logIn() {
       localStorage.setItem("currentUser", JSON.stringify(currentUser));
       window.location.href = getSafeNextDestination();
     } else {
-      feedback.innerText = "Incorrect email or password. Check your details and try again.";
+      showAuthFeedback(feedback, "Incorrect email or password. Check your details and try again.", true);
     }
   }
 }
@@ -158,7 +200,7 @@ function setupAuthPage() {
   const feedback = document.getElementById("login-feedback");
 
   if (page === "login" && parameters.get("registered") === "1" && feedback) {
-    feedback.innerText = "Your account is ready. Log in to continue.";
+    showAuthFeedback(feedback, "Your account is ready. Log in to continue.", false);
   }
 
   if ((page === "login" || page === "signup") && getCurrentUser()) {

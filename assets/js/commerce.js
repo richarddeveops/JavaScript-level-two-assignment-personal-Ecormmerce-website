@@ -43,6 +43,26 @@ function saveCart(cart) {
   updateHeader();
 }
 
+let cartBadgePulseTimer;
+
+function pulseCartBadge() {
+  const cartCount = document.getElementById("cart-count");
+
+  if (cartCount) {
+    if (cartBadgePulseTimer) {
+      clearTimeout(cartBadgePulseTimer);
+    }
+
+    cartCount.classList.remove("animate__animated", "animate__pulse", "animate__fast");
+    void cartCount.offsetWidth;
+    cartCount.classList.add("animate__animated", "animate__pulse", "animate__fast");
+
+    cartBadgePulseTimer = setTimeout(function () {
+      cartCount.classList.remove("animate__animated", "animate__pulse", "animate__fast");
+    }, 800);
+  }
+}
+
 function addToCart(productId, quantity) {
   const cart = getCart();
   const product = findProduct(productId);
@@ -65,6 +85,7 @@ function addToCart(productId, quantity) {
     }
 
     saveCart(cart);
+    pulseCartBadge();
     showToast("Added to your bag.");
   } else {
     showToast("This product could not be found.");

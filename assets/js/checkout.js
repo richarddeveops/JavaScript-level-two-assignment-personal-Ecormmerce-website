@@ -128,7 +128,7 @@ function placeDemoOrder() {
     }).join("");
 
     document.getElementById("checkout-page").innerHTML = `
-      <section class="order-confirmation" aria-label="Order confirmation">
+      <section class="order-confirmation animate__animated animate__fadeInUp animate__faster" aria-label="Order confirmation">
         <div class="empty-state order-confirmation-message">
           <p class="eyebrow">DEMO ORDER CREATED / CONFIRMED</p>
           <h2>Thank you, ${escapeHTML(customerName)}.</h2>
