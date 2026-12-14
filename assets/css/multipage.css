@@ -2061,11 +2061,11 @@ body[data-page="login"] .auth-view-toggle:checked ~ .auth-unified-grid .auth-sig
     white-space: nowrap;
     font-size: 8px;
   }
-  .site-header .bag-action { gap: 4px; padding-inline: 7px; }
+  .site-header .bag-action { width: 36px; gap: 4px; padding-inline: 5px; }
   .site-header .bag-action .bag-label { display: none; }
-  .site-header .menu-toggle { min-width: 36px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 4px; }
-  .site-header .user-greeting { display: inline-flex !important; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 8px var(--mono); letter-spacing: .02em; }
-  .site-header .theme-switcher { gap: 5px; }
+  .site-header .menu-toggle { min-width: 32px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 4px; }
+  .site-header .user-greeting { display: inline-flex !important; max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 8px var(--mono); letter-spacing: .02em; }
+  .site-header .header-logout { padding-inline: 6px; font-size: 7px; }\n  .site-header .theme-switcher { gap: 5px; }
   .site-header .theme-switcher button { width: 26px; height: 26px; }
   .site-header .theme-switcher-label { font-size: 8px; }
   .site-header .direction-control { font-size: 8px; }
