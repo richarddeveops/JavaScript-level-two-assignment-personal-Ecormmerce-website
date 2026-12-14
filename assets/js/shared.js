@@ -96,3 +96,55 @@ function setupRevealEffects() {
 }
 
 setupHeader();
+
+/* Keep the account greeting and logout action consistent across storefront pages. */
+function setupAccountHeader() {
+  let currentUser = null;
+
+  try {
+    currentUser = JSON.parse(localStorage.getItem("currentUser")) || null;
+  } catch (error) {
+    currentUser = null;
+  }
+
+  const headerActions = document.querySelector(".header-actions");
+
+  if (!headerActions || !currentUser || !currentUser.name) {
+    return;
+  }
+
+  document.body.classList.add("has-current-user");
+  const firstName = currentUser.name.trim().split(/\\s+/)[0].toUpperCase();
+  let greeting = headerActions.querySelector(".user-greeting");
+
+  if (!greeting) {
+    const signInLink = headerActions.querySelector('a[href="login.html"]');
+    if (signInLink) {
+      signInLink.remove();
+    }
+
+    greeting = document.createElement("span");
+    greeting.className = "user-greeting";
+    greeting.setAttribute("aria-label", "Signed in as " + firstName);
+    const bag = headerActions.querySelector(".bag-action");
+    headerActions.insertBefore(greeting, bag || null);
+
+    const logoutButton = document.createElement("button");
+    logoutButton.className = "header-action-btn header-logout";
+    logoutButton.type = "button";
+    logoutButton.textContent = "LOG OUT";
+    logoutButton.addEventListener("click", function () {
+      if (typeof signOut === "function") {
+        signOut();
+      } else {
+        window.location.href = "login.html";
+      }
+    });
+    headerActions.insertBefore(logoutButton, bag || null);
+  }
+
+  greeting.textContent = "HELLO, " + firstName;
+  greeting.setAttribute("aria-label", "Signed in as " + firstName);
+}
+
+setupAccountHeader();
