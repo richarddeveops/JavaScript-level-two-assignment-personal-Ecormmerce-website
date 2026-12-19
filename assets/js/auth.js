@@ -1,95 +1,39 @@
-function getCurrentUser() {
-  let currentUser = "";
+const getCurrentUser = () => {
+  const savedUser = localStorage.getItem("currentUser") || "{}";
+  return JSON.parse(savedUser);
+};
 
-  try {
-    currentUser = JSON.parse(localStorage.getItem("currentUser")) || "";
-  } catch (error) {
-    currentUser = "";
+const getUsers = () => {
+  const savedUsers = localStorage.getItem("users") || "[]";
+  const users = JSON.parse(savedUsers);
+
+  if (Array.isArray(users)) {
+    return users;
   }
 
-  return currentUser;
-}
+  return [];
+};
 
-function getUsers() {
-  let users = [];
+let authFeedbackTimer = 0;
 
-  try {
-    users = JSON.parse(localStorage.getItem("users")) || [];
-  } catch (error) {
-    users = [];
-  }
-
-  if (!Array.isArray(users)) {
-    users = [];
-  }
-
-  return users;
-}
-
-function getSafeNextDestination() {
-  const parameters = new URLSearchParams(window.location.search);
-  const nextPage = parameters.get("next") || "index.html";
-
-  try {
-    const destination = new URL(nextPage, window.location.href);
-    const pageName = destination.pathname.split("/").pop();
-
-    if (
-      destination.origin !== window.location.origin ||
-      ["login.html", "signup.html", "signin.html"].indexOf(pageName) !== -1
-    ) {
-      return "index.html";
-    }
-
-    return destination.pathname + destination.search + destination.hash;
-  } catch (error) {
-    return "index.html";
-  }
-}
-
-const authFeedbackTimers = {};
-
-function showAuthFeedback(feedback, message, isError) {
+const showAuthFeedback = (feedback, message, isError) => {
   if (!feedback) {
     return;
   }
 
-  const feedbackId = feedback.id || "auth-feedback";
-
-  if (authFeedbackTimers[feedbackId]) {
-    clearTimeout(authFeedbackTimers[feedbackId]);
-  }
-
-  feedback.textContent = message;
+  window.clearTimeout(authFeedbackTimer);
+  feedback.innerHTML = message;
   feedback.classList.toggle("is-error", Boolean(isError));
-  feedback.classList.remove("animate__fadeOut", "animate__headShake");
-  feedback.classList.add("animate__animated", "animate__faster");
-
-  // Reflow lets a repeated error replay its entrance animation.
-  void feedback.offsetWidth;
 
   if (isError) {
-    feedback.classList.add("animate__headShake");
-
-    authFeedbackTimers[feedbackId] = setTimeout(function () {
-      feedback.classList.remove("animate__headShake");
-      feedback.classList.add("animate__fadeOut");
-
-      authFeedbackTimers[feedbackId] = setTimeout(function () {
-        feedback.textContent = "";
-        feedback.classList.remove(
-          "is-error",
-          "animate__animated",
-          "animate__faster",
-          "animate__fadeOut"
-        );
-        delete authFeedbackTimers[feedbackId];
-      }, 450);
+    authFeedbackTimer = window.setTimeout(() => {
+      feedback.innerHTML = "";
+      feedback.classList.remove("is-error");
     }, 4500);
   }
-}
+};
 
-function signUp() {
+const signUp = () => {
   const fullName = document.getElementById("signup-name").value.trim();
   const email = document.getElementById("signup-email").value.trim().toLowerCase();
   const password = document.getElementById("signup-password").value;
@@ -106,10 +50,10 @@ function signUp() {
     showAuthFeedback(feedback, "Your password must contain at least six characters.", true);
   } else if (password !== confirmPassword) {
     showAuthFeedback(feedback, "Your passwords do not match.", true);
-  } else if (users.find(function (user) {
+  } else if (users.find((user) => {
     return user.email === email;
   })) {
-    showAuthFeedback(feedback, "An account with this email already exists. Please log in.", true);
+    showAuthFeedback(feedback, "An account with this email already exists.", true);
   } else {
     const user = {
       id: Date.now(),
@@ -121,12 +65,11 @@ function signUp() {
 
     users.push(user);
     localStorage.setItem("users", JSON.stringify(users));
-    showAuthFeedback(feedback, "Account created successfully. Redirecting to login...", false);
-    window.location.href = "login.html?registered=1&next=" + encodeURIComponent(getSafeNextDestination());
+    window.location.href = "login.html";
   }
-}
+};
 
-function logIn() {
+const logIn = () => {
   const email = document.getElementById("login-email").value.trim().toLowerCase();
   const password = document.getElementById("login-password").value;
   const feedback = document.getElementById("login-feedback");
@@ -138,7 +81,7 @@ function logIn() {
   } else if (!emailPattern.test(email)) {
     showAuthFeedback(feedback, "Enter a valid email address.", true);
   } else {
-    const user = users.find(function (savedUser) {
+    const user = users.find((savedUser) => {
       return savedUser.email === email && savedUser.password === password;
     });
 
@@ -150,75 +93,64 @@ function logIn() {
       };
 
       localStorage.setItem("currentUser", JSON.stringify(currentUser));
-      window.location.href = getSafeNextDestination();
+      window.location.href = "index.html";
     } else {
-      showAuthFeedback(feedback, "Incorrect email or password. Check your details and try again.", true);
+      showAuthFeedback(feedback, "Incorrect email or password.", true);
     }
   }
-}
+};
 
-function signOut() {
+const signOut = () => {
   localStorage.removeItem("currentUser");
   window.location.href = "login.html";
-}
+};
 
-function togglePassword(inputId, button) {
+const togglePassword = (inputId, button) => {
   const passwordInput = document.getElementById(inputId);
 
   if (passwordInput.type === "password") {
     passwordInput.type = "text";
-    button.innerText = "Hide";
+    button.innerHTML = "HIDE";
   } else {
     passwordInput.type = "password";
-    button.innerText = "Show";
+    button.innerHTML = "SHOW";
   }
-}
+};
 
-function protectPage() {
+const protectPage = () => {
   const page = document.body.dataset.page;
-  const protectedPages = ["home", "cart", "checkout"];
   const currentUser = getCurrentUser();
 
-  if (protectedPages.indexOf(page) !== -1 && !currentUser) {
-    const currentPath = window.location.pathname.split("/").pop();
-    window.location.href = "login.html?next=" + encodeURIComponent(currentPath);
-  }
-
-  if (page === "home" && currentUser) {
+  if (page === "home" && currentUser && currentUser.name) {
     const greeting = document.getElementById("user-greeting");
 
     if (greeting) {
       const firstName = currentUser.name.split(" ")[0];
-      greeting.innerText = "HELLO, " + firstName.toUpperCase();
+      greeting.innerHTML = "HELLO, " + firstName.toUpperCase();
     }
   }
-}
+};
 
-function setupAuthPage() {
+const setupAuthPage = () => {
   const page = document.body.dataset.page;
-  const parameters = new URLSearchParams(window.location.search);
-  const feedback = document.getElementById("login-feedback");
+  const currentUser = getCurrentUser();
 
-  if (page === "login" && parameters.get("registered") === "1" && feedback) {
-    showAuthFeedback(feedback, "Your account is ready. Log in to continue.", false);
+  if ((page === "login" || page === "signup") && currentUser && currentUser.email) {
+    window.location.replace("index.html");
   }
+};
 
-  if ((page === "login" || page === "signup") && getCurrentUser()) {
-    window.location.replace(getSafeNextDestination());
-  }
-}
-
-function renderOrderHistory() {
+const renderOrderHistory = () => {
   const currentUser = getCurrentUser();
   const orderHistory = document.getElementById("order-history-list");
 
-  if (currentUser && orderHistory) {
+  if (currentUser && currentUser.email && orderHistory) {
     const orders = getData("orders-" + currentUser.email, []);
 
     if (orders.length === 0) {
-      orderHistory.innerHTML = "<p class='order-history-empty'>Your demo orders will appear here after checkout.</p>";
+      orderHistory.innerHTML = "<p>Your demo orders will appear after checkout.</p>";
     } else {
-      orderHistory.innerHTML = orders.map(function (order) {
+      orderHistory.innerHTML = orders.map((order) => {
         const orderDate = new Date(order.createdAt).toLocaleDateString("en-NG");
         let itemCount = 0;
 
@@ -226,94 +158,24 @@ function renderOrderHistory() {
           itemCount += order.items[i].qty;
         }
 
+        let itemLabel = "items";
+
+        if (itemCount === 1) {
+          itemLabel = "item";
+        }
+
         return `
-          <article class="order-history-item">
-            <div><span class="eyebrow">ORDER / ${escapeHTML(order.id)}</span><p>${orderDate} · ${itemCount} items</p></div>
-            <div><strong>${formatMoney(order.total)}</strong><p>${escapeHTML(order.status)}</p></div>
+          <article>
+            <p>ORDER / ${escapeHTML(order.id)}</p>
+            <p>${orderDate} · ${itemCount} ${itemLabel}</p>
+            <strong>${formatMoney(order.total)}</strong>
+            <p>${escapeHTML(order.status)}</p>
           </article>`;
       }).join("");
     }
   }
-}
+};
 
 protectPage();
 setupAuthPage();
 renderOrderHistory();
-
-
-/* Mobile account card: button switching and horizontal touch gestures. */
-function setupMobileAuthSwipe() {
-  const page = document.body.dataset.page;
-  const card = document.querySelector(".auth-unified-grid");
-  const toggle = document.getElementById("auth-view-toggle");
-
-  if ((page !== "login" && page !== "signup") || !card || !toggle) {
-    return;
-  }
-
-  const modeButtons = document.querySelectorAll("[data-auth-mode]");
-  const firstMode = page === "signup" ? "signup" : "login";
-  const secondMode = page === "signup" ? "login" : "signup";
-
-  function syncModeButtons() {
-    const activeMode = toggle.checked ? "signup" : "login";
-
-    for (let i = 0; i < modeButtons.length; i++) {
-      modeButtons[i].setAttribute("aria-pressed", String(modeButtons[i].dataset.authMode === activeMode));
-    }
-  }
-
-  function setMode(mode) {
-    toggle.checked = mode === "signup";
-    toggle.dispatchEvent(new Event("change", { bubbles: true }));
-    syncModeButtons();
-  }
-
-  for (let i = 0; i < modeButtons.length; i++) {
-    modeButtons[i].addEventListener("click", function () {
-      setMode(this.dataset.authMode);
-    });
-  }
-
-  toggle.addEventListener("change", syncModeButtons);
-  syncModeButtons();
-
-  let startX = 0;
-  let startY = 0;
-  let trackingTouch = false;
-
-  card.addEventListener("touchstart", function (event) {
-    if (!window.matchMedia("(max-width: 767px)").matches || !event.touches.length) {
-      trackingTouch = false;
-      return;
-    }
-
-    if (event.target.closest("input, textarea, select, button")) {
-      trackingTouch = false;
-      return;
-    }
-
-    startX = event.touches[0].clientX;
-    startY = event.touches[0].clientY;
-    trackingTouch = true;
-  }, { passive: true });
-
-  card.addEventListener("touchend", function (event) {
-    if (!trackingTouch || !event.changedTouches.length) {
-      trackingTouch = false;
-      return;
-    }
-
-    const deltaX = event.changedTouches[0].clientX - startX;
-    const deltaY = event.changedTouches[0].clientY - startY;
-    trackingTouch = false;
-
-    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) {
-      return;
-    }
-
-    setMode(deltaX < 0 ? secondMode : firstMode);
-  }, { passive: true });
-}
-
-setupMobileAuthSwipe();

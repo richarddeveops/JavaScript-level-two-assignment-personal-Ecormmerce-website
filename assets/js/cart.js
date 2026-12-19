@@ -1,6 +1,6 @@
 let pendingRemoveProductId = 0;
 
-function renderCart() {
+const renderCart = () => {
   const cartPage = document.getElementById("cart-page");
 
   if (cartPage) {
@@ -8,17 +8,15 @@ function renderCart() {
 
     if (cart.length === 0) {
       cartPage.innerHTML = `
-        <div class="empty-state">
-          <a class="back-to-shop" href="shop.html">← Continue shopping</a>
+        <div>
           <h2>Your bag is empty.</h2>
-          <p>Find something worth bringing home.</p>
-          <a class="button button-primary" href="shop.html">Explore the shop ↗</a>
+          <a href="shop.html">Continue shopping</a>
         </div>`;
     } else {
       let subtotal = 0;
       let totalItems = 0;
 
-      const cartRows = cart.map(function (cartItem) {
+      const cartRows = cart.map((cartItem) => {
         const product = findProduct(cartItem.id);
         const itemTotal = product.price * cartItem.qty;
 
@@ -26,70 +24,55 @@ function renderCart() {
         totalItems += cartItem.qty;
 
         return `
-          <article class="cart-row">
-            <a href="product.html?id=${product.id}">
-              <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}">
-            </a>
+          <article>
+            <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}">
+            <h3>${escapeHTML(product.name)}</h3>
+            <p>${formatMoney(product.price)}</p>
             <div>
-              <h3><a href="product.html?id=${product.id}">${escapeHTML(product.name)}</a></h3>
-              <p>${formatMoney(product.price)}</p>
-              <div class="qty-control">
-                <button type="button" data-qty="${product.id}" data-delta="-1" onclick="changeCartQuantity(${product.id}, -1)" aria-label="Decrease quantity">−</button>
-                <span>${cartItem.qty}</span>
-                <button type="button" data-qty="${product.id}" data-delta="1" onclick="changeCartQuantity(${product.id}, 1)" aria-label="Increase quantity">+</button>
-              </div>
+              <button type="button" onclick="changeCartQuantity(${product.id}, -1)">-</button>
+              <span>${cartItem.qty}</span>
+              <button type="button" onclick="changeCartQuantity(${product.id}, 1)">+</button>
             </div>
-            <div>
-              <strong>${formatMoney(itemTotal)}</strong>
-              <p><button class="remove-item" type="button" onclick="openRemoveModal(${product.id})">Remove</button></p>
-            </div>
+            <strong>${formatMoney(itemTotal)}</strong>
+            <button type="button" onclick="openRemoveModal(${product.id})">Remove</button>
           </article>`;
       }).join("");
 
       cartPage.innerHTML = `
-        <a class="back-to-shop" href="shop.html">← Continue shopping</a>
-        <div class="cart-layout">
-          <div class="cart-items">${cartRows}</div>
-          <aside class="summary-card">
+        <div>
+          <div>${cartRows}</div>
+          <aside>
             <h2>Order summary</h2>
-            <div class="summary-line"><span>Items</span><span>${totalItems}</span></div>
-            <div class="summary-line"><span>Subtotal</span><span>${formatMoney(subtotal)}</span></div>
-            <div class="summary-line"><span>Delivery</span><span>Not calculated</span></div>
-            <div class="summary-line total"><span>Estimated total</span><span>${formatMoney(subtotal)}</span></div>
-            <a class="button button-primary" href="checkout.html">Continue to checkout ↗</a>
-            <small>Demo pricing only. No payment is collected and no delivery is arranged.</small>
+            <p>Items: ${totalItems}</p>
+            <p>Subtotal: ${formatMoney(subtotal)}</p>
+            <a href="checkout.html">Continue to checkout</a>
           </aside>
         </div>
-        <div class="remove-modal-backdrop" id="remove-modal" hidden>
-          <section class="remove-modal" role="dialog" aria-modal="true" aria-labelledby="remove-modal-title">
-            <span class="remove-modal-icon">!</span>
-            <p class="eyebrow">CART UPDATE</p>
-            <h2 id="remove-modal-title">Remove this product?</h2>
-            <p id="remove-modal-message">Are you sure you want to remove this product from your bag?</p>
-            <div class="remove-modal-actions">
-              <button class="button button-quiet" id="cancel-remove" type="button" onclick="closeRemoveModal()">Keep product</button>
-              <button class="button button-primary" type="button" onclick="confirmRemoveProduct()">Remove product</button>
-            </div>
+        <div id="remove-modal" hidden>
+          <section>
+            <h2>Remove this product?</h2>
+            <p id="remove-modal-message"></p>
+            <button type="button" onclick="closeRemoveModal()">Keep product</button>
+            <button type="button" onclick="confirmRemoveProduct()">Remove product</button>
           </section>
         </div>`;
     }
   }
-}
+};
 
-function openRemoveModal(productId) {
+const openRemoveModal = (productId) => {
   const product = findProduct(productId);
   const modal = document.getElementById("remove-modal");
   const message = document.getElementById("remove-modal-message");
 
   if (product && modal && message) {
     pendingRemoveProductId = product.id;
-    message.innerText = "Are you sure you want to remove " + product.name + " from your bag?";
+    message.innerHTML = "Remove " + product.name + " from your bag?";
     modal.hidden = false;
-    document.getElementById("cancel-remove").focus();
   }
-}
+};
 
-function closeRemoveModal() {
+const closeRemoveModal = () => {
   const modal = document.getElementById("remove-modal");
 
   if (modal) {
@@ -97,23 +80,21 @@ function closeRemoveModal() {
   }
 
   pendingRemoveProductId = 0;
-}
+};
 
-function confirmRemoveProduct() {
+const confirmRemoveProduct = () => {
   if (pendingRemoveProductId > 0) {
     const productId = pendingRemoveProductId;
     closeRemoveModal();
     removeFromCart(productId);
     showToast("Product removed from your bag.");
   }
-}
+};
 
-function setupCartPage() {
+const setupCartPage = () => {
   renderCart();
-}
+};
 
 if (document.body.dataset.page === "cart") {
   setupCartPage();
 }
-
-setupRevealEffects();

@@ -17,7 +17,6 @@
   <script src="assets/js/core.js" defer></script>
   <script src="assets/js/auth.js" defer></script>
   <script src="assets/js/commerce.js" defer></script>
-  <script src="assets/js/shared.js" defer></script>
   <script src="assets/js/shop.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="shortcut icon" href="favicon.svg">
@@ -49,8 +48,8 @@
   <main id="main-content" tabindex="-1">
 <section class="page-hero compact"><p class="eyebrow">01 / THE CURRENT EDIT</p><h1 class="animate__animated animate__fadeInUp animate__faster">Find your<br><em>next essential.</em></h1><p>Explore the catalogue, narrow your search and compare the pieces that catch your eye.</p></section>
 <section class="content-section shop-page">
-  <div class="shop-toolbar"><div class="category-tabs" id="category-tabs" aria-label="Filter by category"><button class="is-active" data-category="All">All</button><button data-category="Electronics">Electronics</button><button data-category="Fashion">Fashion</button><button data-category="Accessories">Accessories</button></div>
-  <div class="shop-controls"><label class="search-field"><span>⌕</span><input id="product-search" type="search" placeholder="Search the catalogue…" aria-label="Search products"></label><label class="sr-only" for="sort-products">Sort products</label><select id="sort-products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A–Z</option></select></div></div>
+  <div class="shop-toolbar"><div class="category-tabs" id="category-tabs" aria-label="Filter by category"><button id="category-all" class="is-active" type="button" onclick="setCategory('All')">All</button><button id="category-electronics" type="button" onclick="setCategory('Electronics')">Electronics</button><button id="category-fashion" type="button" onclick="setCategory('Fashion')">Fashion</button><button id="category-accessories" type="button" onclick="setCategory('Accessories')">Accessories</button></div>
+  <div class="shop-controls"><label class="search-field"><span>⌕</span><input id="product-search" type="search" placeholder="Search the catalogue…" aria-label="Search products" oninput="updateShop()"></label></div></div>
   <p class="catalogue-note">12 illustrative catalogue listings · NGN prices and product details are sample data, not live retail offers.</p>
   <div class="shop-results-bar"><p id="results-count" role="status" aria-live="polite">Loading products…</p><button type="button" onclick="clearShopFilters()">Clear filters ↺</button></div>
   <div class="product-grid" id="product-grid" aria-live="polite"></div><p class="empty-state" id="empty-state" hidden>No products match that search. Try another term or category.</p>
@@ -59,6 +58,12 @@
     <div class="footer-top"><a class="brand" href="index.html"><span class="brand-symbol">V<span></span></span><span class="brand-word">VOLT<span>MARKET</span></span></a><p>Objects for what's next.<br><span>Curated technology. Clear choices.</span></p><nav aria-label="Footer navigation"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Account</a></nav></div>
     <div class="footer-bottom"><span>© <span id="year">2026</span> VOLT MARKET · LAGOS, NIGERIA</span><span>INTERACTIVE PORTFOLIO DEMO · NO LIVE PAYMENTS</span></div>
   </footer>
+  <div class="quick-view-backdrop" id="quick-view-modal" hidden>
+    <section>
+      <button type="button" onclick="closeQuickView()">Close</button>
+      <div id="quick-view-content"></div>
+    </section>
+  </div>
   <div class="toast-message" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

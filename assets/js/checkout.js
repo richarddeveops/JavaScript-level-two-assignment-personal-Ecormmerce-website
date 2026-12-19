@@ -1,4 +1,4 @@
-function setupCheckoutPage() {
+const setupCheckoutPage = () => {
   const checkoutPage = document.getElementById("checkout-page");
 
   if (checkoutPage) {
@@ -6,64 +6,54 @@ function setupCheckoutPage() {
 
     if (cart.length === 0) {
       checkoutPage.innerHTML = `
-        <div class="empty-state">
+        <div>
           <h2>Nothing to check out yet.</h2>
-          <p>Your bag is empty.</p>
-          <a class="button button-primary" href="shop.html">Browse products ↗</a>
+          <a href="shop.html">Browse products</a>
         </div>`;
     } else {
       let total = 0;
 
-      const orderItems = cart.map(function (cartItem) {
+      const orderItems = cart.map((cartItem) => {
         const product = findProduct(cartItem.id);
         const itemTotal = product.price * cartItem.qty;
 
         total += itemTotal;
 
         return `
-          <div class="summary-line">
-            <span>${escapeHTML(product.name)} × ${cartItem.qty}</span>
-            <span>${formatMoney(itemTotal)}</span>
-          </div>`;
+          <p>
+            ${escapeHTML(product.name)} x ${cartItem.qty}
+            <strong>${formatMoney(itemTotal)}</strong>
+          </p>`;
       }).join("");
 
       checkoutPage.innerHTML = `
-        <div class="checkout-progress" aria-label="Checkout progress"><span class="is-complete">01 / BAG</span><span class="is-active">02 / DELIVERY</span><span>03 / CONFIRMATION</span></div>
-        <div class="form-panel" id="checkout-form">
-          <a class="back-to-shop" href="cart.html">← Edit your bag</a>
-          <p class="eyebrow">CUSTOMER & DELIVERY DETAILS</p>
-          <h2>Where should we send it?</h2>
+        <div>
+          <h2>Delivery details</h2>
           <label for="co-name">Full name</label>
-          <input id="co-name" name="name" required autocomplete="name">
+          <input id="co-name" required>
           <label for="co-email">Email address</label>
-          <input id="co-email" name="email" type="email" required autocomplete="email">
+          <input id="co-email" type="email" required>
           <label for="co-phone">Phone number</label>
-          <input id="co-phone" name="phone" type="tel" required autocomplete="tel">
+          <input id="co-phone" type="tel" required>
           <label for="co-address">Delivery address</label>
-          <input id="co-address" name="address" required autocomplete="street-address">
+          <input id="co-address" required>
           <label for="co-city">City</label>
-          <input id="co-city" name="city" required autocomplete="address-level2">
-          <label for="co-payment">Demo payment method</label>
-          <select id="co-payment" name="payment">
-            <option>Pay on delivery (simulation)</option>
-            <option>Bank transfer (simulation)</option>
-          </select>
-          <button class="button button-primary" type="button" onclick="placeDemoOrder()">Place demo order ↗</button>
-          <p class="form-feedback" id="checkout-feedback">No payment is processed. This creates a local sample order only.</p>
+          <input id="co-city" required>
+          <button type="button" onclick="placeDemoOrder()">Place demo order</button>
+          <p id="checkout-feedback">No payment is processed.</p>
         </div>
-        <aside class="summary-card">
+        <aside>
           <h2>Your order</h2>
-          <p class="checkout-summary-note">Review your selection before creating the demo order.</p>
           ${orderItems}
-          <div class="summary-line total"><span>Total</span><span>${formatMoney(total)}</span></div>
+          <p>Total: <strong>${formatMoney(total)}</strong></p>
         </aside>`;
     }
   }
-}
+};
 
-function placeDemoOrder() {
+const placeDemoOrder = () => {
   const requiredFields = ["co-name", "co-email", "co-phone", "co-address", "co-city"];
-  const missingFields = requiredFields.filter(function (fieldId) {
+  const missingFields = requiredFields.filter((fieldId) => {
     return !document.getElementById(fieldId).value.trim();
   });
   const customerName = document.getElementById("co-name").value.trim();
@@ -76,11 +66,11 @@ function placeDemoOrder() {
   const feedback = document.getElementById("checkout-feedback");
 
   if (missingFields.length > 0) {
-    feedback.innerText = "Please complete every required field.";
+    feedback.innerHTML = "Please complete every required field.";
   } else if (!emailPattern.test(customerEmail)) {
-    feedback.innerText = "Enter a valid email address.";
+    feedback.innerHTML = "Enter a valid email address.";
   } else if (!phonePattern.test(customerPhone)) {
-    feedback.innerText = "Enter a valid phone number.";
+    feedback.innerHTML = "Enter a valid phone number.";
   } else {
     const cart = getCart();
     let total = 0;
@@ -102,8 +92,7 @@ function placeDemoOrder() {
         city: customerCity
       },
       items: cart,
-      total: total,
-      payment: "Simulation — " + document.getElementById("co-payment").value
+      total: total
     };
 
     const currentUser = getCurrentUser();
@@ -113,44 +102,29 @@ function placeDemoOrder() {
     saveData(orderKey, orders);
     saveCart([]);
 
-    const confirmationItems = order.items.map(function (cartItem) {
+    const confirmationItems = order.items.map((cartItem) => {
       const product = findProduct(cartItem.id);
       const itemSubtotal = product.price * cartItem.qty;
 
       return `
-        <div class="summary-line order-confirmation-line">
-          <span>
-            <strong>${escapeHTML(product.name)}</strong>
-            <small>Qty ${cartItem.qty} × ${formatMoney(product.price)}</small>
-          </span>
-          <span>${formatMoney(itemSubtotal)}</span>
-        </div>`;
+        <p>
+          ${escapeHTML(product.name)} x ${cartItem.qty}
+          <strong>${formatMoney(itemSubtotal)}</strong>
+        </p>`;
     }).join("");
 
     document.getElementById("checkout-page").innerHTML = `
-      <section class="order-confirmation animate__animated animate__fadeInUp animate__faster" aria-label="Order confirmation">
-        <div class="empty-state order-confirmation-message">
-          <p class="eyebrow">DEMO ORDER CREATED / CONFIRMED</p>
-          <h2>Thank you, ${escapeHTML(customerName)}.</h2>
-          <p class="order-reference">REFERENCE / <strong>${escapeHTML(order.id)}</strong></p>
-          <p>Your sample order is saved in this browser. No payment was taken and no delivery was arranged.</p>
-          <a class="button button-primary" href="shop.html">Continue exploring ↗</a>
-        </div>
-        <aside class="summary-card order-confirmation-summary">
-          <p class="eyebrow">YOUR PURCHASE / ${order.items.length} ${order.items.length === 1 ? "ITEM" : "ITEMS"}</p>
-          <h2>Order summary</h2>
-          ${confirmationItems}
-          <div class="summary-line total">
-            <span>Final order total</span>
-            <strong>${formatMoney(order.total)}</strong>
-          </div>
-        </aside>
+      <section>
+        <h2>Thank you, ${escapeHTML(customerName)}.</h2>
+        <p>Order reference: ${escapeHTML(order.id)}</p>
+        <p>Your demo order is saved in this browser.</p>
+        ${confirmationItems}
+        <p>Order total: <strong>${formatMoney(order.total)}</strong></p>
+        <a href="shop.html">Continue shopping</a>
       </section>`;
   }
-}
+};
 
 if (document.body.dataset.page === "checkout") {
   setupCheckoutPage();
 }
-
-setupRevealEffects();
